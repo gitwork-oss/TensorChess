@@ -8,7 +8,6 @@ import {
 } from "./audioMath.ts";
 import { infinityPoint } from "./infinityMath.ts";
 
-const TRACK = `${import.meta.env.BASE_URL}audio/tendts-cosmic-swimmer.mp3`;
 const WIDTH = 168;
 const HEIGHT = 96;
 const REGISTRY_KEY = "__tensorchessBgm";
@@ -53,8 +52,20 @@ export function stopAllAmbience(): void {
 }
 
 function register(track: HTMLAudioElement): void {
-  stopAllAmbience();
-  registry().tracks.push(track);
+  for (const existing of registry().tracks) {
+    if (existing !== track) {
+      existing.pause();
+      existing.removeAttribute("src");
+      existing.load();
+      existing.remove();
+    }
+  }
+  for (const media of document.querySelectorAll("audio,video")) {
+    if (media instanceof HTMLMediaElement && media !== track) {
+      media.pause();
+    }
+  }
+  registry().tracks = [track];
 }
 
 function readStoredVolume(): number {
@@ -64,6 +75,34 @@ function readStoredVolume(): number {
   }
   const parsed = Number(raw);
   return Number.isFinite(parsed) ? clamp01(parsed) : DEFAULT_VOLUME_CONTROL;
+}
+
+function trackUrl(): string {
+  return `${import.meta.env.BASE_URL}audio/tendts-cosmic-swimmer.mp3`;
+}
+
+function existingTrack(): HTMLAudioElement {
+  const found = document.querySelector<HTMLAudioElement>("#bgm");
+  if (found) {
+    return found;
+  }
+  const audio = new Audio(trackUrl());
+  audio.id = "bgm";
+  document.body.append(audio);
+  return audio;
+}
+
+export function bootAmbience(): void {
+  const audio = existingTrack();
+  audio.loop = true;
+  audio.preload = "auto";
+  audio.autoplay = true;
+  audio.setAttribute("playsinline", "");
+  if (!audio.src) {
+    audio.src = trackUrl();
+  }
+  audio.volume = volumeFromControl(readStoredVolume());
+  void audio.play().catch(() => {});
 }
 
 export function mountAmbience(
@@ -77,25 +116,19 @@ export function mountAmbience(
   }
   const ctx = context2d;
 
-  const audio = new Audio(TRACK);
+  const audio = existingTrack();
   audio.loop = true;
   audio.preload = "auto";
   audio.autoplay = true;
+  audio.setAttribute("playsinline", "");
   audio.id = "bgm";
   audio.hidden = true;
-  audio.volume = 1;
-  document.body.append(audio);
+  if (!audio.getAttribute("src")) {
+    audio.src = trackUrl();
+  }
   register(audio);
 
-  const audioCtx = new AudioContext();
-  const source = audioCtx.createMediaElementSource(audio);
-  const analyser = audioCtx.createAnalyser();
-  analyser.fftSize = 256;
-  const gain = audioCtx.createGain();
-  source.connect(analyser);
-  analyser.connect(gain);
-  gain.connect(audioCtx.destination);
-  const spectrum = new Uint8Array(analyser.frequencyBinCount);
+  let outputGain = volumeFromControl(DEFAULT_VOLUME_CONTROL);
 
   const dpr = Math.min(window.devicePixelRatio, 2);
   canvas.width = WIDTH * dpr;
@@ -107,26 +140,16 @@ export function mountAmbience(
   let playing = false;
   let halted = false;
   let frame = 0;
-  let prevBass = 0;
   const trail: { x: number; y: number }[] = [];
 
   function applyVolume(control: number): void {
     const next = clamp01(control);
     volumeInput.value = String(next);
     const output = volumeFromControl(next);
-    gain.gain.value = output;
+    outputGain = output;
+    audio.volume = output;
     button.dataset.volume = output.toFixed(3);
     localStorage.setItem(VOLUME_STORAGE_KEY, String(next));
-  }
-
-  function bassEnergy(): number {
-    analyser.getByteFrequencyData(spectrum);
-    let sum = 0;
-    const bins = Math.min(8, spectrum.length);
-    for (let i = 0; i < bins; i++) {
-      sum += spectrum[i] ?? 0;
-    }
-    return bins === 0 ? 0 : sum / (bins * 255);
   }
 
   function setPlaying(next: boolean): void {
@@ -143,14 +166,23 @@ export function mountAmbience(
 
   async function start(): Promise<void> {
     halted = false;
+    audio.volume = outputGain;
     try {
-      if (audioCtx.state === "suspended") {
-        await audioCtx.resume();
-      }
+      audio.muted = false;
       await audio.play();
-      setPlaying(true);
+      setPlaying(!audio.paused);
     } catch {
-      setPlaying(false);
+      try {
+        audio.muted = true;
+        await audio.play();
+        audio.muted = false;
+        if (audio.paused) {
+          await audio.play();
+        }
+        setPlaying(!audio.paused);
+      } catch {
+        setPlaying(false);
+      }
     }
   }
 
@@ -185,10 +217,7 @@ export function mountAmbience(
     ctx.clearRect(0, 0, WIDTH, HEIGHT);
     const time = audio.currentTime;
     const pulse = playing ? beatPulse(time) : 0;
-    const bass = playing ? bassEnergy() : 0;
-    const onset = Math.max(0, bass - prevBass);
-    prevBass = bass;
-    const rhythm = Math.min(1, pulse * 0.72 + bass * 0.55 + onset * 1.4);
+    const rhythm = pulse;
     const breath = playing ? 1 + 0.07 * rhythm : 1;
     const scale = 52 * breath;
     drawCurve(scale);
@@ -260,45 +289,49 @@ export function mountAmbience(
     applyVolume(Number(volumeInput.value));
   });
 
-  window.addEventListener(
-    "pointerdown",
-    (event) => {
-      if (
-        button.contains(event.target as Node) ||
-        volumeInput.contains(event.target as Node) ||
-        playing
-      ) {
-        return;
-      }
-      void start();
-    },
-    { once: true },
-  );
+  const unlock = (): void => {
+    if (halted || !audio.paused) {
+      return;
+    }
+    void start();
+  };
+  window.addEventListener("pointerdown", unlock);
+  window.addEventListener("keydown", unlock);
+  window.addEventListener("touchstart", unlock);
+
+  let attempts = 0;
+  const retry = window.setInterval(() => {
+    if (halted || !audio.paused || attempts >= 25) {
+      window.clearInterval(retry);
+      return;
+    }
+    attempts += 1;
+    void start();
+  }, 200);
 
   window.addEventListener("pagehide", () => {
     stopAllAmbience();
-    void audioCtx.close();
   });
   if (import.meta.hot) {
     import.meta.hot.dispose(() => {
       cancelAnimationFrame(frame);
+      window.clearInterval(retry);
       stopAllAmbience();
-      void audioCtx.close();
     });
   }
 
   applyVolume(readStoredVolume());
-  setPlaying(false);
+  setPlaying(!audio.paused);
   paint();
-  audio.addEventListener(
-    "canplay",
-    () => {
-      if (!halted && !playing) {
-        void start();
-      }
-    },
-    { once: true },
-  );
+  const kick = (): void => {
+    if (!halted && audio.paused) {
+      void start();
+    }
+  };
+  audio.addEventListener("canplay", kick);
+  audio.addEventListener("canplaythrough", kick);
+  window.addEventListener("load", kick);
+  window.addEventListener("pageshow", kick);
   void start();
 
   return {

@@ -22,13 +22,16 @@ import {
   type Command,
   type GameState,
 } from "../engine/src/index.ts";
-import { mountAmbience } from "./ambience.ts";
+import { bootAmbience, mountAmbience } from "./ambience.ts";
 import {
+  cellFromObject,
   createTetrahedralBoard,
   formatCell,
   setBoardHighlights,
   syncPieces,
 } from "./board.ts";
+
+bootAmbience();
 
 const canvasEl = document.querySelector<HTMLCanvasElement>("#board");
 const hintEl = document.querySelector<HTMLParagraphElement>("#hint");
@@ -184,10 +187,10 @@ function pickCell(event: PointerEvent): void {
 
   const hits = raycaster.intersectObjects(
     [...pieces.children, ...cells.map((cell) => cell.mesh)],
-    false,
+    true,
   );
   const hit = hits[0];
-  const cell = hit ? (hit.object.userData.cell as CellId) : null;
+  const cell = hit ? cellFromObject(hit.object) : null;
 
   if (!cell) {
     selected = null;

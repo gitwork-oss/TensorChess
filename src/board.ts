@@ -1,8 +1,6 @@
 import {
   BufferGeometry,
   Color,
-  ConeGeometry,
-  CylinderGeometry,
   DoubleSide,
   Float32BufferAttribute,
   Group,
@@ -10,7 +8,7 @@ import {
   LineSegments,
   Mesh,
   MeshStandardMaterial,
-  SphereGeometry,
+  Quaternion,
   Vector3,
 } from "three";
 import {
@@ -19,8 +17,8 @@ import {
   cellKey,
   type CellId,
   type GameState,
-  type PieceKind,
 } from "../engine/src/index.ts";
+import { createPieceMesh, disposeObject } from "./pieces.ts";
 
 export { FACE_DIVISIONS };
 export type { CellId };
@@ -35,8 +33,7 @@ const DARK = new Color("#3f6b4a");
 const HIGHLIGHT = new Color("#f0c14b");
 const LEGAL = new Color("#7ec8e3");
 const EDGE = new Color("#d7dee8");
-const WHITE = new Color("#f4efe4");
-const BLACK = new Color("#2b2f36");
+const UP = new Vector3(0, 1, 0);
 
 function triangleGeometry(a: Vector3, b: Vector3, c: Vector3): BufferGeometry {
   const geometry = new BufferGeometry();
@@ -84,17 +81,27 @@ function createEdgeLines(): LineSegments {
   return new LineSegments(geometry, new LineBasicMaterial({ color: EDGE }));
 }
 
-function pieceGeometry(kind: PieceKind): BufferGeometry {
-  if (kind === "pawn") {
-    return new SphereGeometry(0.035, 12, 12);
+function faceNormal(corners: [{ x: number; y: number; z: number }, { x: number; y: number; z: number }, { x: number; y: number; z: number }]): Vector3 {
+  const a = new Vector3(corners[0].x, corners[0].y, corners[0].z);
+  const b = new Vector3(corners[1].x, corners[1].y, corners[1].z);
+  const c = new Vector3(corners[2].x, corners[2].y, corners[2].z);
+  const normal = b.sub(a).cross(c.sub(a)).normalize();
+  if (normal.dot(a) < 0) {
+    normal.negate();
   }
-  if (kind === "knight") {
-    return new ConeGeometry(0.04, 0.09, 8);
+  return normal;
+}
+
+export function cellFromObject(object: { userData: { cell?: CellId }; parent: unknown } | null): CellId | null {
+  let current = object;
+  while (current) {
+    const cell = current.userData.cell;
+    if (cell) {
+      return cell;
+    }
+    current = current.parent as typeof current;
   }
-  if (kind === "king") {
-    return new CylinderGeometry(0.03, 0.045, 0.11, 10);
-  }
-  return new CylinderGeometry(0.028, 0.04, 0.08, 10);
+  return null;
 }
 
 export function createTetrahedralBoard(): {
@@ -154,14 +161,7 @@ export function setBoardHighlights(
 export function syncPieces(group: Group, state: GameState): void {
   for (const child of [...group.children]) {
     group.remove(child);
-    const mesh = child as Mesh;
-    mesh.geometry.dispose();
-    const material = mesh.material;
-    if (Array.isArray(material)) {
-      material.forEach((entry) => entry.dispose());
-    } else {
-      material.dispose();
-    }
+    disposeObject(child as Group);
   }
 
   for (const piece of state.pieces) {
@@ -169,15 +169,10 @@ export function syncPieces(group: Group, state: GameState): void {
     if (!cell) {
       continue;
     }
-    const material = new MeshStandardMaterial({
-      color: piece.owner === "white" ? WHITE : BLACK,
-      roughness: 0.4,
-      metalness: 0.15,
-    });
-    const mesh = new Mesh(pieceGeometry(piece.kind), material);
-    const normal = new Vector3(cell.center.x, cell.center.y, cell.center.z).normalize();
-    mesh.position.set(cell.center.x, cell.center.y, cell.center.z).add(normal.multiplyScalar(0.06));
-    mesh.lookAt(mesh.position.clone().add(normal));
+    const mesh = createPieceMesh(piece.kind, piece.owner);
+    const normal = faceNormal(cell.corners);
+    mesh.quaternion.copy(new Quaternion().setFromUnitVectors(UP, normal));
+    mesh.position.set(cell.center.x, cell.center.y, cell.center.z).addScaledVector(normal, 0.004);
     mesh.userData.cell = piece.cell;
     group.add(mesh);
   }

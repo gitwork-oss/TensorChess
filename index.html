@@ -7,6 +7,23 @@
     <title>TensorChess</title>
   </head>
   <body>
+    <audio id="bgm" src="./audio/tendts-cosmic-swimmer.mp3" autoplay loop preload="auto" playsinline></audio>
+    <script>
+      (() => {
+        const audio = document.getElementById("bgm");
+        if (!(audio instanceof HTMLAudioElement)) {
+          return;
+        }
+        audio.volume = 0.15;
+        const kick = () => {
+          audio.play().catch(() => {});
+        };
+        kick();
+        audio.addEventListener("canplay", kick, { once: true });
+        window.addEventListener("load", kick);
+        window.addEventListener("pageshow", kick);
+      })();
+    </script>
     <div id="app">
       <canvas id="board"></canvas>
       <header class="hud">
