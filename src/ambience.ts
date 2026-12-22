@@ -80,6 +80,7 @@ export function mountAmbience(
   const audio = new Audio(TRACK);
   audio.loop = true;
   audio.preload = "auto";
+  audio.autoplay = true;
   audio.id = "bgm";
   audio.hidden = true;
   audio.volume = 1;
@@ -104,6 +105,7 @@ export function mountAmbience(
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
   let playing = false;
+  let halted = false;
   let frame = 0;
   let prevBass = 0;
   const trail: { x: number; y: number }[] = [];
@@ -140,6 +142,7 @@ export function mountAmbience(
   }
 
   async function start(): Promise<void> {
+    halted = false;
     try {
       if (audioCtx.state === "suspended") {
         await audioCtx.resume();
@@ -152,6 +155,7 @@ export function mountAmbience(
   }
 
   function stop(): void {
+    halted = true;
     pauseAllAmbience();
     setPlaying(false);
   }
@@ -286,6 +290,15 @@ export function mountAmbience(
   applyVolume(readStoredVolume());
   setPlaying(false);
   paint();
+  audio.addEventListener(
+    "canplay",
+    () => {
+      if (!halted && !playing) {
+        void start();
+      }
+    },
+    { once: true },
+  );
   void start();
 
   return {

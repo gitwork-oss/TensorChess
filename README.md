@@ -33,8 +33,6 @@ After the turn limit, the winner is the player with the higher LIFE score:
 
 The original **Tendts — Cosmic Swimmer** track loops in the background at 114 BPM. The infinity ball completes one lap per bar and pulses on the beat. Playback gain is mapped through a sigmoid and clamped below device volume. Click the infinity sign to stop the music.
 
-The commercial MP3 is not stored in this public repo. For local playback, place the file at `public/audio/tendts-cosmic-swimmer.mp3`.
-
 ## Ranking
 
 Player rank lives in [`rank/`](rank/) and has no Three.js or game-engine imports. Each player is mapped onto the 52 Omegabets. The highest ranking is the largest Omegabet: `Ω52 Omne`. The lowest is `Ω1 Infyn`.
