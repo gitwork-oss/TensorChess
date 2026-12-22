@@ -11,9 +11,25 @@
       <canvas id="board"></canvas>
       <header class="hud">
         <h1>TensorChess</h1>
-        <p class="hint">Drag to rotate · Scroll to zoom · Click a cell</p>
+        <p class="hint" id="hint">Drag to rotate · Scroll to zoom · Click a piece, then a legal cell</p>
+        <p id="phase">Chess: move or capture</p>
+        <p id="status">White to move</p>
+        <p id="score">Score W 0 · B 0</p>
+        <p id="rank">Rank W Ω1 Infyn · B Ω1 Infyn</p>
+        <p id="affect">Love / hate / loyalty</p>
         <p id="selection">Selected: none</p>
+        <div class="actions" id="actions"></div>
       </header>
+      <div class="infinity-dock">
+        <button id="infinity" class="infinity" type="button" aria-pressed="false" aria-label="Play Tendts Cosmic Swimmer">
+          <canvas id="infinity-curve"></canvas>
+          <span class="infinity-credit">Tendts · Cosmic Swimmer</span>
+        </button>
+        <label class="infinity-volume">
+          Volume
+          <input id="bgm-volume" type="range" min="0" max="1" step="0.01" value="0.42" />
+        </label>
+      </div>
     </div>
     <script type="module" src="/src/main.ts"></script>
   </body>

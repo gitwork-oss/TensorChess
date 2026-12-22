@@ -3,15 +3,23 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "description": "3D chess on a tetrahedron, with an extractable rules engine and Omegabet ranking.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gitwork-oss/TensorChess.git"
+  },
+  "homepage": "https://gitwork-oss.github.io/TensorChess/",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest run"
   },
   "devDependencies": {
     "@types/three": "^0.188.0",
     "typescript": "~7.1.2",
-    "vite": "^8.4.5"
+    "vite": "^8.4.5",
+    "vitest": "^4.1.12"
   },
   "dependencies": {
     "three": "^0.188.0"

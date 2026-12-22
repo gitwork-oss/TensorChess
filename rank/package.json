@@ -1,0 +1,11 @@
+{
+  "name": "@tensorchess/rank",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "description": "Extractable Omegabet ranking: player signals to Ω1 Infyn through Ω52 Omne."
+}

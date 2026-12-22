@@ -13,6 +13,9 @@ dist-ssr
 *.local
 .env*
 
+# Local copyrighted soundtrack; not published with the repo
+public/audio/*.mp3
+
 
 # Editor directories and files
 .vscode/*
