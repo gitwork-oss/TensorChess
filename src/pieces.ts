@@ -17,10 +17,10 @@ function materialFor(owner: PlayerId): MeshStandardMaterial {
   const white = owner === "white";
   return new MeshStandardMaterial({
     color: white ? THEME.whitePiece : THEME.blackPiece,
-    roughness: white ? 0.32 : 0.38,
-    metalness: white ? 0.06 : 0.18,
-    emissive: white ? 0xf4f4f5 : 0x18181b,
-    emissiveIntensity: white ? 0.1 : 0.08,
+    roughness: white ? 0.28 : 0.42,
+    metalness: white ? 0.12 : 0.34,
+    emissive: white ? 0xf0d78c : 0x3a2418,
+    emissiveIntensity: white ? 0.08 : 0.1,
   });
 }
 

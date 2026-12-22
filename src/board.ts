@@ -192,5 +192,6 @@ export function formatCell(cell: CellId | null): string {
   if (!cell) {
     return "Selected: none";
   }
-  return `Selected: Face ${cell.face} · Cell ${cell.index}`;
+  const god = ["Ares", "Aphrodite", "Athena", "Zeus"][cell.face] ?? `Face ${cell.face}`;
+  return `Selected: ${god} · Cell ${cell.index}`;
 }

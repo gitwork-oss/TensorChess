@@ -30,6 +30,21 @@ import {
 } from "./match/index.ts";
 import { bootAmbience, mountAmbience } from "./ambience.ts";
 import {
+  cameraDistanceForViewport,
+  isCompactViewport,
+  playHint,
+} from "./layout.ts";
+import {
+  FACE_GODS,
+  divineOrder,
+  favorShare,
+  godImpact,
+  godImpactBanner,
+  omenBetween,
+  templeCounts,
+} from "./olympus.ts";
+import { GodSignature } from "./godMoves.ts";
+import {
   cellFromObject,
   createTetrahedralBoard,
   formatCell,
@@ -41,13 +56,22 @@ import { GreedyScorePolicy, SimulationRunner } from "./sim/index.ts";
 bootAmbience();
 
 const canvasEl = document.querySelector<HTMLCanvasElement>("#board");
+const appEl = document.querySelector<HTMLDivElement>("#app");
+const hudEl = document.querySelector<HTMLElement>("#hud");
+const hudToggleEl = document.querySelector<HTMLButtonElement>("#hud-toggle");
 const hintEl = document.querySelector<HTMLParagraphElement>("#hint");
+const omenEl = document.querySelector<HTMLParagraphElement>("#omen");
 const phaseEl = document.querySelector<HTMLParagraphElement>("#phase");
 const statusEl = document.querySelector<HTMLParagraphElement>("#status");
 const scoreEl = document.querySelector<HTMLParagraphElement>("#score");
 const rankEl = document.querySelector<HTMLParagraphElement>("#rank");
 const affectEl = document.querySelector<HTMLParagraphElement>("#affect");
 const selectionEl = document.querySelector<HTMLParagraphElement>("#selection");
+const templesEl = document.querySelector<HTMLDivElement>("#temples");
+const favorWhiteEl = document.querySelector<HTMLElement>("#favor-white");
+const favorBlackEl = document.querySelector<HTMLElement>("#favor-black");
+const favorWhiteNEl = document.querySelector<HTMLSpanElement>("#favor-white-n");
+const favorBlackNEl = document.querySelector<HTMLSpanElement>("#favor-black-n");
 const actionsEl = document.querySelector<HTMLDivElement>("#actions");
 const infinityEl = document.querySelector<HTMLButtonElement>("#infinity");
 const infinityCanvasEl = document.querySelector<HTMLCanvasElement>("#infinity-curve");
@@ -67,13 +91,22 @@ const simToggleEl = document.querySelector<HTMLButtonElement>("#sim-toggle");
 
 if (
   !canvasEl ||
+  !appEl ||
+  !hudEl ||
+  !hudToggleEl ||
   !hintEl ||
+  !omenEl ||
   !phaseEl ||
   !statusEl ||
   !scoreEl ||
   !rankEl ||
   !affectEl ||
   !selectionEl ||
+  !templesEl ||
+  !favorWhiteEl ||
+  !favorBlackEl ||
+  !favorWhiteNEl ||
+  !favorBlackNEl ||
   !actionsEl ||
   !infinityEl ||
   !infinityCanvasEl ||
@@ -95,13 +128,22 @@ if (
 }
 
 const canvas = canvasEl;
+const app = appEl;
+const hud = hudEl;
+const hudToggle = hudToggleEl;
 const hint = hintEl;
+const omen = omenEl;
 const phase = phaseEl;
 const status = statusEl;
 const score = scoreEl;
 const rank = rankEl;
 const affect = affectEl;
 const selection = selectionEl;
+const temples = templesEl;
+const favorWhite = favorWhiteEl;
+const favorBlack = favorBlackEl;
+const favorWhiteN = favorWhiteNEl;
+const favorBlackN = favorBlackNEl;
 const actions = actionsEl;
 const infinity = infinityEl;
 const infinityCanvas = infinityCanvasEl;
@@ -135,21 +177,23 @@ controls.enableDamping = true;
 controls.minDistance = 1.2;
 controls.maxDistance = 6;
 
-scene.add(new AmbientLight(0xf4f4f5, 0.82));
-scene.add(new HemisphereLight(0xfafafa, 0x18181b, 0.78));
-const keyLight = new DirectionalLight(0xfff4dc, 2.05);
+scene.add(new AmbientLight(0xf4efe4, 0.78));
+scene.add(new HemisphereLight(0xf0d78c, 0x0b1020, 0.72));
+const keyLight = new DirectionalLight(0xfff1c9, 2.1);
 keyLight.position.set(3.2, 4.4, 2.4);
 scene.add(keyLight);
-const fillLight = new DirectionalLight(0xd4af37, 0.38);
+const fillLight = new DirectionalLight(0x7aa2d6, 0.42);
 fillLight.position.set(-2.6, 0.4, -1.8);
 scene.add(fillLight);
-const rimLight = new DirectionalLight(0xe4e4e7, 0.42);
+const rimLight = new DirectionalLight(0xf4efe4, 0.38);
 rimLight.position.set(-1.2, 1.6, 2.8);
 scene.add(rimLight);
 
 const { group, cells, pieces } = createTetrahedralBoard();
 group.scale.setScalar(1.12);
 scene.add(group);
+const signature = new GodSignature();
+group.add(signature.group);
 
 const raycaster = new Raycaster();
 const pointer = new Vector2();
@@ -159,6 +203,13 @@ let snapshot: SessionSnapshot = { view: "lobby", match: null, saved: [] };
 let selected: CellId | null = null;
 let pointerDown: { x: number; y: number } | null = null;
 let simulationMatchId: string | null = null;
+let hudOpen = !isCompactViewport(window.innerWidth, window.innerHeight);
+let lastCompact: boolean | null = null;
+let lastGame: GameState | null = null;
+let lastOmenKey = "";
+let omenTimer = 0;
+let lastEndedMatchId: string | null = null;
+let godOmenTimer = 0;
 
 function isSimulation(): boolean {
   return snapshot.match?.mode === "simulation";
@@ -198,7 +249,7 @@ function renderSavedMatches(): void {
     row.className = "saved-match";
     const label = document.createElement("p");
     const stamp = new Date(match.updatedAt).toLocaleString();
-    const mode = match.mode === "simulation" ? "simulation" : "local";
+    const mode = match.mode === "simulation" ? "oracle" : "contest";
     label.textContent = `${match.seats.white} vs ${match.seats.black} · ${mode} · ${match.state.phase} · ${stamp}`;
     const buttons = document.createElement("div");
     const resume = document.createElement("button");
@@ -219,13 +270,101 @@ function renderSavedMatches(): void {
   }
 }
 
+function syncHudDock(): void {
+  const compact = isCompactViewport(window.innerWidth, window.innerHeight);
+  const dock = compact && snapshot.view === "play" ? hud.getBoundingClientRect().height : 0;
+  document.documentElement.style.setProperty("--hud-dock", `${Math.round(dock)}px`);
+}
+
+function renderTemples(game: GameState): void {
+  temples.replaceChildren();
+  const white = templeCounts(game.ownership, "white");
+  const black = templeCounts(game.ownership, "black");
+  for (const god of FACE_GODS) {
+    const chip = document.createElement("div");
+    chip.className = "temple";
+    chip.style.borderColor = god.accent;
+    const title = document.createElement("strong");
+    title.textContent = god.god;
+    const detail = document.createElement("span");
+    detail.textContent = `${white[god.face]} · ${black[god.face]} temples`;
+    chip.append(title, detail);
+    temples.append(chip);
+  }
+}
+
+function renderFavor(game: GameState | null): void {
+  const whiteScore = game?.scores.white ?? 0;
+  const blackScore = game?.scores.black ?? 0;
+  const share = favorShare(whiteScore, blackScore);
+  favorWhite.style.width = `${share.white}%`;
+  favorBlack.style.width = `${share.black}%`;
+  favorWhiteN.textContent = whiteScore.toFixed(0);
+  favorBlackN.textContent = blackScore.toFixed(0);
+}
+
+function showOmen(text: string | null, holdMs = 4200): void {
+  window.clearTimeout(omenTimer);
+  if (!text || snapshot.view !== "play") {
+    omen.hidden = true;
+    omen.textContent = "";
+    return;
+  }
+  omen.hidden = false;
+  omen.textContent = text;
+  omenTimer = window.setTimeout(() => {
+    omen.hidden = true;
+  }, holdMs);
+}
+
+function stopGodMove(): void {
+  window.clearTimeout(godOmenTimer);
+  signature.stop();
+  lastEndedMatchId = null;
+}
+
+function maybePlayGodMove(): void {
+  const match = snapshot.match;
+  if (!match || snapshot.view !== "play") {
+    stopGodMove();
+    return;
+  }
+  if (match.state.phase !== "ended") {
+    if (lastEndedMatchId === match.id) {
+      stopGodMove();
+    }
+    return;
+  }
+  if (lastEndedMatchId === match.id) {
+    return;
+  }
+  lastEndedMatchId = match.id;
+  try {
+    const result = godImpact(match.state, match.history);
+    signature.play(result.winner.face, cells, performance.now());
+    window.clearTimeout(godOmenTimer);
+    godOmenTimer = window.setTimeout(() => {
+      showOmen(godImpactBanner(result), 5200);
+    }, 1800);
+  } catch (error) {
+    console.error(error);
+    signature.stop();
+  }
+}
+
 function renderHud(): void {
   const game = currentGame();
-  hint.textContent = isSimulation()
-    ? "Watching a simulation · Drag to rotate · Scroll to zoom"
-    : COPY.hint;
+  const compact = isCompactViewport(window.innerWidth, window.innerHeight);
+  hint.textContent = playHint(compact, isSimulation());
   lobby.classList.toggle("hidden", snapshot.view !== "lobby");
   handoff.classList.toggle("hidden", snapshot.view !== "handoff");
+  app.classList.toggle("is-lobby", snapshot.view === "lobby");
+  app.classList.toggle("is-handoff", snapshot.view === "handoff");
+  app.classList.toggle("is-play", snapshot.view === "play");
+  hud.classList.toggle("is-open", hudOpen || !compact);
+  hudToggle.hidden = !compact;
+  hudToggle.setAttribute("aria-expanded", hudOpen || !compact ? "true" : "false");
+  hudToggle.textContent = hudOpen ? "Hide" : "Match";
   lobbyReturn.hidden = snapshot.view === "lobby";
   lobbyReturn.textContent = COPY.hud.lobby;
   const showSimToggle =
@@ -236,12 +375,18 @@ function renderHud(): void {
 
   if (!game) {
     phase.textContent = COPY.lobby.title;
-    status.textContent = "Start a local match or run a simulation";
-    score.textContent = "Score W 0 · B 0";
-    rank.textContent = "Rank W Ω1 Infyn · B Ω1 Infyn";
+    status.textContent = "Enter the contest or consult the oracle";
+    score.textContent = "Favor 0 · 0";
+    rank.textContent = "Mortal · Ω1 Infyn";
     affect.textContent = "Love / hate / loyalty";
     selection.textContent = formatCell(null);
+    temples.replaceChildren();
+    renderFavor(null);
     actions.replaceChildren();
+    showOmen(null);
+    lastGame = null;
+    lastOmenKey = "";
+    stopGodMove();
     return;
   }
 
@@ -249,25 +394,34 @@ function renderHud(): void {
   phase.textContent = COPY.phase[game.phase];
   status.textContent =
     game.phase === "ended"
-      ? `Winner: ${
+      ? `Laurels: ${
           game.winner === "white" || game.winner === "black"
             ? snapshot.match?.seats[game.winner] ?? game.winner
             : "draw"
         }`
-      : `${seatName(game)} · cash ${player.cash} · turn ${game.turn}`;
-  score.textContent = `Score W ${game.scores.white.toFixed(1)} · B ${game.scores.black.toFixed(1)}`;
+      : `${seatName(game)} · ${player.cash} drachmae · turn ${game.turn}`;
+  score.textContent = `Favor ${game.scores.white.toFixed(1)} · ${game.scores.black.toFixed(1)}`;
   const ranked = rankGame(game);
   const whiteRank = ranked.find((card) => card.id === "white");
   const blackRank = ranked.find((card) => card.id === "black");
   const leader = ranked[0];
-  rank.textContent = `Rank W ${whiteRank?.bet.glyph} ${whiteRank?.bet.name} · B ${blackRank?.bet.glyph} ${blackRank?.bet.name} · Lead ${leader?.id ?? "none"}`;
+  rank.textContent = `${divineOrder(whiteRank?.bet.house ?? "clyma")} ${whiteRank?.bet.glyph} ${whiteRank?.bet.name} · ${divineOrder(blackRank?.bet.house ?? "clyma")} ${blackRank?.bet.glyph} ${blackRank?.bet.name} · Lead ${leader?.id ?? "none"}`;
   affect.textContent = `L ${player.affect.love.toFixed(1)} · H ${player.affect.hate.toFixed(1)} · Y ${player.affect.loyalty.toFixed(1)} · J ${player.affect.jealousy.toFixed(1)}`;
   selection.textContent = formatCell(selected);
+  renderTemples(game);
+  renderFavor(game);
+  const seats = snapshot.match?.seats ?? COPY.players;
+  const omenKey = `${game.ply}:${game.phase}:${game.players.white.captures}:${game.players.black.captures}:${game.turn}`;
+  if (omenKey !== lastOmenKey) {
+    showOmen(omenBetween(lastGame, game, seats));
+    lastOmenKey = omenKey;
+    lastGame = game;
+  }
 
   if (snapshot.view === "handoff") {
     const nextName = snapshot.match?.seats[game.current] ?? COPY.players[game.current];
-    handoffTitle.textContent = `${nextName} to play`;
-    handoffCopy.textContent = "Pass the device, then continue.";
+    handoffTitle.textContent = `${nextName} approaches`;
+    handoffCopy.textContent = "Pass the device, then approach the altar.";
     handoffReady.textContent = COPY.handoff.ready;
   }
 
@@ -306,6 +460,8 @@ function paint(): void {
     syncPieces(pieces, game);
   }
   renderHud();
+  maybePlayGodMove();
+  syncHudDock();
 }
 
 async function dispatch(command: Command): Promise<void> {
@@ -322,6 +478,16 @@ function resize(): void {
   camera.aspect = width / height;
   camera.updateProjectionMatrix();
   renderer.setSize(width, height);
+  const compact = isCompactViewport(width, height);
+  document.documentElement.classList.toggle("is-compact", compact);
+  if (lastCompact !== compact) {
+    lastCompact = compact;
+    hudOpen = !compact;
+    camera.position.setLength(cameraDistanceForViewport(width, height));
+    paint();
+    return;
+  }
+  syncHudDock();
 }
 
 function pickCell(event: PointerEvent): void {
@@ -377,9 +543,16 @@ canvas.addEventListener("pointerup", (event) => {
   pickCell(event);
 });
 
+hudToggle.addEventListener("click", () => {
+  hudOpen = !hudOpen;
+  paint();
+});
+
 window.addEventListener("resize", resize);
+resize();
 
 function tick(): void {
+  signature.update(performance.now());
   controls.update();
   renderer.render(scene, camera);
   requestAnimationFrame(tick);
@@ -433,6 +606,7 @@ lobbyReturn.addEventListener("click", () => {
   selected = null;
   runner?.stop();
   simulationMatchId = null;
+  stopGodMove();
   void session?.leaveToLobby();
 });
 

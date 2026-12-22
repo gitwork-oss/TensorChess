@@ -18,6 +18,7 @@ The rules engine lives in [`engine/`](engine/) and has no Three.js or DOM import
 - Each face is subdivided into a triangular grid with 8 divisions per edge
 - 64 cells per face, 256 cells total
 - Faces map to LIFE layers: instinct, emotion, logic, spirit
+- Those faces are held by Ares, Aphrodite, Athena, and Zeus
 
 ## Turn
 
@@ -29,7 +30,7 @@ Each turn has three phases:
 
 ## Win
 
-After the turn limit, the winner is the player with the higher LIFE score:
+After the turn limit, the winner is the player with the higher LIFE score, shown in the HUD as divine favor:
 
 `sum(face coherence) - conflict`
 

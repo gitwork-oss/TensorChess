@@ -11,7 +11,7 @@ import type { LocalMatch, SessionSnapshot, SessionView } from "./types.ts";
 type Listener = (snapshot: SessionSnapshot) => void;
 
 function defaultSeats(): Record<PlayerId, string> {
-  return { white: "White", black: "Black" };
+  return { white: COPY.players.white, black: COPY.players.black };
 }
 
 function cleanName(value: string, fallback: string): string {

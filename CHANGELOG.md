@@ -32,3 +32,8 @@ First playable TensorChess release.
 
 - Public repo at [gitwork-oss/TensorChess](https://github.com/gitwork-oss/TensorChess)
 - Playable build at [gitwork-oss.github.io/TensorChess](https://gitwork-oss.github.io/TensorChess/)
+- Compact mobile layout with a GitHub header link, bottom match sheet, and touch hints
+- Olympus theme: Ares, Aphrodite, Athena, and Zeus hold the four faces
+- Favor bars, temple counts, divine orders, and omen banners
+- Critical CSS in the document head to stop the unstyled flash
+- End of contest god signature moves, scored by face-local best effort

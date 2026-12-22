@@ -1,0 +1,44 @@
+import { describe, expect, it } from "vitest";
+import {
+  COMPACT_LANDSCAPE_CAMERA_DISTANCE,
+  COMPACT_PORTRAIT_CAMERA_DISTANCE,
+  DESKTOP_CAMERA_DISTANCE,
+  cameraDistanceForViewport,
+  isCompactViewport,
+  playHint,
+} from "../layout.ts";
+
+describe("compact viewport", () => {
+  it("treats phone widths and short landscape heights as compact", () => {
+    expect(isCompactViewport(390, 844)).toBe(true);
+    expect(isCompactViewport(844, 390)).toBe(true);
+    expect(isCompactViewport(1280, 800)).toBe(false);
+  });
+
+  it("rejects invalid viewport sizes", () => {
+    expect(() => isCompactViewport(0, 844)).toThrow(/positive finite/);
+    expect(() => isCompactViewport(390, Number.NaN)).toThrow(/positive finite/);
+  });
+});
+
+describe("play hints", () => {
+  it("uses tap and pinch copy on compact screens", () => {
+    expect(playHint(true, false)).toMatch(/Tap a piece/);
+    expect(playHint(true, false)).toMatch(/Pinch to zoom/);
+    expect(playHint(true, true)).toMatch(/Pinch to zoom/);
+  });
+
+  it("keeps click and scroll copy on desktop", () => {
+    expect(playHint(false, false)).toMatch(/Click a piece/);
+    expect(playHint(false, false)).toMatch(/Scroll to zoom/);
+    expect(playHint(false, true)).toMatch(/Scroll to zoom/);
+  });
+});
+
+describe("camera distance", () => {
+  it("pulls the tetrahedron back on compact portrait screens", () => {
+    expect(cameraDistanceForViewport(390, 844)).toBe(COMPACT_PORTRAIT_CAMERA_DISTANCE);
+    expect(cameraDistanceForViewport(844, 390)).toBe(COMPACT_LANDSCAPE_CAMERA_DISTANCE);
+    expect(cameraDistanceForViewport(1280, 800)).toBe(DESKTOP_CAMERA_DISTANCE);
+  });
+});

@@ -3,8 +3,57 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b1020" />
     <title>TensorChess</title>
+    <style>
+      html, body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #0b1020;
+        color: #f4efe4;
+        font-family: Palatino, "Palatino Linotype", "Times New Roman", serif;
+      }
+      #app { position: relative; width: 100%; height: 100%; }
+      #board { display: block; width: 100%; height: 100%; background: #0b1020; }
+      .topbar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 12px;
+      }
+      .topbar h1 { margin: 0; font-size: 1.05rem; font-weight: 650; }
+      .overlay {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: rgba(11, 16, 32, 0.72);
+      }
+      .overlay.hidden { display: none; }
+      .overlay-card {
+        width: min(420px, calc(100vw - 32px));
+        padding: 18px;
+        background: #141a2e;
+        color: #f4efe4;
+        border: 1px solid rgba(240, 215, 140, 0.35);
+        border-radius: 16px;
+      }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
     <audio id="bgm" src="./audio/tendts-cosmic-swimmer.mp3" autoplay loop preload="auto" playsinline></audio>
@@ -24,46 +73,89 @@
         window.addEventListener("pageshow", kick);
       })();
     </script>
-    <div id="app">
+    <div id="app" class="is-lobby">
       <canvas id="board"></canvas>
-      <header class="hud">
+      <header class="topbar">
         <h1>TensorChess</h1>
-        <p class="hint" id="hint">Drag to rotate · Scroll to zoom · Click a piece, then a legal cell</p>
-        <p id="phase">Chess: move or capture</p>
-        <p id="status">White to move</p>
-        <p id="score">Score W 0 · B 0</p>
-        <p id="rank">Rank W Ω1 Infyn · B Ω1 Infyn</p>
-        <p id="affect">Love / hate / loyalty</p>
-        <p id="selection">Selected: none</p>
-        <div class="actions" id="actions"></div>
-        <button id="sim-toggle" class="hud-lobby" type="button" hidden>Pause simulation</button>
-        <button id="lobby-return" class="hud-lobby" type="button">Lobby</button>
+        <a
+          class="icon-btn"
+          href="https://github.com/gitwork-oss/TensorChess"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Open source on GitHub"
+          title="Open source"
+        >
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.04-.02-2.05-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.3 3.5 1 .11-.79.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22 0 1.61-.01 2.9-.01 3.29 0 .32.22.7.82.58A12.01 12.01 0 0 0 24 12c0-6.63-5.37-12-12-12Z" />
+          </svg>
+        </a>
       </header>
+      <p id="omen" class="omen" hidden></p>
+      <aside class="hud" id="hud">
+        <div class="hud-bar">
+          <p id="phase">Contest of Ares: move or capture</p>
+          <button id="hud-toggle" class="hud-toggle" type="button" aria-expanded="true" aria-controls="hud-details">
+            Match
+          </button>
+        </div>
+        <p id="status">Olympian to move</p>
+        <div class="favor" id="favor">
+          <div class="favor-row">
+            <span>Olympian</span>
+            <div class="favor-track"><i id="favor-white"></i></div>
+            <span id="favor-white-n">0</span>
+          </div>
+          <div class="favor-row">
+            <span>Hades</span>
+            <div class="favor-track hades"><i id="favor-black"></i></div>
+            <span id="favor-black-n">0</span>
+          </div>
+        </div>
+        <div class="actions" id="actions"></div>
+        <div class="hud-details" id="hud-details">
+          <p class="hint" id="hint">Drag to rotate · Scroll to zoom · Click a piece, then a legal cell</p>
+          <p id="score">Favor 0 · 0</p>
+          <p id="rank">Mortal · Ω1 Infyn</p>
+          <div id="temples" class="temples"></div>
+          <p id="affect">Love / hate / loyalty</p>
+          <p id="selection">Selected: none</p>
+        </div>
+        <button id="sim-toggle" class="hud-lobby" type="button" hidden>Pause oracle</button>
+        <button id="lobby-return" class="hud-lobby" type="button">Return to lobby</button>
+      </aside>
       <section id="lobby" class="overlay">
         <div class="overlay-card">
+          <p class="eyebrow">Four faces. Four gods.</p>
           <h2>TensorChess</h2>
-          <p>Play a local 2 player match, or run a simulation where both sides choose LIFE-scoring moves.</p>
+          <p>Ares, Aphrodite, Athena, and Zeus hold the tetrahedron. Two champions contest the marble, raise temples, and turn the world.</p>
+          <ul class="god-row">
+            <li><span class="god-dot ares"></span>Ares</li>
+            <li><span class="god-dot aphrodite"></span>Aphrodite</li>
+            <li><span class="god-dot athena"></span>Athena</li>
+            <li><span class="god-dot zeus"></span>Zeus</li>
+          </ul>
           <label>
-            White player
-            <input id="white-name" type="text" maxlength="24" value="White" />
+            Olympian champion
+            <input id="white-name" type="text" maxlength="24" value="Olympian" />
           </label>
           <label>
-            Black player
-            <input id="black-name" type="text" maxlength="24" value="Black" />
+            Underworld champion
+            <input id="black-name" type="text" maxlength="24" value="Hades" />
           </label>
           <div class="lobby-actions">
-            <button id="start-match" type="button">Start match</button>
-            <button id="start-sim" type="button">Run simulation</button>
+            <button id="start-match" type="button">Enter the contest</button>
+            <button id="start-sim" type="button">Consult the oracle</button>
           </div>
-          <h3>Saved matches</h3>
+          <h3>Saved contests</h3>
           <div id="saved-matches" class="saved-matches"></div>
         </div>
       </section>
       <section id="handoff" class="overlay hidden">
         <div class="overlay-card">
+          <p class="eyebrow">Pass the marble</p>
           <h2 id="handoff-title">Pass the device</h2>
-          <p id="handoff-copy">The next player is up.</p>
-          <button id="handoff-ready" type="button">Continue</button>
+          <p id="handoff-copy">The next champion is up.</p>
+          <button id="handoff-ready" type="button">Approach the altar</button>
         </div>
       </section>
       <div class="infinity-dock">
