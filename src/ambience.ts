@@ -218,7 +218,7 @@ export function mountAmbience(
     const time = audio.currentTime;
     const pulse = playing ? beatPulse(time) : 0;
     const rhythm = pulse;
-    const breath = playing ? 1 + 0.07 * rhythm : 1;
+    const breath = playing ? 1 + 0.035 * rhythm : 1;
     const scale = 52 * breath;
     drawCurve(scale);
 
@@ -247,7 +247,7 @@ export function mountAmbience(
       if (trail.length > 36) {
         trail.shift();
       }
-      const radius = 3.6 + 4.4 * rhythm;
+      const radius = 3.8 + 2.2 * rhythm;
       ctx.fillStyle = "#2dd4bf";
       ctx.shadowColor = "#2dd4bf";
       ctx.shadowBlur = 8 + 14 * rhythm;

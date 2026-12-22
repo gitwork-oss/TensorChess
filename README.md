@@ -35,7 +35,7 @@ After the turn limit, the winner is the player with the higher LIFE score:
 
 ## Ambience
 
-The original **Tendts — Cosmic Swimmer** track loops in the background at 114 BPM. The infinity ball completes one lap per bar and pulses on the beat. Playback gain is mapped through a sigmoid and clamped below device volume. Click the infinity sign to stop the music.
+The original **Tendts — Cosmic Swimmer** track loops in the background at 114 BPM. The infinity ball completes one lap every two bars and pulses on the half-note. Playback gain is mapped through a sigmoid and clamped below device volume. Click the infinity sign to stop the music.
 
 ## Local 2 player
 

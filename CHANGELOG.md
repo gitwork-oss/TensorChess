@@ -25,7 +25,8 @@ First playable TensorChess release.
 ### Ranking and ambience
 
 - Extractable Omegabet ranking from `Ω1 Infyn` to `Ω52 Omne`
-- Tendts — Cosmic Swimmer on mount, with a tempo-synced infinity ball and clamped volume
+- Tendts — Cosmic Swimmer original mix on mount, with a tempo-synced infinity ball and clamped volume
+- Infinity ball completes one lap every two bars of the 114 BPM original and pulses on the half-note
 
 ### Ship
 

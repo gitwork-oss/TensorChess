@@ -26,8 +26,8 @@ describe("sigmoid volume", () => {
 });
 
 describe("song tempo", () => {
-  it("locks one infinity loop to a 114 BPM bar", () => {
-    expect(barDurationSec()).toBeCloseTo(240 / 114);
+  it("locks one infinity loop to two 114 BPM bars", () => {
+    expect(barDurationSec()).toBeCloseTo(480 / 114);
     expect(infinityThetaAt(0)).toBeCloseTo(0);
     expect(infinityThetaAt(barDurationSec())).toBeCloseTo(0);
     expect(infinityThetaAt(barDurationSec() / 2)).toBeCloseTo(Math.PI);

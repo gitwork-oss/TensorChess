@@ -1,5 +1,7 @@
 export const COSMIC_SWIMMER_BPM = 114;
-export const BEATS_PER_INFINITY_LOOP = 4;
+/** One infinity lap every two bars of the original 114 BPM mix. */
+export const BEATS_PER_INFINITY_LOOP = 8;
+export const BEATS_PER_PULSE = 2;
 export const VOLUME_FLOOR = 0.05;
 export const VOLUME_CEIL = 0.36;
 export const DEFAULT_VOLUME_CONTROL = 0.42;
@@ -33,8 +35,8 @@ export function infinityThetaAt(timeSec: number, bpm = COSMIC_SWIMMER_BPM): numb
 }
 
 export function beatPulse(timeSec: number, bpm = COSMIC_SWIMMER_BPM): number {
-  const phase = beatsAt(timeSec, bpm) % 1;
-  return Math.exp(-phase * 7);
+  const phase = (beatsAt(timeSec, bpm) / BEATS_PER_PULSE) % 1;
+  return Math.exp(-phase * 5);
 }
 
 export function barDurationSec(bpm = COSMIC_SWIMMER_BPM): number {
