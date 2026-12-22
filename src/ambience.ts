@@ -195,7 +195,7 @@ export function mountAmbience(
   function drawCurve(scale: number): void {
     const cx = WIDTH / 2;
     const cy = HEIGHT / 2;
-    ctx.strokeStyle = "#f0c14b";
+    ctx.strokeStyle = "#d4af37";
     ctx.lineWidth = 2.2;
     ctx.globalAlpha = playing ? 0.95 : 0.45;
     ctx.beginPath();
@@ -230,7 +230,7 @@ export function mountAmbience(
       for (let i = 0; i < trail.length; i++) {
         const point = trail[i];
         const alpha = (i + 1) / trail.length;
-        ctx.fillStyle = `rgba(126, 200, 227, ${alpha * 0.7})`;
+        ctx.fillStyle = `rgba(45, 212, 191, ${alpha * 0.7})`;
         ctx.beginPath();
         ctx.arc(
           WIDTH / 2 + point.x * scale,
@@ -248,8 +248,8 @@ export function mountAmbience(
         trail.shift();
       }
       const radius = 3.6 + 4.4 * rhythm;
-      ctx.fillStyle = "#7ec8e3";
-      ctx.shadowColor = "#7ec8e3";
+      ctx.fillStyle = "#2dd4bf";
+      ctx.shadowColor = "#2dd4bf";
       ctx.shadowBlur = 8 + 14 * rhythm;
       ctx.beginPath();
       ctx.arc(

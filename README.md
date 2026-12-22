@@ -2,6 +2,10 @@
 
 A 3D chess game on the four triangular planes of a tetrahedron.
 
+Version: `0.1.genesis`
+
+Changelog: [`CHANGELOG.md`](CHANGELOG.md)
+
 Public repo: [github.com/gitwork-oss/TensorChess](https://github.com/gitwork-oss/TensorChess)
 
 Play: [gitwork-oss.github.io/TensorChess](https://gitwork-oss.github.io/TensorChess/)
@@ -32,6 +36,16 @@ After the turn limit, the winner is the player with the higher LIFE score:
 ## Ambience
 
 The original **Tendts — Cosmic Swimmer** track loops in the background at 114 BPM. The infinity ball completes one lap per bar and pulses on the beat. Playback gain is mapped through a sigmoid and clamped below device volume. Click the infinity sign to stop the music.
+
+## Local 2 player
+
+Two people share one device. The lobby starts a named match, then a handoff screen appears after each full turn. Every action is stored in IndexedDB through a repository adapter, so a match can be resumed later.
+
+Match storage lives in [`persist/`](persist/) behind a `MatchRepository` interface. The host session is the facade that applies engine commands and writes the memento after each move.
+
+## Simulation
+
+The lobby can also run a simulation. Both sides use a greedy LIFE-score policy: each legal command is scored by the resulting self-minus-opponent LIFE total, with a small capture and buy bonus. The runner applies one command at a time so the board can be watched, paused, and resumed. If a side has no legal chess move, the engine offers `SkipChess` so the turn can continue.
 
 ## Ranking
 

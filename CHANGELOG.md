@@ -1,0 +1,33 @@
+# Changelog
+
+## 0.1.genesis — 2026-12-23
+
+First playable TensorChess release.
+
+### Board
+
+- Rotatable tetrahedral board with four triangular faces and 256 clickable cells
+- Staunton-style pieces that stand upright on each face
+- Stage colors drawn from the gitwork palette: zinc, teal, pitch green, and gold
+
+### Rules
+
+- Extractable rules engine with chess, Monopoly buy/rent, and vertex twists
+- LIFE win after the turn limit: face coherence minus conflict
+- `SkipChess` when the current side has no legal chess move
+
+### Play
+
+- Local 2 player lobby with named seats and a handoff screen
+- Match history saved in IndexedDB and resumable from the lobby
+- Simulation mode where both sides play a greedy LIFE-score policy, with pause and resume
+
+### Ranking and ambience
+
+- Extractable Omegabet ranking from `Ω1 Infyn` to `Ω52 Omne`
+- Tendts — Cosmic Swimmer on mount, with a tempo-synced infinity ball and clamped volume
+
+### Ship
+
+- Public repo at [gitwork-oss/TensorChess](https://github.com/gitwork-oss/TensorChess)
+- Playable build at [gitwork-oss.github.io/TensorChess](https://gitwork-oss.github.io/TensorChess/)

@@ -36,7 +36,36 @@
         <p id="affect">Love / hate / loyalty</p>
         <p id="selection">Selected: none</p>
         <div class="actions" id="actions"></div>
+        <button id="sim-toggle" class="hud-lobby" type="button" hidden>Pause simulation</button>
+        <button id="lobby-return" class="hud-lobby" type="button">Lobby</button>
       </header>
+      <section id="lobby" class="overlay">
+        <div class="overlay-card">
+          <h2>TensorChess</h2>
+          <p>Play a local 2 player match, or run a simulation where both sides choose LIFE-scoring moves.</p>
+          <label>
+            White player
+            <input id="white-name" type="text" maxlength="24" value="White" />
+          </label>
+          <label>
+            Black player
+            <input id="black-name" type="text" maxlength="24" value="Black" />
+          </label>
+          <div class="lobby-actions">
+            <button id="start-match" type="button">Start match</button>
+            <button id="start-sim" type="button">Run simulation</button>
+          </div>
+          <h3>Saved matches</h3>
+          <div id="saved-matches" class="saved-matches"></div>
+        </div>
+      </section>
+      <section id="handoff" class="overlay hidden">
+        <div class="overlay-card">
+          <h2 id="handoff-title">Pass the device</h2>
+          <p id="handoff-copy">The next player is up.</p>
+          <button id="handoff-ready" type="button">Continue</button>
+        </div>
+      </section>
       <div class="infinity-dock">
         <button id="infinity" class="infinity" type="button" aria-pressed="false" aria-label="Play Tendts Cosmic Swimmer">
           <canvas id="infinity-curve"></canvas>

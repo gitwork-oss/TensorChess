@@ -142,7 +142,31 @@ export function apply(state: GameState, command: Command): GameState {
     return finishTurn(state);
   }
 
+  if (command.type === "SkipChess") {
+    if (state.phase !== "chess") {
+      throw new Error("Skip chess is only legal in the chess phase");
+    }
+    if (legalChessCommands(state).length > 0) {
+      throw new Error("Chess can be skipped only when no move is legal");
+    }
+    return refreshScores({
+      ...state,
+      phase: "twist",
+      pendingBuy: null,
+    });
+  }
+
   throw new Error("Unknown command");
+}
+
+function legalChessCommands(state: GameState): Command[] {
+  const commands: Command[] = [];
+  for (const piece of state.pieces.filter((candidate) => candidate.owner === state.current)) {
+    for (const to of legalMovesFor(state, piece)) {
+      commands.push({ type: "MovePiece", from: piece.cell, to });
+    }
+  }
+  return commands;
 }
 
 export function legalCommands(state: GameState): Command[] {
@@ -167,11 +191,6 @@ export function legalCommands(state: GameState): Command[] {
     return commands;
   }
 
-  const commands: Command[] = [];
-  for (const piece of state.pieces.filter((candidate) => candidate.owner === state.current)) {
-    for (const to of legalMovesFor(state, piece)) {
-      commands.push({ type: "MovePiece", from: piece.cell, to });
-    }
-  }
-  return commands;
+  const commands = legalChessCommands(state);
+  return commands.length > 0 ? commands : [{ type: "SkipChess" }];
 }

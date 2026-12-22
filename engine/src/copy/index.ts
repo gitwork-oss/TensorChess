@@ -21,6 +21,29 @@ export const COPY = {
     buy: "Buy cell",
     skipBuy: "Skip buy",
     skipTwist: "Skip twist",
+    skipChess: "Skip chess",
     twist: "Twist",
+  },
+  lobby: {
+    title: "TensorChess",
+    start: "Start match",
+    simulate: "Run simulation",
+    resume: "Resume",
+    remove: "Delete",
+    empty: "No saved matches yet",
+    white: "White player",
+    black: "Black player",
+  },
+  handoff: {
+    ready: "Continue",
+  },
+  hud: {
+    lobby: "Lobby",
+    pause: "Pause simulation",
+    resume: "Resume simulation",
+  },
+  simulation: {
+    white: "Sim White",
+    black: "Sim Black",
   },
 } as const;

@@ -90,12 +90,17 @@ export type SkipTwistCommand = {
   type: "SkipTwist";
 };
 
+export type SkipChessCommand = {
+  type: "SkipChess";
+};
+
 export type Command =
   | MovePieceCommand
   | BuyCellCommand
   | SkipBuyCommand
   | TwistVertexCommand
-  | SkipTwistCommand;
+  | SkipTwistCommand
+  | SkipChessCommand;
 
 export type ScoreBreakdown = {
   coherence: [number, number, number, number];

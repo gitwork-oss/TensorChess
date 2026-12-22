@@ -11,15 +11,16 @@ import {
   type Material,
 } from "three";
 import type { PieceKind, PlayerId } from "../engine/src/index.ts";
-
-const WHITE = 0xf7f1e3;
-const BLACK = 0x8b97a6;
+import { THEME } from "./theme.ts";
 
 function materialFor(owner: PlayerId): MeshStandardMaterial {
+  const white = owner === "white";
   return new MeshStandardMaterial({
-    color: owner === "white" ? WHITE : BLACK,
-    roughness: owner === "white" ? 0.34 : 0.4,
-    metalness: owner === "white" ? 0.08 : 0.18,
+    color: white ? THEME.whitePiece : THEME.blackPiece,
+    roughness: white ? 0.32 : 0.38,
+    metalness: white ? 0.06 : 0.18,
+    emissive: white ? 0xf4f4f5 : 0x18181b,
+    emissiveIntensity: white ? 0.1 : 0.08,
   });
 }
 
@@ -195,7 +196,7 @@ const BUILDERS: Record<PieceKind, (material: MeshStandardMaterial) => Group> = {
 
 export function createPieceMesh(kind: PieceKind, owner: PlayerId): Group {
   const piece = BUILDERS[kind](materialFor(owner));
-  piece.scale.setScalar(0.17);
+  piece.scale.setScalar(0.24);
   return piece;
 }
 

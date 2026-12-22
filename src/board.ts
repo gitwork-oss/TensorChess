@@ -19,6 +19,7 @@ import {
   type GameState,
 } from "../engine/src/index.ts";
 import { createPieceMesh, disposeObject } from "./pieces.ts";
+import { FACE_ACCENTS, THEME } from "./theme.ts";
 
 export { FACE_DIVISIONS };
 export type { CellId };
@@ -28,12 +29,18 @@ export type BoardCell = CellId & {
   baseColor: Color;
 };
 
-const LIGHT = new Color("#e8d7a8");
-const DARK = new Color("#3f6b4a");
-const HIGHLIGHT = new Color("#f0c14b");
-const LEGAL = new Color("#7ec8e3");
-const EDGE = new Color("#d7dee8");
+const LIGHT = new Color(THEME.lightCell);
+const DARK = new Color(THEME.darkCell);
+const HIGHLIGHT = new Color(THEME.highlight);
+const LEGAL = new Color(THEME.legal);
+const EDGE = new Color(THEME.edge);
 const UP = new Vector3(0, 1, 0);
+
+function cellBaseColor(face: number, up: boolean): Color {
+  const accent = new Color(FACE_ACCENTS[face] ?? THEME.brand);
+  const base = (up ? LIGHT : DARK).clone();
+  return base.lerp(accent, up ? 0.14 : 0.28);
+}
 
 function triangleGeometry(a: Vector3, b: Vector3, c: Vector3): BufferGeometry {
   const geometry = new BufferGeometry();
@@ -78,7 +85,10 @@ function createEdgeLines(): LineSegments {
 
   const geometry = new BufferGeometry();
   geometry.setAttribute("position", new Float32BufferAttribute(positions, 3));
-  return new LineSegments(geometry, new LineBasicMaterial({ color: EDGE }));
+  return new LineSegments(
+    geometry,
+    new LineBasicMaterial({ color: EDGE, transparent: true, opacity: 0.7 }),
+  );
 }
 
 function faceNormal(corners: [{ x: number; y: number; z: number }, { x: number; y: number; z: number }, { x: number; y: number; z: number }]): Vector3 {
@@ -115,11 +125,11 @@ export function createTetrahedralBoard(): {
 
   for (const cell of DEFAULT_TOPOLOGY.cells) {
     const [a, b, c] = inset(cell.corners);
-    const color = (cell.up ? LIGHT : DARK).clone();
+    const color = cellBaseColor(cell.face, cell.up);
     const material = new MeshStandardMaterial({
       color,
-      roughness: 0.55,
-      metalness: 0.05,
+      roughness: cell.up ? 0.38 : 0.58,
+      metalness: cell.up ? 0.08 : 0.16,
       side: DoubleSide,
       flatShading: true,
     });
