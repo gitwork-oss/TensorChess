@@ -2,6 +2,14 @@
 
 Versions use `0.MINOR.name`. The name marks the release theme.
 
+## 0.3.seal — 2026-12-23
+
+Gold tetrahedron seal for the tab icon and social preview.
+
+### Ship
+
+- Favicon ICO, Apple touch icon, and Open Graph image from the gold tetrahedron seal
+
 ## 0.2.olympus — 2026-12-23
 
 Olympus contest release: mobile play, face gods, and end-of-match signature moves.

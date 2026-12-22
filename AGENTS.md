@@ -23,7 +23,7 @@ TensorChess is a Vite + Three.js host around an extractable rules engine. Keep t
 
 ## Versioning
 
-- App version style is `0.MINOR.name`, matching `0.1.genesis` and `0.2.olympus`.
+- App version style is `0.MINOR.name`, matching `0.1.genesis`, `0.2.olympus`, and `0.3.seal`.
 - Bump `package.json`, `package-lock.json`, and `README.md` together.
 - Add a new `CHANGELOG.md` section for that version. Do not append later work onto an older release.
 - Engine and rank package versions stay independent unless those packages themselves change.
