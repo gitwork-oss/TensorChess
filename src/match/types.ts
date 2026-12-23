@@ -1,7 +1,16 @@
 import type { Command, GameState, PlayerId } from "../../engine/src/index.ts";
 
-export type MatchMode = "local-2p" | "simulation";
-export type SessionView = "lobby" | "handoff" | "play";
+export type MatchMode = "simulation" | "lan";
+export type SessionView = "lobby" | "play" | "waiting";
+
+export type LanPresence = {
+  role: "host" | "guest";
+  seat: PlayerId;
+  roomCode: string;
+  joinUrls: string[];
+  waiting: boolean;
+  notice: string | null;
+};
 
 export type LocalMatch = {
   id: string;
@@ -18,4 +27,6 @@ export type SessionSnapshot = {
   view: SessionView;
   match: LocalMatch | null;
   saved: LocalMatch[];
+  lan: LanPresence | null;
+  notice: string | null;
 };

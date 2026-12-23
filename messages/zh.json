@@ -37,7 +37,6 @@
     },
     "lobby": {
       "title": "TensorChess",
-      "start": "进入对局",
       "simulate": "请教神谕",
       "resume": "继续",
       "remove": "删除",
@@ -47,15 +46,27 @@
       "oracleTitle": "神谕应当拥立哪一位神？",
       "oracleCancel": "返回对局",
       "leaveSanctuary": "离开圣域",
-      "enterSanctuary": "进入圣域"
-    },
-    "handoff": {
-      "ready": "走近祭坛"
+      "enterSanctuary": "进入圣域",
+      "hostLan": "主持局域网对局",
+      "joinLan": "加入局域网对局",
+      "roomCode": "房间代码",
+      "lanNeedsRelay": "局域网对局需要在一台机器上运行 npm run lan。",
+      "lanWaiting": "等待冥界冠军加入",
+      "lanJoinHint": "加入地址 {url}",
+      "lanRoom": "房间 {code}",
+      "lanCancel": "取消局域网对局",
+      "peerLeft": "另一位冠军已离开对局",
+      "lanRelayClosed": "局域网中继已关闭",
+      "sessionFailed": "对局无法开始。"
     },
     "hud": {
       "lobby": "返回大厅",
       "pause": "暂停神谕",
-      "resume": "继续神谕"
+      "resume": "继续神谕",
+      "toMove": "{seat} 行棋",
+      "yourTurn": "轮到你了，{seat}",
+      "waitingTurn": "等待 {seat}",
+      "turnMeta": "{cash} 德拉克马 · 第 {turn} 回合"
     },
     "simulation": {
       "white": "神谕",
@@ -74,14 +85,7 @@
     "eyebrow": "四面。四神。",
     "blurb": "Ares、Aphrodite、Athena 与 Zeus 镇守四面体。两位冠军争夺大理石，升起神庙，并转动世界。",
     "saved": "已保存的对局",
-    "idle": "进入对局或请教神谕"
-  },
-  "handoff": {
-    "eyebrow": "传递大理石",
-    "title": "传递设备",
-    "waiting": "下一位冠军上场。",
-    "approaches": "{name} 走近",
-    "pass": "请传递设备，然后走近祭坛。"
+    "idle": "主持局域网对局或请教神谕"
   },
   "hud": {
     "hide": "隐藏",

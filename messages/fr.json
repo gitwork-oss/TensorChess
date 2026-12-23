@@ -37,7 +37,6 @@
     },
     "lobby": {
       "title": "TensorChess",
-      "start": "Entrer dans le tournoi",
       "simulate": "Consulter l'oracle",
       "resume": "Reprendre",
       "remove": "Supprimer",
@@ -47,15 +46,27 @@
       "oracleTitle": "Quel dieu l'oracle doit-il introniser ?",
       "oracleCancel": "Revenir au tournoi",
       "leaveSanctuary": "Quitter le sanctuaire",
-      "enterSanctuary": "Entrer dans le sanctuaire"
-    },
-    "handoff": {
-      "ready": "Approcher l'autel"
+      "enterSanctuary": "Entrer dans le sanctuaire",
+      "hostLan": "Héberger un tournoi LAN",
+      "joinLan": "Rejoindre un tournoi LAN",
+      "roomCode": "Code de salle",
+      "lanNeedsRelay": "Le jeu en LAN nécessite npm run lan sur une machine.",
+      "lanWaiting": "En attente du champion des Enfers",
+      "lanJoinHint": "Rejoindre sur {url}",
+      "lanRoom": "Salle {code}",
+      "lanCancel": "Annuler le tournoi LAN",
+      "peerLeft": "L'autre champion a quitté le tournoi",
+      "lanRelayClosed": "Le relais LAN s'est fermé",
+      "sessionFailed": "Le tournoi n'a pas pu commencer."
     },
     "hud": {
       "lobby": "Retour au salon",
       "pause": "Pause de l'oracle",
-      "resume": "Reprendre l'oracle"
+      "resume": "Reprendre l'oracle",
+      "toMove": "{seat} doit jouer",
+      "yourTurn": "À vous, {seat}",
+      "waitingTurn": "En attente de {seat}",
+      "turnMeta": "{cash} drachmes · tour {turn}"
     },
     "simulation": {
       "white": "Oracle",
@@ -74,14 +85,7 @@
     "eyebrow": "Quatre faces. Quatre dieux.",
     "blurb": "Ares, Aphrodite, Athena et Zeus tiennent le tétraèdre. Deux champions disputent le marbre, élèvent des temples et tournent le monde.",
     "saved": "Tournois enregistrés",
-    "idle": "Entrer dans le tournoi ou consulter l'oracle"
-  },
-  "handoff": {
-    "eyebrow": "Passer le marbre",
-    "title": "Passer l'appareil",
-    "waiting": "Le prochain champion est prêt.",
-    "approaches": "{name} approche",
-    "pass": "Passez l'appareil, puis approchez l'autel."
+    "idle": "Héberger un tournoi LAN ou consulter l'oracle"
   },
   "hud": {
     "hide": "Masquer",

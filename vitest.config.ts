@@ -7,6 +7,7 @@ export default defineConfig({
       "rank/src/**/__tests__/**/*.test.ts",
       "src/**/__tests__/**/*.test.ts",
       "persist/src/**/__tests__/**/*.test.ts",
+      "net/src/**/__tests__/**/*.test.ts",
     ],
   },
 });

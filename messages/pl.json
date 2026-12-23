@@ -37,7 +37,6 @@
     },
     "lobby": {
       "title": "TensorChess",
-      "start": "Wejdź do turnieju",
       "simulate": "Zapytaj wyrocznię",
       "resume": "Wznów",
       "remove": "Usuń",
@@ -47,15 +46,27 @@
       "oracleTitle": "Którego boga ma osadzić wyrocznia?",
       "oracleCancel": "Wróć do turnieju",
       "leaveSanctuary": "Opuść święty okręg",
-      "enterSanctuary": "Wejdź do świętego okręgu"
-    },
-    "handoff": {
-      "ready": "Podejdź do ołtarza"
+      "enterSanctuary": "Wejdź do świętego okręgu",
+      "hostLan": "Utwórz turniej LAN",
+      "joinLan": "Dołącz do turnieju LAN",
+      "roomCode": "Kod pokoju",
+      "lanNeedsRelay": "Gra LAN wymaga npm run lan na jednym komputerze.",
+      "lanWaiting": "Oczekiwanie na czempiona podziemi",
+      "lanJoinHint": "Dołącz pod adresem {url}",
+      "lanRoom": "Pokój {code}",
+      "lanCancel": "Anuluj turniej LAN",
+      "peerLeft": "Drugi czempion opuścił turniej",
+      "lanRelayClosed": "Przekaźnik LAN został zamknięty",
+      "sessionFailed": "Turniej nie mógł się rozpocząć."
     },
     "hud": {
       "lobby": "Wróć do holu",
       "pause": "Wstrzymaj wyrocznię",
-      "resume": "Wznów wyrocznię"
+      "resume": "Wznów wyrocznię",
+      "toMove": "{seat} wykonuje ruch",
+      "yourTurn": "Twój ruch, {seat}",
+      "waitingTurn": "Oczekiwanie na {seat}",
+      "turnMeta": "{cash} drachm · tura {turn}"
     },
     "simulation": {
       "white": "Wyrocznia",
@@ -74,14 +85,7 @@
     "eyebrow": "Cztery ściany. Czterej bogowie.",
     "blurb": "Ares, Aphrodite, Athena i Zeus trzymają czworościan. Dwaj czempioni walczą o marmur, wznoszą świątynie i obracają świat.",
     "saved": "Zapisane turnieje",
-    "idle": "Wejdź do turnieju albo zapytaj wyrocznię"
-  },
-  "handoff": {
-    "eyebrow": "Podaj marmur",
-    "title": "Podaj urządzenie",
-    "waiting": "Następny czempion jest gotowy.",
-    "approaches": "{name} podchodzi",
-    "pass": "Podaj urządzenie, potem podejdź do ołtarza."
+    "idle": "Utwórz turniej LAN albo zapytaj wyrocznię"
   },
   "hud": {
     "hide": "Ukryj",

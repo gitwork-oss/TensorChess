@@ -1,0 +1,203 @@
+# TensorChess LAN network playbook
+
+Use this when two champions cannot host, join, or stay in a LAN contest.
+
+LAN play needs one machine running `npm run lan`. That process serves the app and the WebSocket relay on port `8787`. `npm run dev` on port `5173` is a local preview and has no relay. GitHub Pages is a static host and cannot keep a live room.
+
+Host is Olympian. Guest is Hades. Both devices must open the same LAN server on the same Wi-Fi. The guest joins with the four-character room code.
+
+## Start a LAN contest
+
+1. On the host machine, from the repo root:
+
+```bash
+npm run lan
+```
+
+2. Confirm the relay is up:
+
+```bash
+curl -sS http://127.0.0.1:8787/lan-info
+curl -sS -o /dev/null -w "app %{http_code}\n" http://127.0.0.1:8787/
+```
+
+`/lan-info` returns JSON with `port` and `urls`. The first URL is `http://127.0.0.1:8787`. The next URL should be the Wi-Fi join address.
+
+3. Host opens `http://localhost:8787/`, chooses **Host a LAN contest**, and reads the waiting room. It should print **Join at** plus the Wi-Fi URL, not a bridge address.
+
+4. Guest opens that Wi-Fi URL on the phone or second device, enters the room code, and chooses **Join a LAN contest**.
+
+5. After the guest joins, the host HUD should say **Your turn, {host}**. The guest HUD should say **Waiting for {host}**. The guest cannot move on the host's turn.
+
+## Find the address a phone can open
+
+Do not trust the first non-localhost address the Mac reports. On this Mac the interfaces have been:
+
+| Interface | Address | Role |
+| --- | --- | --- |
+| `en0` | `192.168.1.165` | Wi-Fi. Phones on the same network can reach this. |
+| `bridge0` | `192.168.2.1` | Virtual bridge. Phones cannot join here. |
+| `bridge100` | `192.168.3.1` | Virtual bridge. Phones cannot join here. |
+| default gateway | `192.168.1.1` | Router for the Wi-Fi route. |
+
+Those addresses can change. Recheck them every time:
+
+```bash
+route -n get default
+ifconfig | awk '/^[a-z0-9]/{iface=$1} /inet /{print iface, $2}'
+curl -sS http://127.0.0.1:8787/lan-info
+```
+
+The default route `interface` is the one the phone should use. On this Mac that has been `en0`. Then confirm the app answers on that address:
+
+```bash
+curl -sS -o /dev/null -w "wifi %{http_code}\n" http://<wifi-ip>:8787/
+```
+
+The waiting room uses `preferredLanJoinUrl`. If the host opened localhost, it prints the first non-loopback URL from `/lan-info`. If the host already opened a LAN address, it prints the page origin.
+
+`/lan-info` ranks addresses with `orderLanAddresses`:
+
+- Prefer the default-route IPv4 address from a UDP probe to `1.1.1.1:53`
+- Prefer physical interfaces such as `en0`, `eth`, `wlan`
+- Rank virtual interfaces last: `bridge`, `utun`, `awdl`, `llw`, `vmnet`, `docker`, `tun`, `tap`, and similar
+
+## Troubleshooting steps from the 2026-12-23 LAN session
+
+### 1. Check whether LAN is actually running
+
+Symptom: lobby Host or Join fails, or the page is the GitHub Pages build.
+
+Checks:
+
+```bash
+lsof -nP -iTCP:8787 -sTCP:LISTEN
+lsof -nP -iTCP:5173 -sTCP:LISTEN
+curl -sS http://127.0.0.1:8787/lan-info
+```
+
+What we found:
+
+- LAN work lives in `net/`, `scripts/lanRelayPlugin.ts`, `scripts/lanAddresses.ts`, and `vite.lan.config.ts`
+- The live Pages site cannot host a room. The lobby says **LAN play needs npm run lan on one machine.**
+- Port `5173` is the usual Vite preview. Port `8787` is the LAN server with `strictPort: true`
+
+If `8787` is already taken, stop the old LAN process, then start `npm run lan` again. After a relay or address-plugin change, restart `npm run lan`. The old process keeps the previous join-URL logic.
+
+### 2. Phone cannot open the printed join URL
+
+Symptom from the session: the waiting room said **Join at http://192.168.2.1:8787**, and the phone on the same Wi-Fi could not open it.
+
+Checks:
+
+```bash
+route -n get default
+ifconfig | awk '/^[a-z0-9]/{iface=$1} /inet /{print iface, $2}'
+curl -sS http://127.0.0.1:8787/lan-info
+```
+
+What we found:
+
+- `192.168.2.1` belonged to `bridge0`, a virtual interface on the Mac
+- Wi-Fi was `en0` at `192.168.1.165`
+- The default route went through `192.168.1.1` on `en0`
+- The phone needed `http://192.168.1.165:8787`
+
+A phone on the same Wi-Fi cannot use `localhost`, `127.0.0.1`, or a bridge address from the host Mac.
+
+### 3. Why the waiting room printed the wrong URL
+
+Symptom: the UI kept saying **Join at http://192.168.2.1:8787** even after we knew that address was wrong.
+
+What we found:
+
+- `/lan-info` used to collect every non-internal IPv4 address and keep insertion order
+- On this Mac that list was localhost, then `bridge0`, then `en0`, then `bridge100`
+- The lobby dropped localhost and printed the first remaining URL
+- Nothing checked which interface was the actual Wi-Fi route
+
+The fix ranks the default-route Wi-Fi address first and keeps bridge addresses off the join line. After that change, `/lan-info` returned:
+
+```text
+http://127.0.0.1:8787
+http://192.168.1.165:8787
+http://192.168.2.1:8787
+http://192.168.3.1:8787
+```
+
+The waiting room then printed **Join at http://192.168.1.165:8787**.
+
+If the printed URL is still a bridge address, the LAN server is stale. Restart `npm run lan` and read `/lan-info` again.
+
+### 4. Host and guest can open the page, but the room never starts
+
+Checks:
+
+- Both devices opened the LAN server on `8787`, not Pages and not `5173`
+- Guest used the room code from the host waiting room
+- `curl` to `/lan-info` works from the host
+- The guest browser can open `http://<wifi-ip>:8787/`
+
+The client connects to the same origin WebSocket path `/lan`. If the page loads and Host or Join still fails with **Could not reach the LAN relay**, the HTTP page is up and the socket upgrade is not.
+
+Two browser tabs on the host machine can prove the relay: host one tab, join the other with the room code. That check passed in the session. A full LAN turn after a real move was not confirmed end to end.
+
+### 5. A LAN match drops back to the lobby
+
+What we found:
+
+- A dense automated board scan reset both LAN tabs during verification
+- If the other champion leaves, the lobby shows **The other champion left the contest**
+- If the socket closes, the session resets with **The LAN relay closed**
+
+For a clean retest, stop leftover `npm run lan` processes, close leftover TensorChess tabs, start one LAN server, then host and join again.
+
+### 6. Seat lock and turn copy
+
+After join:
+
+- Host is white / Olympian and may act only on Olympian's turn
+- Guest is black / Hades and may act only on Hades' turn
+- HUD copy is **Your turn, {seat}** or **Waiting for {seat}**
+- LAN matches skip the pass-the-device overlay
+
+If the guest can move on the host's turn, the seat lock is broken. If both devices show the same "your turn" line, the HUD is not using the local LAN seat.
+
+## Command card
+
+```bash
+# listeners
+lsof -nP -iTCP:8787 -sTCP:LISTEN
+lsof -nP -iTCP:5173 -sTCP:LISTEN
+
+# route and addresses
+route -n get default
+ifconfig | awk '/^[a-z0-9]/{iface=$1} /inet /{print iface, $2}'
+
+# relay and app
+curl -sS http://127.0.0.1:8787/lan-info
+curl -sS -o /dev/null -w "app %{http_code}\n" http://127.0.0.1:8787/
+curl -sS -o /dev/null -w "wifi %{http_code}\n" http://<wifi-ip>:8787/
+
+# start
+npm run lan
+```
+
+## Code map
+
+- `net/src/protocol.ts`: room messages, `/lan`, `/lan-info`
+- `net/src/relay.ts`: in-memory rooms, host authority, seat checks
+- `net/src/addresses.ts`: join URL ranking
+- `scripts/lanAddresses.ts`: interface list and default-route probe
+- `scripts/lanRelayPlugin.ts`: Vite plugin for the relay and `/lan-info`
+- `vite.lan.config.ts`: LAN host, port `8787`
+- `src/lanAccess.ts`: Pages detection and printed join URL
+- `src/match/lanSession.ts`, `src/match/lanTransport.ts`: host and guest session
+
+## Confirmed after the follow-up session
+
+- Two browser tabs on the host machine can host and join. The waiting room prints the Wi-Fi URL.
+- After join, the host HUD says **Your turn, Olympian** and the guest HUD says **Waiting for Olympian**.
+- A live relay contest on port `8787` completed Olympian's move, buy, and twist, then Hades' reply. Host and guest stayed on the same state and command history.
+- Illegal commands stay in play. The host catches the failure and shows it as an omen instead of dropping the contest.
+- Shipping steps live in [`SHIPPING_PLAYBOOK.md`](SHIPPING_PLAYBOOK.md).

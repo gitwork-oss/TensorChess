@@ -37,7 +37,6 @@
     },
     "lobby": {
       "title": "TensorChess",
-      "start": "Entrar en la contienda",
       "simulate": "Consultar al oráculo",
       "resume": "Reanudar",
       "remove": "Borrar",
@@ -47,15 +46,27 @@
       "oracleTitle": "¿Qué dios debe entronizar el oráculo?",
       "oracleCancel": "Volver a la contienda",
       "leaveSanctuary": "Salir del santuario",
-      "enterSanctuary": "Entrar en el santuario"
-    },
-    "handoff": {
-      "ready": "Acercarse al altar"
+      "enterSanctuary": "Entrar en el santuario",
+      "hostLan": "Alojar una contienda LAN",
+      "joinLan": "Unirse a una contienda LAN",
+      "roomCode": "Código de sala",
+      "lanNeedsRelay": "El juego en LAN necesita npm run lan en una máquina.",
+      "lanWaiting": "Esperando al campeón del inframundo",
+      "lanJoinHint": "Unirse en {url}",
+      "lanRoom": "Sala {code}",
+      "lanCancel": "Cancelar la contienda LAN",
+      "peerLeft": "El otro campeón abandonó la contienda",
+      "lanRelayClosed": "El relé LAN se cerró",
+      "sessionFailed": "La contienda no pudo empezar."
     },
     "hud": {
       "lobby": "Volver al vestíbulo",
       "pause": "Pausar oráculo",
-      "resume": "Reanudar oráculo"
+      "resume": "Reanudar oráculo",
+      "toMove": "{seat} debe mover",
+      "yourTurn": "Tu turno, {seat}",
+      "waitingTurn": "Esperando a {seat}",
+      "turnMeta": "{cash} dracmas · turno {turn}"
     },
     "simulation": {
       "white": "Oráculo",
@@ -74,14 +85,7 @@
     "eyebrow": "Cuatro caras. Cuatro dioses.",
     "blurb": "Ares, Aphrodite, Athena y Zeus sostienen el tetraedro. Dos campeones disputan el mármol, alzan templos y giran el mundo.",
     "saved": "Contiendas guardadas",
-    "idle": "Entra en la contienda o consulta al oráculo"
-  },
-  "handoff": {
-    "eyebrow": "Pasa el mármol",
-    "title": "Pasa el dispositivo",
-    "waiting": "El siguiente campeón está listo.",
-    "approaches": "{name} se acerca",
-    "pass": "Pasa el dispositivo y luego acércate al altar."
+    "idle": "Aloja una contienda LAN o consulta al oráculo"
   },
   "hud": {
     "hide": "Ocultar",

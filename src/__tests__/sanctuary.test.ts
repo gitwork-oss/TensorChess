@@ -8,7 +8,7 @@ describe("sanctuary overlay", () => {
     expect(lobbyOverlayOpen("lobby", true)).toBe(true);
     expect(lobbyOverlayOpen("lobby", false)).toBe(false);
     expect(lobbyOverlayOpen("play", true)).toBe(false);
-    expect(lobbyOverlayOpen("handoff", true)).toBe(false);
+    expect(lobbyOverlayOpen("waiting", true)).toBe(true);
   });
 
   it("shows the return control only after leaving the lobby sanctuary", () => {

@@ -27,10 +27,18 @@ import {
   type GameState,
 } from "../engine/src/index.ts";
 import {
+  BrowserLanTransport,
+  ContestSession,
   LocalMatchSession,
+  canControlSeat,
   createMatchRepository,
+  lanSocketUrl,
+  readLanInfo,
+  turnStatusLine,
   type SessionSnapshot,
 } from "./match/index.ts";
+import { lanNeedsLocalRelay, preferredLanJoinUrl } from "./lanAccess.ts";
+import { LanMatchSession } from "./match/lanSession.ts";
 import { bootAmbience, mountAmbience, refreshAmbienceCopy } from "./ambience.ts";
 import {
   cameraDistanceForViewport,
@@ -93,6 +101,8 @@ const rankEl = document.querySelector<HTMLParagraphElement>("#rank");
 const affectEl = document.querySelector<HTMLParagraphElement>("#affect");
 const selectionEl = document.querySelector<HTMLParagraphElement>("#selection");
 const templesEl = document.querySelector<HTMLDivElement>("#temples");
+const favorWhiteRowEl = document.querySelector<HTMLElement>("#favor-white-row");
+const favorBlackRowEl = document.querySelector<HTMLElement>("#favor-black-row");
 const favorWhiteEl = document.querySelector<HTMLElement>("#favor-white");
 const favorBlackEl = document.querySelector<HTMLElement>("#favor-black");
 const favorWhiteNEl = document.querySelector<HTMLSpanElement>("#favor-white-n");
@@ -105,9 +115,18 @@ const lobbyEl = document.querySelector<HTMLElement>("#lobby");
 const leaveSanctuaryEl = document.querySelector<HTMLButtonElement>("#leave-sanctuary");
 const leaveSanctuaryLabelEl = document.querySelector<HTMLElement>("#leave-sanctuary-label");
 const sanctuaryReturnEl = document.querySelector<HTMLButtonElement>("#sanctuary-return");
-const handoffEl = document.querySelector<HTMLElement>("#handoff");
-const startMatchEl = document.querySelector<HTMLButtonElement>("#start-match");
 const startSimEl = document.querySelector<HTMLButtonElement>("#start-sim");
+const hostLanEl = document.querySelector<HTMLButtonElement>("#host-lan");
+const joinLanEl = document.querySelector<HTMLButtonElement>("#join-lan");
+const roomCodeEl = document.querySelector<HTMLInputElement>("#room-code");
+const roomCodeLabelEl = document.querySelector<HTMLElement>("#room-code-label");
+const lanNoteEl = document.querySelector<HTMLParagraphElement>("#lan-note");
+const lanPanelEl = document.querySelector<HTMLElement>("#lan-panel");
+const lanWaitingEl = document.querySelector<HTMLElement>("#lan-waiting");
+const lanRoomEl = document.querySelector<HTMLParagraphElement>("#lan-room");
+const lanJoinHintEl = document.querySelector<HTMLParagraphElement>("#lan-join-hint");
+const lanWaitingCopyEl = document.querySelector<HTMLParagraphElement>("#lan-waiting-copy");
+const lanCancelEl = document.querySelector<HTMLButtonElement>("#lan-cancel");
 const oraclePickerEl = document.querySelector<HTMLDivElement>("#oracle-picker");
 const oracleTitleEl = document.querySelector<HTMLParagraphElement>("#oracle-title");
 const oracleGodsEl = document.querySelector<HTMLDivElement>("#oracle-gods");
@@ -115,9 +134,6 @@ const oracleCancelEl = document.querySelector<HTMLButtonElement>("#oracle-cancel
 const whiteNameEl = document.querySelector<HTMLInputElement>("#white-name");
 const blackNameEl = document.querySelector<HTMLInputElement>("#black-name");
 const savedMatchesEl = document.querySelector<HTMLDivElement>("#saved-matches");
-const handoffTitleEl = document.querySelector<HTMLHeadingElement>("#handoff-title");
-const handoffCopyEl = document.querySelector<HTMLParagraphElement>("#handoff-copy");
-const handoffReadyEl = document.querySelector<HTMLButtonElement>("#handoff-ready");
 const lobbyReturnEl = document.querySelector<HTMLButtonElement>("#lobby-return");
 const simToggleEl = document.querySelector<HTMLButtonElement>("#sim-toggle");
 const languageSwitcherEl = document.querySelector<HTMLElement>("#language-switcher");
@@ -129,7 +145,6 @@ const whiteLabelEl = document.querySelector<HTMLElement>("#white-label");
 const blackLabelEl = document.querySelector<HTMLElement>("#black-label");
 const favorWhiteLabelEl = document.querySelector<HTMLElement>("#favor-white-label");
 const favorBlackLabelEl = document.querySelector<HTMLElement>("#favor-black-label");
-const handoffEyebrowEl = document.querySelector<HTMLElement>("#handoff-eyebrow");
 const volumeLabelEl = document.querySelector<HTMLElement>("#volume-label");
 const infinityCreditEl = document.querySelector<HTMLElement>("#infinity-credit");
 const metaDescriptionEl = document.querySelector<HTMLMetaElement>('meta[name="description"]');
@@ -148,6 +163,8 @@ if (
   !affectEl ||
   !selectionEl ||
   !templesEl ||
+  !favorWhiteRowEl ||
+  !favorBlackRowEl ||
   !favorWhiteEl ||
   !favorBlackEl ||
   !favorWhiteNEl ||
@@ -160,9 +177,18 @@ if (
   !leaveSanctuaryEl ||
   !leaveSanctuaryLabelEl ||
   !sanctuaryReturnEl ||
-  !handoffEl ||
-  !startMatchEl ||
   !startSimEl ||
+  !hostLanEl ||
+  !joinLanEl ||
+  !roomCodeEl ||
+  !roomCodeLabelEl ||
+  !lanNoteEl ||
+  !lanPanelEl ||
+  !lanWaitingEl ||
+  !lanRoomEl ||
+  !lanJoinHintEl ||
+  !lanWaitingCopyEl ||
+  !lanCancelEl ||
   !oraclePickerEl ||
   !oracleTitleEl ||
   !oracleGodsEl ||
@@ -170,9 +196,6 @@ if (
   !whiteNameEl ||
   !blackNameEl ||
   !savedMatchesEl ||
-  !handoffTitleEl ||
-  !handoffCopyEl ||
-  !handoffReadyEl ||
   !lobbyReturnEl ||
   !simToggleEl ||
   !languageSwitcherEl ||
@@ -184,7 +207,6 @@ if (
   !blackLabelEl ||
   !favorWhiteLabelEl ||
   !favorBlackLabelEl ||
-  !handoffEyebrowEl ||
   !volumeLabelEl ||
   !infinityCreditEl ||
   !metaDescriptionEl
@@ -205,6 +227,8 @@ const rank = rankEl;
 const affect = affectEl;
 const selection = selectionEl;
 const temples = templesEl;
+const favorWhiteRow = favorWhiteRowEl;
+const favorBlackRow = favorBlackRowEl;
 const favorWhite = favorWhiteEl;
 const favorBlack = favorBlackEl;
 const favorWhiteN = favorWhiteNEl;
@@ -217,9 +241,18 @@ const lobby = lobbyEl;
 const leaveSanctuary = leaveSanctuaryEl;
 const leaveSanctuaryLabel = leaveSanctuaryLabelEl;
 const sanctuaryReturn = sanctuaryReturnEl;
-const handoff = handoffEl;
-const startMatch = startMatchEl;
 const startSim = startSimEl;
+const hostLan = hostLanEl;
+const joinLan = joinLanEl;
+const roomCode = roomCodeEl;
+const roomCodeLabel = roomCodeLabelEl;
+const lanNote = lanNoteEl;
+const lanPanel = lanPanelEl;
+const lanWaiting = lanWaitingEl;
+const lanRoom = lanRoomEl;
+const lanJoinHint = lanJoinHintEl;
+const lanWaitingCopy = lanWaitingCopyEl;
+const lanCancel = lanCancelEl;
 const oraclePicker = oraclePickerEl;
 const oracleTitle = oracleTitleEl;
 const oracleGods = oracleGodsEl;
@@ -227,9 +260,6 @@ const oracleCancel = oracleCancelEl;
 const whiteName = whiteNameEl;
 const blackName = blackNameEl;
 const savedMatches = savedMatchesEl;
-const handoffTitle = handoffTitleEl;
-const handoffCopy = handoffCopyEl;
-const handoffReady = handoffReadyEl;
 const lobbyReturn = lobbyReturnEl;
 const simToggle = simToggleEl;
 const languageSwitcher = languageSwitcherEl;
@@ -241,7 +271,6 @@ const whiteLabel = whiteLabelEl;
 const blackLabel = blackLabelEl;
 const favorWhiteLabel = favorWhiteLabelEl;
 const favorBlackLabel = favorBlackLabelEl;
-const handoffEyebrow = handoffEyebrowEl;
 const volumeLabel = volumeLabelEl;
 const infinityCredit = infinityCreditEl;
 const metaDescription = metaDescriptionEl;
@@ -352,9 +381,17 @@ group.add(signature.group);
 
 const raycaster = new Raycaster();
 const pointer = new Vector2();
-let session: LocalMatchSession | null = null;
+let session: ContestSession | null = null;
+let sessionBoot: Promise<void> = Promise.resolve();
+let sessionBootError: string | null = null;
 let runner: SimulationRunner | null = null;
-let snapshot: SessionSnapshot = { view: "lobby", match: null, saved: [] };
+let snapshot: SessionSnapshot = {
+  view: "lobby",
+  match: null,
+  saved: [],
+  lan: null,
+  notice: null,
+};
 let selected: CellId | null = null;
 let pointerDown: { x: number; y: number } | null = null;
 let simulationMatchId: string | null = null;
@@ -377,13 +414,41 @@ function isSimulation(): boolean {
   return snapshot.match?.mode === "simulation";
 }
 
+function canAct(): boolean {
+  return canControlSeat({
+    view: snapshot.view,
+    simulation: isSimulation(),
+    lanSeat: snapshot.lan?.seat ?? null,
+    current: snapshot.match?.state.current ?? null,
+  });
+}
+
+function displayNotice(notice: string | null): string {
+  if (!notice) {
+    return "";
+  }
+  if (notice === COPY.lobby.peerLeft) {
+    return t("copy.lobby.peerLeft");
+  }
+  if (notice === COPY.lobby.lanNeedsRelay) {
+    return t("copy.lobby.lanNeedsRelay");
+  }
+  if (notice === COPY.lobby.lanRelayClosed) {
+    return t("copy.lobby.lanRelayClosed");
+  }
+  if (notice === COPY.lobby.sessionFailed) {
+    return t("copy.lobby.sessionFailed");
+  }
+  return notice;
+}
+
 function currentGame(): GameState | null {
   return snapshot.match?.state ?? null;
 }
 
 function currentLegalTargets(): CellId[] {
   const game = currentGame();
-  if (!game || !selected || game.phase !== "chess" || snapshot.view !== "play") {
+  if (!game || !selected || game.phase !== "chess" || !canAct()) {
     return [];
   }
   const piece = pieceAt(game, selected);
@@ -412,20 +477,19 @@ function paintStaticCopy(previousLocale: AppLocale = currentLocale()): void {
   lobbySaved.textContent = t("lobby.saved");
   whiteLabel.textContent = t("copy.lobby.white");
   blackLabel.textContent = t("copy.lobby.black");
-  startMatch.textContent = t("copy.lobby.start");
   startSim.textContent = t("copy.lobby.simulate");
+  hostLan.textContent = t("copy.lobby.hostLan");
+  joinLan.textContent = t("copy.lobby.joinLan");
+  roomCodeLabel.textContent = t("copy.lobby.roomCode");
+  lanWaitingCopy.textContent = t("copy.lobby.lanWaiting");
+  lanCancel.textContent = t("copy.lobby.lanCancel");
   leaveSanctuaryLabel.textContent = t("copy.lobby.leaveSanctuary");
   leaveSanctuary.setAttribute("aria-label", t("copy.lobby.leaveSanctuary"));
   sanctuaryReturn.textContent = t("copy.lobby.enterSanctuary");
-  handoffEyebrow.textContent = t("handoff.eyebrow");
   volumeLabel.textContent = t("music.volume");
   infinityCredit.textContent = t("music.credit");
   favorWhiteLabel.textContent = t("copy.players.white");
   favorBlackLabel.textContent = t("copy.players.black");
-  if (snapshot.view !== "handoff") {
-    handoffTitle.textContent = t("handoff.title");
-    handoffCopy.textContent = t("handoff.waiting");
-  }
   const previousWhite = catalogFor(previousLocale).copy.players.white;
   const previousBlack = catalogFor(previousLocale).copy.players.black;
   if (whiteName.value === previousWhite || whiteName.value === COPY.players.white) {
@@ -548,6 +612,12 @@ function renderFavor(game: GameState | null): void {
   favorBlack.style.width = `${share.black}%`;
   favorWhiteN.textContent = whiteScore.toFixed(0);
   favorBlackN.textContent = blackScore.toFixed(0);
+  const current = game?.current ?? null;
+  favorWhiteRow.classList.toggle("is-current", current === "white");
+  favorBlackRow.classList.toggle("is-current", current === "black");
+  const lanSeat = snapshot.lan?.seat ?? null;
+  favorWhiteRow.classList.toggle("is-waiting", lanSeat !== null && current === "white" && lanSeat !== "white");
+  favorBlackRow.classList.toggle("is-waiting", lanSeat !== null && current === "black" && lanSeat !== "black");
 }
 
 function showOmen(text: string | null, holdMs = 4200): void {
@@ -605,16 +675,30 @@ function renderHud(): void {
   hint.textContent = playHint(compact, isSimulation());
   const overlayOpen = lobbyOverlayOpen(snapshot.view, sanctuaryOpen);
   lobby.classList.toggle("hidden", !overlayOpen);
-  handoff.classList.toggle("hidden", snapshot.view !== "handoff");
-  app.classList.toggle("is-lobby", snapshot.view === "lobby");
+  app.classList.toggle("is-lobby", snapshot.view === "lobby" || snapshot.view === "waiting");
   sanctuaryReturn.hidden = !sanctuaryReturnVisible(snapshot.view, sanctuaryOpen);
-  app.classList.toggle("is-handoff", snapshot.view === "handoff");
   app.classList.toggle("is-play", snapshot.view === "play");
   hud.classList.toggle("is-open", hudOpen || !compact);
   hudToggle.hidden = !compact;
   hudToggle.setAttribute("aria-expanded", hudOpen || !compact ? "true" : "false");
   hudToggle.textContent = hudOpen ? t("hud.hide") : t("hud.match");
-  lobbyReturn.hidden = snapshot.view === "lobby";
+  lobbyReturn.hidden = snapshot.view === "lobby" || snapshot.view === "waiting";
+  const waitingLan = snapshot.view === "waiting";
+  lanPanel.hidden = waitingLan;
+  lanWaiting.hidden = !waitingLan;
+  startSim.hidden = waitingLan;
+  if (waitingLan && snapshot.lan) {
+    lanRoom.textContent = t("copy.lobby.lanRoom", { code: snapshot.lan.roomCode });
+    const joinUrl = preferredLanJoinUrl(
+      snapshot.lan.joinUrls,
+      window.location.hostname,
+      window.location.origin,
+    );
+    lanJoinHint.textContent = t("copy.lobby.lanJoinHint", { url: joinUrl });
+  }
+  const notice = displayNotice(snapshot.notice ?? snapshot.lan?.notice ?? null);
+  lanNote.hidden = notice.length === 0;
+  lanNote.textContent = notice;
   lobbyReturn.textContent = t("copy.hud.lobby");
   const showSimToggle =
     isSimulation() &&
@@ -654,7 +738,16 @@ function renderHud(): void {
               ? displaySeatName(snapshot.match?.seats[game.winner] ?? game.winner)
               : t("hud.draw"),
         })
-      : t("hud.turn", { seat: seatName(game), cash: player.cash, turn: game.turn });
+      : turnStatusLine({
+          current: game.current,
+          lanSeat: snapshot.lan?.seat ?? null,
+          copy: {
+            toMove: t("copy.hud.toMove", { seat: seatName(game) }),
+            yourTurn: t("copy.hud.yourTurn", { seat: seatName(game) }),
+            waitingTurn: t("copy.hud.waitingTurn", { seat: seatName(game) }),
+            turnMeta: t("copy.hud.turnMeta", { cash: player.cash, turn: game.turn }),
+          },
+        });
   score.textContent = t("hud.favor", {
     white: game.scores.white.toFixed(1),
     black: game.scores.black.toFixed(1),
@@ -694,17 +787,8 @@ function renderHud(): void {
     lastGame = game;
   }
 
-  if (snapshot.view === "handoff") {
-    const nextName = displaySeatName(
-      snapshot.match?.seats[game.current] ?? COPY.players[game.current],
-    );
-    handoffTitle.textContent = t("handoff.approaches", { name: nextName });
-    handoffCopy.textContent = t("handoff.pass");
-    handoffReady.textContent = t("copy.handoff.ready");
-  }
-
   actions.replaceChildren();
-  if (snapshot.view !== "play" || isSimulation()) {
+  if (!canAct()) {
     return;
   }
   for (const command of legalCommands(game)) {
@@ -746,8 +830,13 @@ async function dispatch(command: Command): Promise<void> {
   if (!session) {
     return;
   }
-  await session.dispatch(command);
-  selected = null;
+  try {
+    await session.dispatch(command);
+    selected = null;
+  } catch (error) {
+    const message = error instanceof Error ? error.message : COPY.lobby.lanNeedsRelay;
+    showOmen(displayNotice(message), 3200);
+  }
 }
 
 function resize(): void {
@@ -771,7 +860,7 @@ function resize(): void {
 
 function pickCell(event: PointerEvent): void {
   const game = currentGame();
-  if (!game || snapshot.view !== "play" || isSimulation()) {
+  if (!game || !canAct()) {
     return;
   }
 
@@ -999,13 +1088,65 @@ window.addEventListener("keydown", (event) => {
   }
   leaveSanctuaryPrecinct();
 });
-startMatch.addEventListener("click", () => {
+async function prepareLan(): Promise<string[]> {
+  if (lanNeedsLocalRelay(window.location.hostname, import.meta.env.BASE_URL)) {
+    throw new Error(COPY.lobby.lanNeedsRelay);
+  }
+  const info = await readLanInfo();
+  const lanUrls = info.urls.filter((url) => !url.includes("127.0.0.1"));
+  return lanUrls.length > 0 ? lanUrls : info.urls;
+}
+
+let lanBusy = false;
+
+async function runLanAction(action: () => Promise<void>): Promise<void> {
+  if (lanBusy) {
+    return;
+  }
+  lanBusy = true;
+  hostLan.disabled = true;
+  joinLan.disabled = true;
+  try {
+    await action();
+  } catch (error) {
+    const message = error instanceof Error ? error.message : COPY.lobby.lanNeedsRelay;
+    lanNote.hidden = false;
+    lanNote.textContent = displayNotice(message);
+  } finally {
+    lanBusy = false;
+    hostLan.disabled = false;
+    joinLan.disabled = false;
+  }
+}
+
+async function requireSession(): Promise<ContestSession> {
+  await sessionBoot;
+  if (!session) {
+    throw new Error(sessionBootError ?? COPY.lobby.sessionFailed);
+  }
+  return session;
+}
+
+hostLan.addEventListener("click", () => {
   oraclePicker.hidden = true;
   resetOracleQuest();
-  void session?.startLocal({
-    white: whiteName.value,
-    black: blackName.value,
+  void runLanAction(async () => {
+    const active = await requireSession();
+    const urls = await prepareLan();
+    await active.hostLan(whiteName.value, urls);
   });
+});
+joinLan.addEventListener("click", () => {
+  oraclePicker.hidden = true;
+  resetOracleQuest();
+  void runLanAction(async () => {
+    const active = await requireSession();
+    await prepareLan();
+    await active.joinLan(roomCode.value, blackName.value);
+  });
+});
+lanCancel.addEventListener("click", () => {
+  void session?.leaveToLobby();
 });
 startSim.addEventListener("click", () => {
   oraclePicker.hidden = false;
@@ -1025,9 +1166,6 @@ simToggle.addEventListener("click", () => {
   }
   paint();
 });
-handoffReady.addEventListener("click", () => {
-  session?.acknowledgeHandoff();
-});
 lobbyReturn.addEventListener("click", () => {
   selected = null;
   runner?.stop();
@@ -1041,8 +1179,10 @@ lobbyReturn.addEventListener("click", () => {
 
 async function bootMatch(): Promise<void> {
   const repo = await createMatchRepository();
-  session = new LocalMatchSession(repo);
-  runner = new SimulationRunner(session, new GreedyScorePolicy());
+  const local = new LocalMatchSession(repo);
+  const lan = new LanMatchSession(new BrowserLanTransport(lanSocketUrl(window.location)));
+  session = new ContestSession(local, lan);
+  runner = new SimulationRunner(local, new GreedyScorePolicy());
   session.subscribe((next) => {
     snapshot = next;
     paint();
@@ -1051,4 +1191,17 @@ async function bootMatch(): Promise<void> {
   await session.refreshLobby();
 }
 
-void bootMatch();
+hostLan.disabled = true;
+joinLan.disabled = true;
+sessionBoot = bootMatch()
+  .catch(() => {
+    sessionBootError = COPY.lobby.sessionFailed;
+    lanNote.hidden = false;
+    lanNote.textContent = displayNotice(COPY.lobby.sessionFailed);
+  })
+  .finally(() => {
+    if (!lanBusy) {
+      hostLan.disabled = false;
+      joinLan.disabled = false;
+    }
+  });

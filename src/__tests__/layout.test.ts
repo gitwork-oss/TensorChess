@@ -13,6 +13,7 @@ describe("compact viewport", () => {
     expect(isCompactViewport(390, 844)).toBe(true);
     expect(isCompactViewport(844, 390)).toBe(true);
     expect(isCompactViewport(1280, 800)).toBe(false);
+    expect(isCompactViewport(756, 470)).toBe(true);
   });
 
   it("rejects invalid viewport sizes", () => {

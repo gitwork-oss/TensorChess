@@ -2,7 +2,7 @@
 
 A 3D chess game on the four triangular planes of a tetrahedron.
 
-Version: `0.6.sanctuary`
+Version: `0.7.lan`
 
 Changelog: [`CHANGELOG.md`](CHANGELOG.md)
 
@@ -38,11 +38,13 @@ After the turn limit, the winner is the player with the higher LIFE score, shown
 
 The original **Tendts — Cosmic Swimmer** track loops in the background at 114 BPM. The infinity ball completes one lap every two bars and pulses on the half-note. Playback gain is mapped through a sigmoid and clamped below device volume. Click the infinity sign to stop the music.
 
-## Local 2 player
+## LAN 2 player
 
-Two people share one device. The lobby starts a named match, then a handoff screen appears after each full turn. Leave the sanctuary closes the lobby overlay so the tetrahedron can be viewed, and Enter the sanctuary brings the lobby back. Every action is stored in IndexedDB through a repository adapter, so a match can be resumed later.
+Each champion uses their own device on the same Wi-Fi. One machine runs `npm run lan`, which serves the app on port 8787 and opens a same-origin WebSocket relay. The host creates a room and plays Olympian. The guest joins with the room code and plays Hades. The relay applies engine commands and broadcasts the new state. GitHub Pages stays a static host and cannot keep a live room. Leave the sanctuary closes the lobby overlay so the tetrahedron can be viewed, and Enter the sanctuary brings the lobby back.
 
-Match storage lives in [`persist/`](persist/) behind a `MatchRepository` interface. The host session is the facade that applies engine commands and writes the memento after each move.
+LAN host, join, and phone-reachability checks are in [`NETWORK_PLAYBOOK.md`](NETWORK_PLAYBOOK.md). Release steps are in [`SHIPPING_PLAYBOOK.md`](SHIPPING_PLAYBOOK.md).
+
+Match storage lives in [`persist/`](persist/) behind a `MatchRepository` interface. Oracle contests are written through that adapter so they can be resumed later.
 
 ## Simulation
 
@@ -78,7 +80,9 @@ state = apply(state, commands[0]);
 ```bash
 npm install
 npm run dev
+npm run lan
 npm test
 ```
 
 Then open the local Vite URL shown in the terminal.
+- Use my playbooks

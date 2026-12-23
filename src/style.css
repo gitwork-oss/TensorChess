@@ -219,6 +219,18 @@ body,
   align-items: center;
   font-size: 0.75rem;
   color: var(--muted);
+  padding: 3px 6px;
+  border-radius: 8px;
+}
+
+.favor-row.is-current {
+  color: var(--text);
+  background: rgba(240, 215, 140, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(240, 215, 140, 0.38);
+}
+
+.favor-row.is-waiting {
+  opacity: 0.72;
 }
 
 .favor-track {
@@ -442,6 +454,27 @@ body,
   margin-bottom: 12px;
 }
 
+.lan-panel,
+.lan-waiting {
+  margin: 0 0 12px;
+}
+
+.lan-note,
+.lan-waiting p {
+  margin: 0 0 8px;
+}
+
+.lan-waiting[hidden],
+.lan-note[hidden],
+.lan-panel[hidden] {
+  display: none;
+}
+
+#room-code {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
 .oracle-picker {
   display: flex;
   flex-direction: column;
@@ -575,9 +608,7 @@ body,
 }
 
 #app.is-lobby .hud,
-#app.is-handoff .hud,
-#app.is-lobby .omen,
-#app.is-handoff .omen {
+#app.is-lobby .omen {
   display: none;
 }
 
@@ -675,6 +706,10 @@ body,
     grid-template-columns: 1fr 1fr;
   }
 
+  .favor-row {
+    grid-template-columns: 84px 1fr 36px;
+  }
+
   .oracle-gods button {
     min-height: 72px;
   }
@@ -707,13 +742,29 @@ body,
     padding: 4px 8px;
   }
 
-  #app.is-lobby .overlay,
-  #app.is-handoff .overlay {
+  #app.is-lobby .overlay {
     padding-bottom: calc(168px + var(--safe-bottom));
   }
 
-  #app.is-lobby .infinity-dock,
-  #app.is-handoff .infinity-dock {
+  #app.is-lobby .infinity-dock {
     bottom: calc(10px + var(--safe-bottom));
+  }
+
+  #app.is-lobby .overlay-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  #app.is-lobby .sanctuary-threshold {
+    order: 0;
+  }
+
+  #app.is-lobby .lan-panel,
+  #app.is-lobby .lan-waiting {
+    order: 1;
+  }
+
+  #app.is-lobby .overlay-card > *:not(.sanctuary-threshold):not(.lan-panel):not(.lan-waiting) {
+    order: 2;
   }
 }

@@ -1,7 +1,7 @@
 {
   "name": "tensorchess",
   "private": true,
-  "version": "0.6.sanctuary",
+  "version": "0.7.lan",
   "type": "module",
   "description": "3D chess on a tetrahedron, with an extractable rules engine and Omegabet ranking.",
   "repository": {
@@ -11,18 +11,21 @@
   "homepage": "https://gitwork-oss.github.io/TensorChess/",
   "scripts": {
     "dev": "vite",
+    "lan": "vite --config vite.lan.config.ts",
     "build": "tsc && vite build",
     "preview": "vite preview",
     "test": "vitest run"
   },
   "devDependencies": {
     "@types/three": "^0.188.0",
+    "@types/ws": "^8.18.2",
     "typescript": "~7.1.2",
     "vite": "^8.4.5",
     "vitest": "^4.1.12"
   },
   "dependencies": {
     "three": "^0.188.0",
-    "use-intl": "^4.16.2"
+    "use-intl": "^4.16.2",
+    "ws": "^8.23.4"
   }
 }

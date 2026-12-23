@@ -1,23 +1,8 @@
-import {
-  COPY,
-  apply,
-  createGame,
-  type Command,
-  type PlayerId,
-} from "../../engine/src/index.ts";
+import { COPY, apply, createGame, type Command } from "../../engine/src/index.ts";
 import type { MatchRepository } from "../../persist/src/index.ts";
 import type { LocalMatch, SessionSnapshot, SessionView } from "./types.ts";
 
 type Listener = (snapshot: SessionSnapshot) => void;
-
-function defaultSeats(): Record<PlayerId, string> {
-  return { white: COPY.players.white, black: COPY.players.black };
-}
-
-function cleanName(value: string, fallback: string): string {
-  const trimmed = value.trim();
-  return trimmed.length > 0 ? trimmed.slice(0, 24) : fallback;
-}
 
 export class LocalMatchSession {
   private readonly repo: MatchRepository<LocalMatch>;
@@ -43,32 +28,15 @@ export class LocalMatchSession {
       view: this.view,
       match: this.match ? structuredClone(this.match) : null,
       saved: structuredClone(this.saved),
+      lan: null,
+      notice: null,
     };
   }
 
   async refreshLobby(): Promise<void> {
-    this.saved = await this.repo.list();
+    this.saved = (await this.repo.list()).filter((match) => match.mode === "simulation");
     this.view = "lobby";
     this.emit();
-  }
-
-  async startLocal(seats: Partial<Record<PlayerId, string>> = {}): Promise<void> {
-    const now = Date.now();
-    const names = defaultSeats();
-    this.match = {
-      id: crypto.randomUUID(),
-      mode: "local-2p",
-      seats: {
-        white: cleanName(seats.white ?? "", names.white),
-        black: cleanName(seats.black ?? "", names.black),
-      },
-      state: createGame(),
-      history: [],
-      createdAt: now,
-      updatedAt: now,
-    };
-    this.view = "play";
-    await this.persist();
   }
 
   async startSimulation(preferredFace?: number): Promise<void> {
@@ -101,6 +69,9 @@ export class LocalMatchSession {
     if (!record) {
       throw new Error("Saved match was not found");
     }
+    if (record.mode !== "simulation") {
+      throw new Error("Only oracle contests can be resumed on this device");
+    }
     this.match = record;
     this.view = "play";
     this.emit();
@@ -110,7 +81,6 @@ export class LocalMatchSession {
     if (!this.match || this.view !== "play") {
       throw new Error("No active local match");
     }
-    const previous = this.match.state.current;
     const state = apply(this.match.state, command);
     this.match = {
       ...this.match,
@@ -118,18 +88,8 @@ export class LocalMatchSession {
       history: [...this.match.history, command],
       updatedAt: Date.now(),
     };
-    const handoff =
-      this.match.mode === "local-2p" && state.phase !== "ended" && state.current !== previous;
-    this.view = handoff ? "handoff" : "play";
-    await this.persist();
-  }
-
-  acknowledgeHandoff(): void {
-    if (this.view !== "handoff") {
-      return;
-    }
     this.view = "play";
-    this.emit();
+    await this.persist();
   }
 
   async leaveToLobby(): Promise<void> {
@@ -153,7 +113,7 @@ export class LocalMatchSession {
       return;
     }
     await this.repo.save(this.match);
-    this.saved = await this.repo.list();
+    this.saved = (await this.repo.list()).filter((match) => match.mode === "simulation");
     this.emit();
   }
 

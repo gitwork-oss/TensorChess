@@ -37,7 +37,6 @@
     },
     "lobby": {
       "title": "TensorChess",
-      "start": "Enter the contest",
       "simulate": "Consult the oracle",
       "resume": "Resume",
       "remove": "Delete",
@@ -47,15 +46,27 @@
       "oracleTitle": "Which god should the oracle enthrone?",
       "oracleCancel": "Return to the contest",
       "leaveSanctuary": "Leave the sanctuary",
-      "enterSanctuary": "Enter the sanctuary"
-    },
-    "handoff": {
-      "ready": "Approach the altar"
+      "enterSanctuary": "Enter the sanctuary",
+      "hostLan": "Host a LAN contest",
+      "joinLan": "Join a LAN contest",
+      "roomCode": "Room code",
+      "lanNeedsRelay": "LAN play needs npm run lan on one machine.",
+      "lanWaiting": "Waiting for the underworld champion",
+      "lanJoinHint": "Join at {url}",
+      "lanRoom": "Room {code}",
+      "lanCancel": "Cancel LAN contest",
+      "peerLeft": "The other champion left the contest",
+      "lanRelayClosed": "The LAN relay closed",
+      "sessionFailed": "The contest could not start."
     },
     "hud": {
       "lobby": "Return to lobby",
       "pause": "Pause oracle",
-      "resume": "Resume oracle"
+      "resume": "Resume oracle",
+      "toMove": "{seat} to move",
+      "yourTurn": "Your turn, {seat}",
+      "waitingTurn": "Waiting for {seat}",
+      "turnMeta": "{cash} drachmae · turn {turn}"
     },
     "simulation": {
       "white": "Oracle",
@@ -74,14 +85,7 @@
     "eyebrow": "Four faces. Four gods.",
     "blurb": "Ares, Aphrodite, Athena, and Zeus hold the tetrahedron. Two champions contest the marble, raise temples, and turn the world.",
     "saved": "Saved contests",
-    "idle": "Enter the contest or consult the oracle"
-  },
-  "handoff": {
-    "eyebrow": "Pass the marble",
-    "title": "Pass the device",
-    "waiting": "The next champion is up.",
-    "approaches": "{name} approaches",
-    "pass": "Pass the device, then approach the altar."
+    "idle": "Host a LAN contest or consult the oracle"
   },
   "hud": {
     "hide": "Hide",

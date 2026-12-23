@@ -2,6 +2,23 @@
 
 Versions use `0.MINOR.name`. The name marks the release theme.
 
+## 0.7.lan — 2026-12-23
+
+LAN contests on two devices, with a Wi-Fi join URL and a shipping playbook.
+
+### LAN
+
+- Host a LAN contest on one machine with `npm run lan`, then join from another device with the four-character room code
+- The host plays Olympian and the guest plays Hades. Each device may act only on its own turn
+- The waiting room prints the Wi-Fi join URL, ranked ahead of virtual bridge addresses
+- GitHub Pages stays a static host and tells champions that LAN play needs `npm run lan`
+- Illegal commands stay in the contest and show as an omen
+
+### Playbooks
+
+- [`NETWORK_PLAYBOOK.md`](NETWORK_PLAYBOOK.md) records LAN host, join, and phone-reachability checks
+- [`SHIPPING_PLAYBOOK.md`](SHIPPING_PLAYBOOK.md) records version, commit, Pages deploy, and live-build confirmation
+
 ## 0.6.sanctuary — 2026-12-23
 
 Lobby overlay exit so the opening screen is no longer a closed modal.
