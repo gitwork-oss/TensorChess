@@ -71,7 +71,16 @@ export class LocalMatchSession {
     await this.persist();
   }
 
-  async startSimulation(): Promise<void> {
+  async startSimulation(preferredFace?: number): Promise<void> {
+    if (
+      preferredFace !== undefined &&
+      preferredFace !== 0 &&
+      preferredFace !== 1 &&
+      preferredFace !== 2 &&
+      preferredFace !== 3
+    ) {
+      throw new Error(`unknown tetrahedron face: ${preferredFace}`);
+    }
     const now = Date.now();
     this.match = {
       id: crypto.randomUUID(),
@@ -81,6 +90,7 @@ export class LocalMatchSession {
       history: [],
       createdAt: now,
       updatedAt: now,
+      ...(preferredFace === undefined ? {} : { preferredFace }),
     };
     this.view = "play";
     await this.persist();

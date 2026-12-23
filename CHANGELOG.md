@@ -2,6 +2,25 @@
 
 Versions use `0.MINOR.name`. The name marks the release theme.
 
+## 0.5.oracle — 2026-12-23
+
+Oracle god simulations, seven-language host copy, and a dim seal watermark on the stage.
+
+### Oracle
+
+- Consult the oracle opens a four-god picker for Ares, Aphrodite, Athena, and Zeus
+- Favored simulations bias play toward the chosen face and recast until that god wins by face-local impact
+- Recasts stop after eight attempts, and pause or lobby return cancels a pending recast
+
+### Languages
+
+- English, French, Spanish, Chinese, Russian, Polish, and Greek catalogs through `use-intl`
+- Top-bar language switcher with the choice stored in `localStorage`
+
+### Stage
+
+- Dim centered gold-and-circuit seal watermark behind the tetrahedron
+
 ## 0.4.crisp — 2026-12-23
 
 Sharper Retina board rendering and a cleaner saved-contest lobby.

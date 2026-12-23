@@ -1,0 +1,158 @@
+{
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "fr": "Français",
+    "es": "Español",
+    "zh": "简体中文",
+    "ru": "Русский",
+    "pl": "Polski",
+    "el": "Ελληνικά"
+  },
+  "copy": {
+    "title": "TensorChess",
+    "hint": "Drag to rotate · Scroll to zoom · Click a piece, then a legal cell",
+    "phase": {
+      "chess": "Contest of Ares: move or capture",
+      "buy": "Temple tribute: buy this cell or skip",
+      "twist": "Atlas turn: rotate a vertex or skip",
+      "ended": "The Fates have spoken"
+    },
+    "layers": {
+      "instinct": "Ares",
+      "emotion": "Aphrodite",
+      "logic": "Athena",
+      "spirit": "Zeus"
+    },
+    "players": {
+      "white": "Olympian",
+      "black": "Hades"
+    },
+    "actions": {
+      "buy": "Consecrate cell",
+      "skipBuy": "Skip tribute",
+      "skipTwist": "Hold the world",
+      "skipChess": "Skip contest",
+      "twist": "Turn"
+    },
+    "lobby": {
+      "title": "TensorChess",
+      "start": "Enter the contest",
+      "simulate": "Consult the oracle",
+      "resume": "Resume",
+      "remove": "Delete",
+      "empty": "No contests saved yet",
+      "white": "Olympian champion",
+      "black": "Underworld champion",
+      "oracleTitle": "Which god should the oracle enthrone?",
+      "oracleCancel": "Return to the contest"
+    },
+    "handoff": {
+      "ready": "Approach the altar"
+    },
+    "hud": {
+      "lobby": "Return to lobby",
+      "pause": "Pause oracle",
+      "resume": "Resume oracle"
+    },
+    "simulation": {
+      "white": "Oracle",
+      "black": "Shade",
+      "seeking": "Oracle seeking",
+      "recast": "The favored god did not prevail. The oracle casts again.",
+      "fail": "The oracle could not enthrone"
+    }
+  },
+  "meta": {
+    "description": "3D chess on a tetrahedron. Ares, Aphrodite, Athena, and Zeus hold the four faces.",
+    "github": "Open source on GitHub",
+    "githubTitle": "Open source"
+  },
+  "lobby": {
+    "eyebrow": "Four faces. Four gods.",
+    "blurb": "Ares, Aphrodite, Athena, and Zeus hold the tetrahedron. Two champions contest the marble, raise temples, and turn the world.",
+    "saved": "Saved contests",
+    "idle": "Enter the contest or consult the oracle"
+  },
+  "handoff": {
+    "eyebrow": "Pass the marble",
+    "title": "Pass the device",
+    "waiting": "The next champion is up.",
+    "approaches": "{name} approaches",
+    "pass": "Pass the device, then approach the altar."
+  },
+  "hud": {
+    "hide": "Hide",
+    "match": "Match",
+    "idleScore": "Favor 0 · 0",
+    "idleRank": "Mortal · Ω1 Infyn",
+    "idleAffect": "Love / hate / loyalty",
+    "laurels": "Laurels: {name}",
+    "draw": "draw",
+    "turn": "{seat} · {cash} drachmae · turn {turn}",
+    "favor": "Favor {white} · {black}",
+    "rank": "{whiteOrder} {whiteGlyph} {whiteName} · {blackOrder} {blackGlyph} {blackName} · Lead {lead}",
+    "affect": "L {love} · H {hate} · Y {loyalty} · J {jealousy}",
+    "temples": "{white} · {black} temples"
+  },
+  "hint": {
+    "playDesktop": "Drag to rotate · Scroll to zoom · Click a piece, then a legal cell",
+    "playCompact": "Drag to rotate · Pinch to zoom · Tap a piece, then a legal cell",
+    "simDesktop": "Watching a simulation · Drag to rotate · Scroll to zoom",
+    "simCompact": "Watching a simulation · Drag to rotate · Pinch to zoom"
+  },
+  "gods": {
+    "0": { "domain": "War and impulse" },
+    "1": { "domain": "Desire and bond" },
+    "2": { "domain": "Strategy and craft" },
+    "3": { "domain": "Sky and decree" }
+  },
+  "order": {
+    "clyma": "Mortal",
+    "krona": "Hero",
+    "exyna": "Demigod",
+    "cynta": "Olympian"
+  },
+  "omen": {
+    "open": "{seat} steps onto the marble. The gods are watching.",
+    "draw": "The Fates call a draw. Neither throne is claimed.",
+    "win": "{seat} takes the laurels. Olympus remembers.",
+    "capture": "{seat} claims a fallen champion. Ares nods.",
+    "temple": "{seat} raises a temple. Tribute will follow.",
+    "buy": "The temple doors open. Buy the cell, or leave the offering.",
+    "twist": "Atlas waits. Turn a vertex, or let the world stand.",
+    "inherit": "{seat} inherits the contest.",
+    "impact": "{god} had the greatest impact ({impact}).",
+    "fail": "{fail} {god}."
+  },
+  "cell": {
+    "none": "Selected: none",
+    "selected": "Selected: {god} · Cell {index}",
+    "unknownFace": "Face {face}"
+  },
+  "saved": {
+    "line": "{white} vs {black} · {mode}{god} · {phase} · {stamp}",
+    "oracle": "oracle",
+    "contest": "contest",
+    "seeking": " · {label}",
+    "phase": {
+      "chess": "chess",
+      "buy": "buy",
+      "twist": "twist",
+      "ended": "ended"
+    }
+  },
+  "music": {
+    "play": "Play Tendts Cosmic Swimmer",
+    "stop": "Stop Tendts Cosmic Swimmer",
+    "playTitle": "Click to play music",
+    "stopTitle": "Click to stop music",
+    "volume": "Volume",
+    "credit": "Tendts · Cosmic Swimmer"
+  },
+  "lead": {
+    "white": "white",
+    "black": "black",
+    "none": "none"
+  }
+}

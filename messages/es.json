@@ -1,0 +1,158 @@
+{
+  "language": {
+    "label": "Idioma",
+    "en": "English",
+    "fr": "Français",
+    "es": "Español",
+    "zh": "简体中文",
+    "ru": "Русский",
+    "pl": "Polski",
+    "el": "Ελληνικά"
+  },
+  "copy": {
+    "title": "TensorChess",
+    "hint": "Arrastra para rotar · Rueda para acercar · Pulsa una pieza y luego una casilla legal",
+    "phase": {
+      "chess": "Contienda de Ares: mover o capturar",
+      "buy": "Tributo del templo: compra esta casilla o pasa",
+      "twist": "Giro de Atlas: rota un vértice o pasa",
+      "ended": "Las Parcas han hablado"
+    },
+    "layers": {
+      "instinct": "Ares",
+      "emotion": "Aphrodite",
+      "logic": "Athena",
+      "spirit": "Zeus"
+    },
+    "players": {
+      "white": "Olímpico",
+      "black": "Hades"
+    },
+    "actions": {
+      "buy": "Consagrar casilla",
+      "skipBuy": "Omitir tributo",
+      "skipTwist": "Dejar el mundo",
+      "skipChess": "Omitir contienda",
+      "twist": "Girar"
+    },
+    "lobby": {
+      "title": "TensorChess",
+      "start": "Entrar en la contienda",
+      "simulate": "Consultar al oráculo",
+      "resume": "Reanudar",
+      "remove": "Borrar",
+      "empty": "Aún no hay contiendas guardadas",
+      "white": "Campeón olímpico",
+      "black": "Campeón del inframundo",
+      "oracleTitle": "¿Qué dios debe entronizar el oráculo?",
+      "oracleCancel": "Volver a la contienda"
+    },
+    "handoff": {
+      "ready": "Acercarse al altar"
+    },
+    "hud": {
+      "lobby": "Volver al vestíbulo",
+      "pause": "Pausar oráculo",
+      "resume": "Reanudar oráculo"
+    },
+    "simulation": {
+      "white": "Oráculo",
+      "black": "Sombra",
+      "seeking": "El oráculo busca a",
+      "recast": "El dios favorecido no prevaleció. El oráculo vuelve a lanzar.",
+      "fail": "El oráculo no pudo entronizar a"
+    }
+  },
+  "meta": {
+    "description": "Ajedrez 3D sobre un tetraedro. Ares, Aphrodite, Athena y Zeus sostienen las cuatro caras.",
+    "github": "Código abierto en GitHub",
+    "githubTitle": "Código abierto"
+  },
+  "lobby": {
+    "eyebrow": "Cuatro caras. Cuatro dioses.",
+    "blurb": "Ares, Aphrodite, Athena y Zeus sostienen el tetraedro. Dos campeones disputan el mármol, alzan templos y giran el mundo.",
+    "saved": "Contiendas guardadas",
+    "idle": "Entra en la contienda o consulta al oráculo"
+  },
+  "handoff": {
+    "eyebrow": "Pasa el mármol",
+    "title": "Pasa el dispositivo",
+    "waiting": "El siguiente campeón está listo.",
+    "approaches": "{name} se acerca",
+    "pass": "Pasa el dispositivo y luego acércate al altar."
+  },
+  "hud": {
+    "hide": "Ocultar",
+    "match": "Partida",
+    "idleScore": "Favor 0 · 0",
+    "idleRank": "Mortal · Ω1 Infyn",
+    "idleAffect": "Amor / odio / lealtad",
+    "laurels": "Laureles: {name}",
+    "draw": "empate",
+    "turn": "{seat} · {cash} dracmas · turno {turn}",
+    "favor": "Favor {white} · {black}",
+    "rank": "{whiteOrder} {whiteGlyph} {whiteName} · {blackOrder} {blackGlyph} {blackName} · Líder {lead}",
+    "affect": "A {love} · O {hate} · L {loyalty} · C {jealousy}",
+    "temples": "{white} · {black} templos"
+  },
+  "hint": {
+    "playDesktop": "Arrastra para rotar · Rueda para acercar · Pulsa una pieza y luego una casilla legal",
+    "playCompact": "Arrastra para rotar · Pellizca para acercar · Toca una pieza y luego una casilla legal",
+    "simDesktop": "Viendo una simulación · Arrastra para rotar · Rueda para acercar",
+    "simCompact": "Viendo una simulación · Arrastra para rotar · Pellizca para acercar"
+  },
+  "gods": {
+    "0": { "domain": "Guerra e impulso" },
+    "1": { "domain": "Deseo y vínculo" },
+    "2": { "domain": "Estrategia y oficio" },
+    "3": { "domain": "Cielo y decreto" }
+  },
+  "order": {
+    "clyma": "Mortal",
+    "krona": "Héroe",
+    "exyna": "Semidiós",
+    "cynta": "Olímpico"
+  },
+  "omen": {
+    "open": "{seat} pisa el mármol. Los dioses observan.",
+    "draw": "Las Parcas declaran empate. Ningún trono se reclama.",
+    "win": "{seat} toma los laureles. El Olimpo lo recuerda.",
+    "capture": "{seat} toma a un campeón caído. Ares asiente.",
+    "temple": "{seat} alza un templo. El tributo seguirá.",
+    "buy": "Se abren las puertas del templo. Compra la casilla o deja la ofrenda.",
+    "twist": "Atlas espera. Gira un vértice o deja el mundo.",
+    "inherit": "{seat} hereda la contienda.",
+    "impact": "{god} tuvo el mayor impacto ({impact}).",
+    "fail": "{fail} {god}."
+  },
+  "cell": {
+    "none": "Selección: ninguna",
+    "selected": "Selección: {god} · Casilla {index}",
+    "unknownFace": "Cara {face}"
+  },
+  "saved": {
+    "line": "{white} contra {black} · {mode}{god} · {phase} · {stamp}",
+    "oracle": "oráculo",
+    "contest": "contienda",
+    "seeking": " · {label}",
+    "phase": {
+      "chess": "juego",
+      "buy": "compra",
+      "twist": "giro",
+      "ended": "terminada"
+    }
+  },
+  "music": {
+    "play": "Reproducir Tendts Cosmic Swimmer",
+    "stop": "Detener Tendts Cosmic Swimmer",
+    "playTitle": "Pulsa para reproducir la música",
+    "stopTitle": "Pulsa para detener la música",
+    "volume": "Volumen",
+    "credit": "Tendts · Cosmic Swimmer"
+  },
+  "lead": {
+    "white": "blancas",
+    "black": "negras",
+    "none": "nadie"
+  }
+}

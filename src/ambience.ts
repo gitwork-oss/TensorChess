@@ -7,10 +7,16 @@ import {
   volumeFromControl,
 } from "./audioMath.ts";
 import { infinityPoint } from "./infinityMath.ts";
+import { t } from "./i18n/index.ts";
 
 const WIDTH = 168;
 const HEIGHT = 96;
 const REGISTRY_KEY = "__tensorchessBgm";
+let refreshMountedCopy: (() => void) | null = null;
+
+export function refreshAmbienceCopy(): void {
+  refreshMountedCopy?.();
+}
 
 type BgmRegistry = {
   tracks: HTMLAudioElement[];
@@ -157,11 +163,8 @@ export function mountAmbience(
     button.classList.toggle("is-playing", playing);
     button.dataset.playing = playing ? "true" : "false";
     button.setAttribute("aria-pressed", playing ? "true" : "false");
-    button.setAttribute(
-      "aria-label",
-      playing ? "Stop Tendts Cosmic Swimmer" : "Play Tendts Cosmic Swimmer",
-    );
-    button.title = playing ? "Click to stop music" : "Click to play music";
+    button.setAttribute("aria-label", playing ? t("music.stop") : t("music.play"));
+    button.title = playing ? t("music.stopTitle") : t("music.playTitle");
   }
 
   async function start(): Promise<void> {
@@ -319,6 +322,10 @@ export function mountAmbience(
       stopAllAmbience();
     });
   }
+
+  refreshMountedCopy = () => {
+    setPlaying(playing);
+  };
 
   applyVolume(readStoredVolume());
   setPlaying(!audio.paused);

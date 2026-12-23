@@ -1,7 +1,7 @@
 {
   "name": "tensorchess",
   "private": true,
-  "version": "0.4.crisp",
+  "version": "0.5.oracle",
   "type": "module",
   "description": "3D chess on a tetrahedron, with an extractable rules engine and Omegabet ranking.",
   "repository": {
@@ -22,6 +22,7 @@
     "vitest": "^4.1.12"
   },
   "dependencies": {
-    "three": "^0.188.0"
+    "three": "^0.188.0",
+    "use-intl": "^4.16.2"
   }
 }

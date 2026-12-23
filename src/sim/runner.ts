@@ -4,7 +4,7 @@ import type { CommandPolicy } from "./policy.ts";
 
 export class SimulationRunner {
   private readonly session: LocalMatchSession;
-  private readonly policy: CommandPolicy;
+  private policy: CommandPolicy;
   private readonly delayMs: number;
   private timer: number | null = null;
   private active = false;
@@ -22,6 +22,10 @@ export class SimulationRunner {
 
   get isPaused(): boolean {
     return this.paused;
+  }
+
+  setPolicy(policy: CommandPolicy): void {
+    this.policy = policy;
   }
 
   start(): void {

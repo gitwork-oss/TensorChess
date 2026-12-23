@@ -4,7 +4,9 @@ import {
   AmbientLight,
   DirectionalLight,
   HemisphereLight,
+  CanvasTexture,
   Color,
+  LinearFilter,
   PerspectiveCamera,
   Raycaster,
   Scene,
@@ -29,7 +31,7 @@ import {
   createMatchRepository,
   type SessionSnapshot,
 } from "./match/index.ts";
-import { bootAmbience, mountAmbience } from "./ambience.ts";
+import { bootAmbience, mountAmbience, refreshAmbienceCopy } from "./ambience.ts";
 import {
   cameraDistanceForViewport,
   isCompactViewport,
@@ -37,7 +39,6 @@ import {
 } from "./layout.ts";
 import {
   FACE_GODS,
-  divineOrder,
   favorShare,
   godImpact,
   godImpactBanner,
@@ -52,9 +53,30 @@ import {
   setBoardHighlights,
   syncPieces,
 } from "./board.ts";
-import { GreedyScorePolicy, SimulationRunner } from "./sim/index.ts";
+import {
+  GodFavorPolicy,
+  GreedyScorePolicy,
+  SimulationRunner,
+  oracleDecision,
+  oracleFailOmen,
+  oracleSeekingLabel,
+} from "./sim/index.ts";
+import { loadStageSeal, paintStageBackdrop } from "./stageBackdrop.ts";
 import { THEME } from "./theme.ts";
+import {
+  LOCALES,
+  bootLocale,
+  catalogFor,
+  chooseLocale,
+  currentLocale,
+  displaySeatName,
+  godDomain,
+  htmlLang,
+  t,
+  type AppLocale,
+} from "./i18n/index.ts";
 
+bootLocale(localStorage);
 bootAmbience();
 
 const canvasEl = document.querySelector<HTMLCanvasElement>("#board");
@@ -82,6 +104,10 @@ const lobbyEl = document.querySelector<HTMLElement>("#lobby");
 const handoffEl = document.querySelector<HTMLElement>("#handoff");
 const startMatchEl = document.querySelector<HTMLButtonElement>("#start-match");
 const startSimEl = document.querySelector<HTMLButtonElement>("#start-sim");
+const oraclePickerEl = document.querySelector<HTMLDivElement>("#oracle-picker");
+const oracleTitleEl = document.querySelector<HTMLParagraphElement>("#oracle-title");
+const oracleGodsEl = document.querySelector<HTMLDivElement>("#oracle-gods");
+const oracleCancelEl = document.querySelector<HTMLButtonElement>("#oracle-cancel");
 const whiteNameEl = document.querySelector<HTMLInputElement>("#white-name");
 const blackNameEl = document.querySelector<HTMLInputElement>("#black-name");
 const savedMatchesEl = document.querySelector<HTMLDivElement>("#saved-matches");
@@ -90,6 +116,19 @@ const handoffCopyEl = document.querySelector<HTMLParagraphElement>("#handoff-cop
 const handoffReadyEl = document.querySelector<HTMLButtonElement>("#handoff-ready");
 const lobbyReturnEl = document.querySelector<HTMLButtonElement>("#lobby-return");
 const simToggleEl = document.querySelector<HTMLButtonElement>("#sim-toggle");
+const languageSwitcherEl = document.querySelector<HTMLElement>("#language-switcher");
+const githubLinkEl = document.querySelector<HTMLAnchorElement>("#github-link");
+const lobbyEyebrowEl = document.querySelector<HTMLElement>("#lobby-eyebrow");
+const lobbyBlurbEl = document.querySelector<HTMLElement>("#lobby-blurb");
+const lobbySavedEl = document.querySelector<HTMLElement>("#lobby-saved");
+const whiteLabelEl = document.querySelector<HTMLElement>("#white-label");
+const blackLabelEl = document.querySelector<HTMLElement>("#black-label");
+const favorWhiteLabelEl = document.querySelector<HTMLElement>("#favor-white-label");
+const favorBlackLabelEl = document.querySelector<HTMLElement>("#favor-black-label");
+const handoffEyebrowEl = document.querySelector<HTMLElement>("#handoff-eyebrow");
+const volumeLabelEl = document.querySelector<HTMLElement>("#volume-label");
+const infinityCreditEl = document.querySelector<HTMLElement>("#infinity-credit");
+const metaDescriptionEl = document.querySelector<HTMLMetaElement>('meta[name="description"]');
 
 if (
   !canvasEl ||
@@ -117,6 +156,10 @@ if (
   !handoffEl ||
   !startMatchEl ||
   !startSimEl ||
+  !oraclePickerEl ||
+  !oracleTitleEl ||
+  !oracleGodsEl ||
+  !oracleCancelEl ||
   !whiteNameEl ||
   !blackNameEl ||
   !savedMatchesEl ||
@@ -124,7 +167,20 @@ if (
   !handoffCopyEl ||
   !handoffReadyEl ||
   !lobbyReturnEl ||
-  !simToggleEl
+  !simToggleEl ||
+  !languageSwitcherEl ||
+  !githubLinkEl ||
+  !lobbyEyebrowEl ||
+  !lobbyBlurbEl ||
+  !lobbySavedEl ||
+  !whiteLabelEl ||
+  !blackLabelEl ||
+  !favorWhiteLabelEl ||
+  !favorBlackLabelEl ||
+  !handoffEyebrowEl ||
+  !volumeLabelEl ||
+  !infinityCreditEl ||
+  !metaDescriptionEl
 ) {
   throw new Error("TensorChess markup is missing HUD nodes.");
 }
@@ -154,6 +210,10 @@ const lobby = lobbyEl;
 const handoff = handoffEl;
 const startMatch = startMatchEl;
 const startSim = startSimEl;
+const oraclePicker = oraclePickerEl;
+const oracleTitle = oracleTitleEl;
+const oracleGods = oracleGodsEl;
+const oracleCancel = oracleCancelEl;
 const whiteName = whiteNameEl;
 const blackName = blackNameEl;
 const savedMatches = savedMatchesEl;
@@ -162,6 +222,29 @@ const handoffCopy = handoffCopyEl;
 const handoffReady = handoffReadyEl;
 const lobbyReturn = lobbyReturnEl;
 const simToggle = simToggleEl;
+const languageSwitcher = languageSwitcherEl;
+const githubLink = githubLinkEl;
+const lobbyEyebrow = lobbyEyebrowEl;
+const lobbyBlurb = lobbyBlurbEl;
+const lobbySaved = lobbySavedEl;
+const whiteLabel = whiteLabelEl;
+const blackLabel = blackLabelEl;
+const favorWhiteLabel = favorWhiteLabelEl;
+const favorBlackLabel = favorBlackLabelEl;
+const handoffEyebrow = handoffEyebrowEl;
+const volumeLabel = volumeLabelEl;
+const infinityCredit = infinityCreditEl;
+const metaDescription = metaDescriptionEl;
+
+const LANGUAGE_SHORT: Record<AppLocale, string> = {
+  en: "EN",
+  fr: "FR",
+  es: "ES",
+  zh: "中文",
+  ru: "RU",
+  pl: "PL",
+  el: "EL",
+};
 
 const scene = new Scene();
 const camera = new PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 100);
@@ -187,12 +270,52 @@ renderer.toneMapping = ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1;
 scene.background = new Color(THEME.bg);
 
+const stageBackdropCanvas = document.createElement("canvas");
+let stageSeal: HTMLImageElement | null = null;
+let stageBackdropTexture: CanvasTexture | null = null;
+
 function syncRendererSize(): void {
   renderer.setPixelRatio(window.devicePixelRatio || 1);
   renderer.setSize(window.innerWidth, window.innerHeight);
 }
 
+function syncStageBackdrop(): void {
+  if (!stageSeal) {
+    return;
+  }
+  const previousWidth = stageBackdropCanvas.width;
+  const previousHeight = stageBackdropCanvas.height;
+  paintStageBackdrop(
+    stageBackdropCanvas,
+    stageSeal,
+    window.innerWidth,
+    window.innerHeight,
+    renderer.getPixelRatio(),
+  );
+  const sizeChanged =
+    previousWidth !== stageBackdropCanvas.width || previousHeight !== stageBackdropCanvas.height;
+  if (!stageBackdropTexture || sizeChanged) {
+    stageBackdropTexture?.dispose();
+    stageBackdropTexture = new CanvasTexture(stageBackdropCanvas);
+    stageBackdropTexture.colorSpace = SRGBColorSpace;
+    stageBackdropTexture.minFilter = LinearFilter;
+    stageBackdropTexture.magFilter = LinearFilter;
+    scene.background = stageBackdropTexture;
+    return;
+  }
+  stageBackdropTexture.needsUpdate = true;
+}
+
 syncRendererSize();
+
+void loadStageSeal()
+  .then((image) => {
+    stageSeal = image;
+    syncStageBackdrop();
+  })
+  .catch((error: unknown) => {
+    console.error(error);
+  });
 
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true;
@@ -232,6 +355,12 @@ let lastOmenKey = "";
 let omenTimer = 0;
 let lastEndedMatchId: string | null = null;
 let godOmenTimer = 0;
+let oracleRecasts = 0;
+let oracleRecastTimer = 0;
+let oracleHandledMatchId: string | null = null;
+
+const GOD_DOT_CLASS = ["ares", "aphrodite", "athena", "zeus"] as const;
+const ORACLE_RECAST_WAIT_MS = 4200;
 
 function isSimulation(): boolean {
   return snapshot.match?.mode === "simulation";
@@ -254,14 +383,83 @@ function currentLegalTargets(): CellId[] {
 }
 
 function seatName(game: GameState): string {
-  return snapshot.match?.seats[game.current] ?? COPY.players[game.current];
+  return displaySeatName(snapshot.match?.seats[game.current] ?? COPY.players[game.current]);
+}
+
+function translatedOrder(house: "clyma" | "krona" | "exyna" | "cynta"): string {
+  return t(`order.${house}`);
+}
+
+function paintStaticCopy(previousLocale: AppLocale = currentLocale()): void {
+  document.title = t("copy.title");
+  metaDescription.content = t("meta.description");
+  githubLink.setAttribute("aria-label", t("meta.github"));
+  githubLink.title = t("meta.githubTitle");
+  languageSwitcher.setAttribute("aria-label", t("language.label"));
+  lobbyEyebrow.textContent = t("lobby.eyebrow");
+  lobbyBlurb.textContent = t("lobby.blurb");
+  lobbySaved.textContent = t("lobby.saved");
+  whiteLabel.textContent = t("copy.lobby.white");
+  blackLabel.textContent = t("copy.lobby.black");
+  startMatch.textContent = t("copy.lobby.start");
+  startSim.textContent = t("copy.lobby.simulate");
+  handoffEyebrow.textContent = t("handoff.eyebrow");
+  volumeLabel.textContent = t("music.volume");
+  infinityCredit.textContent = t("music.credit");
+  favorWhiteLabel.textContent = t("copy.players.white");
+  favorBlackLabel.textContent = t("copy.players.black");
+  if (snapshot.view !== "handoff") {
+    handoffTitle.textContent = t("handoff.title");
+    handoffCopy.textContent = t("handoff.waiting");
+  }
+  const previousWhite = catalogFor(previousLocale).copy.players.white;
+  const previousBlack = catalogFor(previousLocale).copy.players.black;
+  if (whiteName.value === previousWhite || whiteName.value === COPY.players.white) {
+    whiteName.value = t("copy.players.white");
+  }
+  if (blackName.value === previousBlack || blackName.value === COPY.players.black) {
+    blackName.value = t("copy.players.black");
+  }
+}
+
+function renderLanguageSwitcher(): void {
+  languageSwitcher.replaceChildren();
+  const locale = currentLocale();
+  for (const code of LOCALES) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.locale = code;
+    button.lang = htmlLang(code);
+    button.setAttribute("aria-label", t(`language.${code}`));
+    if (code === locale) {
+      button.setAttribute("aria-current", "true");
+    }
+    const short = LANGUAGE_SHORT[code];
+    if (!short) {
+      throw new Error(`unknown locale: ${code}`);
+    }
+    button.textContent = short;
+    button.addEventListener("click", () => {
+      if (code === currentLocale()) {
+        return;
+      }
+      const previous = currentLocale();
+      chooseLocale(localStorage, code);
+      paintStaticCopy(previous);
+      renderLanguageSwitcher();
+      renderOraclePicker();
+      refreshAmbienceCopy();
+      paint();
+    });
+    languageSwitcher.append(button);
+  }
 }
 
 function renderSavedMatches(): void {
   savedMatches.replaceChildren();
   if (snapshot.saved.length === 0) {
     const empty = document.createElement("p");
-    empty.textContent = COPY.lobby.empty;
+    empty.textContent = t("copy.lobby.empty");
     savedMatches.append(empty);
     return;
   }
@@ -270,20 +468,32 @@ function renderSavedMatches(): void {
     const row = document.createElement("div");
     row.className = "saved-match";
     const label = document.createElement("p");
-    const stamp = new Date(match.updatedAt).toLocaleString();
-    const mode = match.mode === "simulation" ? "oracle" : "contest";
-    label.textContent = `${match.seats.white} vs ${match.seats.black} · ${mode} · ${match.state.phase} · ${stamp}`;
+    const stamp = new Date(match.updatedAt).toLocaleString(htmlLang(currentLocale()));
+    const mode = match.mode === "simulation" ? t("saved.oracle") : t("saved.contest");
+    const godLabel =
+      match.mode === "simulation" && match.preferredFace !== undefined
+        ? t("saved.seeking", { label: oracleSeekingLabel(match.preferredFace) })
+        : "";
+    const phaseLabel = t(`saved.phase.${match.state.phase}`);
+    label.textContent = t("saved.line", {
+      white: displaySeatName(match.seats.white),
+      black: displaySeatName(match.seats.black),
+      mode,
+      god: godLabel,
+      phase: phaseLabel,
+      stamp,
+    });
     const buttons = document.createElement("div");
     buttons.className = "saved-match-actions";
     const resume = document.createElement("button");
     resume.type = "button";
-    resume.textContent = COPY.lobby.resume;
+    resume.textContent = t("copy.lobby.resume");
     resume.addEventListener("click", () => {
       void session?.resume(match.id);
     });
     const remove = document.createElement("button");
     remove.type = "button";
-    remove.textContent = COPY.lobby.remove;
+    remove.textContent = t("copy.lobby.remove");
     remove.addEventListener("click", () => {
       void session?.deleteSaved(match.id);
     });
@@ -310,7 +520,7 @@ function renderTemples(game: GameState): void {
     const title = document.createElement("strong");
     title.textContent = god.god;
     const detail = document.createElement("span");
-    detail.textContent = `${white[god.face]} · ${black[god.face]} temples`;
+    detail.textContent = t("hud.temples", { white: white[god.face], black: black[god.face] });
     chip.append(title, detail);
     temples.append(chip);
   }
@@ -387,21 +597,23 @@ function renderHud(): void {
   hud.classList.toggle("is-open", hudOpen || !compact);
   hudToggle.hidden = !compact;
   hudToggle.setAttribute("aria-expanded", hudOpen || !compact ? "true" : "false");
-  hudToggle.textContent = hudOpen ? "Hide" : "Match";
+  hudToggle.textContent = hudOpen ? t("hud.hide") : t("hud.match");
   lobbyReturn.hidden = snapshot.view === "lobby";
-  lobbyReturn.textContent = COPY.hud.lobby;
+  lobbyReturn.textContent = t("copy.hud.lobby");
   const showSimToggle =
-    isSimulation() && snapshot.view === "play" && snapshot.match?.state.phase !== "ended";
+    isSimulation() &&
+    snapshot.view === "play" &&
+    (snapshot.match?.state.phase !== "ended" || oracleRecastTimer !== 0);
   simToggle.hidden = !showSimToggle;
-  simToggle.textContent = runner?.isPaused ? COPY.hud.resume : COPY.hud.pause;
+  simToggle.textContent = runner?.isPaused ? t("copy.hud.resume") : t("copy.hud.pause");
   renderSavedMatches();
 
   if (!game) {
-    phase.textContent = COPY.lobby.title;
-    status.textContent = "Enter the contest or consult the oracle";
-    score.textContent = "Favor 0 · 0";
-    rank.textContent = "Mortal · Ω1 Infyn";
-    affect.textContent = "Love / hate / loyalty";
+    phase.textContent = t("copy.lobby.title");
+    status.textContent = t("lobby.idle");
+    score.textContent = t("hud.idleScore");
+    rank.textContent = t("hud.idleRank");
+    affect.textContent = t("hud.idleAffect");
     selection.textContent = formatCell(null);
     temples.replaceChildren();
     renderFavor(null);
@@ -414,26 +626,51 @@ function renderHud(): void {
   }
 
   const player = game.players[game.current];
-  phase.textContent = COPY.phase[game.phase];
+  phase.textContent =
+    isSimulation() && snapshot.match?.preferredFace !== undefined
+      ? oracleSeekingLabel(snapshot.match.preferredFace)
+      : t(`copy.phase.${game.phase}`);
   status.textContent =
     game.phase === "ended"
-      ? `Laurels: ${
-          game.winner === "white" || game.winner === "black"
-            ? snapshot.match?.seats[game.winner] ?? game.winner
-            : "draw"
-        }`
-      : `${seatName(game)} · ${player.cash} drachmae · turn ${game.turn}`;
-  score.textContent = `Favor ${game.scores.white.toFixed(1)} · ${game.scores.black.toFixed(1)}`;
+      ? t("hud.laurels", {
+          name:
+            game.winner === "white" || game.winner === "black"
+              ? displaySeatName(snapshot.match?.seats[game.winner] ?? game.winner)
+              : t("hud.draw"),
+        })
+      : t("hud.turn", { seat: seatName(game), cash: player.cash, turn: game.turn });
+  score.textContent = t("hud.favor", {
+    white: game.scores.white.toFixed(1),
+    black: game.scores.black.toFixed(1),
+  });
   const ranked = rankGame(game);
   const whiteRank = ranked.find((card) => card.id === "white");
   const blackRank = ranked.find((card) => card.id === "black");
   const leader = ranked[0];
-  rank.textContent = `${divineOrder(whiteRank?.bet.house ?? "clyma")} ${whiteRank?.bet.glyph} ${whiteRank?.bet.name} · ${divineOrder(blackRank?.bet.house ?? "clyma")} ${blackRank?.bet.glyph} ${blackRank?.bet.name} · Lead ${leader?.id ?? "none"}`;
-  affect.textContent = `L ${player.affect.love.toFixed(1)} · H ${player.affect.hate.toFixed(1)} · Y ${player.affect.loyalty.toFixed(1)} · J ${player.affect.jealousy.toFixed(1)}`;
+  rank.textContent = t("hud.rank", {
+    whiteOrder: translatedOrder(whiteRank?.bet.house ?? "clyma"),
+    whiteGlyph: whiteRank?.bet.glyph ?? "",
+    whiteName: whiteRank?.bet.name ?? "",
+    blackOrder: translatedOrder(blackRank?.bet.house ?? "clyma"),
+    blackGlyph: blackRank?.bet.glyph ?? "",
+    blackName: blackRank?.bet.name ?? "",
+    lead: t(`lead.${leader?.id ?? "none"}`),
+  });
+  affect.textContent = t("hud.affect", {
+    love: player.affect.love.toFixed(1),
+    hate: player.affect.hate.toFixed(1),
+    loyalty: player.affect.loyalty.toFixed(1),
+    jealousy: player.affect.jealousy.toFixed(1),
+  });
   selection.textContent = formatCell(selected);
   renderTemples(game);
   renderFavor(game);
-  const seats = snapshot.match?.seats ?? COPY.players;
+  const seats = snapshot.match?.seats ?? {
+    white: t("copy.players.white"),
+    black: t("copy.players.black"),
+  };
+  favorWhiteLabel.textContent = displaySeatName(seats.white);
+  favorBlackLabel.textContent = displaySeatName(seats.black);
   const omenKey = `${game.ply}:${game.phase}:${game.players.white.captures}:${game.players.black.captures}:${game.turn}`;
   if (omenKey !== lastOmenKey) {
     showOmen(omenBetween(lastGame, game, seats));
@@ -442,10 +679,12 @@ function renderHud(): void {
   }
 
   if (snapshot.view === "handoff") {
-    const nextName = snapshot.match?.seats[game.current] ?? COPY.players[game.current];
-    handoffTitle.textContent = `${nextName} approaches`;
-    handoffCopy.textContent = "Pass the device, then approach the altar.";
-    handoffReady.textContent = COPY.handoff.ready;
+    const nextName = displaySeatName(
+      snapshot.match?.seats[game.current] ?? COPY.players[game.current],
+    );
+    handoffTitle.textContent = t("handoff.approaches", { name: nextName });
+    handoffCopy.textContent = t("handoff.pass");
+    handoffReady.textContent = t("copy.handoff.ready");
   }
 
   actions.replaceChildren();
@@ -459,15 +698,15 @@ function renderHud(): void {
     const button = document.createElement("button");
     button.type = "button";
     if (command.type === "BuyCell") {
-      button.textContent = COPY.actions.buy;
+      button.textContent = t("copy.actions.buy");
     } else if (command.type === "SkipBuy") {
-      button.textContent = COPY.actions.skipBuy;
+      button.textContent = t("copy.actions.skipBuy");
     } else if (command.type === "SkipTwist") {
-      button.textContent = COPY.actions.skipTwist;
+      button.textContent = t("copy.actions.skipTwist");
     } else if (command.type === "SkipChess") {
-      button.textContent = COPY.actions.skipChess;
+      button.textContent = t("copy.actions.skipChess");
     } else {
-      button.textContent = `${COPY.actions.twist} ${command.vertex}${command.direction === 1 ? "+" : "-"}`;
+      button.textContent = `${t("copy.actions.twist")} ${command.vertex}${command.direction === 1 ? "+" : "-"}`;
     }
     button.addEventListener("click", () => {
       void dispatch(command);
@@ -501,6 +740,7 @@ function resize(): void {
   camera.aspect = width / height;
   camera.updateProjectionMatrix();
   syncRendererSize();
+  syncStageBackdrop();
   const compact = isCompactViewport(width, height);
   document.documentElement.classList.toggle("is-compact", compact);
   if (lastCompact !== compact) {
@@ -582,18 +822,96 @@ function tick(): void {
 }
 
 mountAmbience(infinity, infinityCanvas, volume);
+paintStaticCopy();
+renderLanguageSwitcher();
+renderOraclePicker();
 paint();
 tick();
+
+function clearOracleRecast(): void {
+  window.clearTimeout(oracleRecastTimer);
+  oracleRecastTimer = 0;
+}
+
+function resetOracleQuest(): void {
+  clearOracleRecast();
+  oracleRecasts = 0;
+  oracleHandledMatchId = null;
+}
+
+function applySimulationPolicy(match: SessionSnapshot["match"]): void {
+  if (!runner) {
+    return;
+  }
+  if (match?.preferredFace === undefined) {
+    runner.setPolicy(new GreedyScorePolicy());
+    return;
+  }
+  runner.setPolicy(new GodFavorPolicy(match.preferredFace));
+}
+
+function scheduleOracleRecast(preferredFace: number): void {
+  clearOracleRecast();
+  oracleRecastTimer = window.setTimeout(() => {
+    oracleRecastTimer = 0;
+    if (snapshot.view !== "play" || snapshot.match?.mode !== "simulation") {
+      paint();
+      return;
+    }
+    oracleRecasts += 1;
+    void session?.startSimulation(preferredFace);
+  }, ORACLE_RECAST_WAIT_MS);
+  paint();
+}
+
+function handleOracleEnding(match: NonNullable<SessionSnapshot["match"]>): void {
+  if (match.preferredFace === undefined || oracleHandledMatchId === match.id) {
+    return;
+  }
+  oracleHandledMatchId = match.id;
+  try {
+    const decision = oracleDecision(
+      match.state,
+      match.history,
+      match.preferredFace,
+      oracleRecasts,
+    );
+    if (decision === "won") {
+      return;
+    }
+    if (decision === "failed") {
+      const preferredFace = match.preferredFace;
+      window.setTimeout(() => {
+        if (preferredFace === undefined) {
+          throw new Error("oracle fail omen requires a preferred face");
+        }
+        showOmen(oracleFailOmen(preferredFace), 5200);
+      }, 2800);
+      return;
+    }
+    window.setTimeout(() => {
+      if (oracleHandledMatchId === match.id) {
+        showOmen(t("copy.simulation.recast"), 4000);
+      }
+    }, 2800);
+    scheduleOracleRecast(match.preferredFace);
+  } catch (error) {
+    console.error(error);
+  }
+}
 
 function syncSimulation(): void {
   const match = snapshot.match;
   if (!runner || !match || match.mode !== "simulation" || snapshot.view !== "play") {
     runner?.stop();
     simulationMatchId = null;
+    clearOracleRecast();
     return;
   }
+  applySimulationPolicy(match);
   if (match.state.phase === "ended") {
     runner.stop();
+    handleOracleEnding(match);
     return;
   }
   if (simulationMatchId !== match.id) {
@@ -602,14 +920,49 @@ function syncSimulation(): void {
   }
 }
 
+function renderOraclePicker(): void {
+  oracleTitle.textContent = t("copy.lobby.oracleTitle");
+  oracleCancel.textContent = t("copy.lobby.oracleCancel");
+  oracleGods.replaceChildren();
+  for (const god of FACE_GODS) {
+    const button = document.createElement("button");
+    button.type = "button";
+    const name = document.createElement("strong");
+    name.className = "oracle-god-name";
+    const dot = document.createElement("span");
+    const dotClass = GOD_DOT_CLASS[god.face];
+    if (!dotClass) {
+      throw new Error(`unknown tetrahedron face: ${god.face}`);
+    }
+    dot.className = `god-dot ${dotClass}`;
+    name.append(dot, document.createTextNode(god.god));
+    const domain = document.createElement("span");
+    domain.textContent = godDomain(god.face);
+    button.append(name, domain);
+    button.addEventListener("click", () => {
+      oraclePicker.hidden = true;
+      oracleRecasts = 0;
+      oracleHandledMatchId = null;
+      clearOracleRecast();
+      void session?.startSimulation(god.face);
+    });
+    oracleGods.append(button);
+  }
+}
+
 startMatch.addEventListener("click", () => {
+  oraclePicker.hidden = true;
+  resetOracleQuest();
   void session?.startLocal({
     white: whiteName.value,
     black: blackName.value,
   });
 });
 startSim.addEventListener("click", () => {
-  void session?.startSimulation();
+  oraclePicker.hidden = false;
+});
+oracleCancel.addEventListener("click", () => {
+  oraclePicker.hidden = true;
 });
 simToggle.addEventListener("click", () => {
   if (!runner) {
@@ -619,6 +972,7 @@ simToggle.addEventListener("click", () => {
     runner.resume();
   } else {
     runner.pause();
+    clearOracleRecast();
   }
   paint();
 });
@@ -629,6 +983,8 @@ lobbyReturn.addEventListener("click", () => {
   selected = null;
   runner?.stop();
   simulationMatchId = null;
+  resetOracleQuest();
+  oraclePicker.hidden = true;
   stopGodMove();
   void session?.leaveToLobby();
 });

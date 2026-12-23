@@ -1,0 +1,158 @@
+{
+  "language": {
+    "label": "语言",
+    "en": "English",
+    "fr": "Français",
+    "es": "Español",
+    "zh": "简体中文",
+    "ru": "Русский",
+    "pl": "Polski",
+    "el": "Ελληνικά"
+  },
+  "copy": {
+    "title": "TensorChess",
+    "hint": "拖动旋转 · 滚轮缩放 · 先点棋子，再点合法格子",
+    "phase": {
+      "chess": "Ares 之争：移动或吃子",
+      "buy": "神庙贡赋：购买此格或跳过",
+      "twist": "阿特拉斯转动：旋转一个顶点或跳过",
+      "ended": "命运三女神已经宣判"
+    },
+    "layers": {
+      "instinct": "Ares",
+      "emotion": "Aphrodite",
+      "logic": "Athena",
+      "spirit": "Zeus"
+    },
+    "players": {
+      "white": "奥林匹斯",
+      "black": "哈迪斯"
+    },
+    "actions": {
+      "buy": "祝圣此格",
+      "skipBuy": "跳过贡赋",
+      "skipTwist": "保持世界",
+      "skipChess": "跳过对局",
+      "twist": "转动"
+    },
+    "lobby": {
+      "title": "TensorChess",
+      "start": "进入对局",
+      "simulate": "请教神谕",
+      "resume": "继续",
+      "remove": "删除",
+      "empty": "还没有保存的对局",
+      "white": "奥林匹斯冠军",
+      "black": "冥界冠军",
+      "oracleTitle": "神谕应当拥立哪一位神？",
+      "oracleCancel": "返回对局"
+    },
+    "handoff": {
+      "ready": "走近祭坛"
+    },
+    "hud": {
+      "lobby": "返回大厅",
+      "pause": "暂停神谕",
+      "resume": "继续神谕"
+    },
+    "simulation": {
+      "white": "神谕",
+      "black": "影子",
+      "seeking": "神谕正在寻求",
+      "recast": "受眷顾的神未能胜出。神谕再次投下。",
+      "fail": "神谕未能拥立"
+    }
+  },
+  "meta": {
+    "description": "四面体上的三维国际象棋。Ares、Aphrodite、Athena 与 Zeus 镇守四面。",
+    "github": "在 GitHub 上查看开源",
+    "githubTitle": "开源"
+  },
+  "lobby": {
+    "eyebrow": "四面。四神。",
+    "blurb": "Ares、Aphrodite、Athena 与 Zeus 镇守四面体。两位冠军争夺大理石，升起神庙，并转动世界。",
+    "saved": "已保存的对局",
+    "idle": "进入对局或请教神谕"
+  },
+  "handoff": {
+    "eyebrow": "传递大理石",
+    "title": "传递设备",
+    "waiting": "下一位冠军上场。",
+    "approaches": "{name} 走近",
+    "pass": "请传递设备，然后走近祭坛。"
+  },
+  "hud": {
+    "hide": "隐藏",
+    "match": "对局",
+    "idleScore": "眷顾 0 · 0",
+    "idleRank": "凡人 · Ω1 Infyn",
+    "idleAffect": "爱 / 恨 / 忠诚",
+    "laurels": "桂冠：{name}",
+    "draw": "平局",
+    "turn": "{seat} · {cash} 德拉克马 · 第 {turn} 回合",
+    "favor": "眷顾 {white} · {black}",
+    "rank": "{whiteOrder} {whiteGlyph} {whiteName} · {blackOrder} {blackGlyph} {blackName} · 领先 {lead}",
+    "affect": "爱 {love} · 恨 {hate} · 忠 {loyalty} · 妒 {jealousy}",
+    "temples": "{white} · {black} 座神庙"
+  },
+  "hint": {
+    "playDesktop": "拖动旋转 · 滚轮缩放 · 先点棋子，再点合法格子",
+    "playCompact": "拖动旋转 · 双指缩放 · 先点棋子，再点合法格子",
+    "simDesktop": "正在观看模拟 · 拖动旋转 · 滚轮缩放",
+    "simCompact": "正在观看模拟 · 拖动旋转 · 双指缩放"
+  },
+  "gods": {
+    "0": { "domain": "战争与冲动" },
+    "1": { "domain": "欲望与纽带" },
+    "2": { "domain": "策略与技艺" },
+    "3": { "domain": "天空与法令" }
+  },
+  "order": {
+    "clyma": "凡人",
+    "krona": "英雄",
+    "exyna": "半神",
+    "cynta": "奥林匹斯"
+  },
+  "omen": {
+    "open": "{seat} 踏上大理石。众神正在注视。",
+    "draw": "命运三女神判定平局。无人登上王座。",
+    "win": "{seat} 摘得桂冠。奥林匹斯记得。",
+    "capture": "{seat} 拿下一名倒下的冠军。Ares 颔首。",
+    "temple": "{seat} 升起一座神庙。贡赋随后而来。",
+    "buy": "神庙之门打开。购买此格，或留下祭品。",
+    "twist": "阿特拉斯在等待。转动一个顶点，或让世界静止。",
+    "inherit": "{seat} 接手对局。",
+    "impact": "{god} 的影响最大（{impact}）。",
+    "fail": "{fail} {god}。"
+  },
+  "cell": {
+    "none": "选中：无",
+    "selected": "选中：{god} · 格子 {index}",
+    "unknownFace": "面 {face}"
+  },
+  "saved": {
+    "line": "{white} 对 {black} · {mode}{god} · {phase} · {stamp}",
+    "oracle": "神谕",
+    "contest": "对局",
+    "seeking": " · {label}",
+    "phase": {
+      "chess": "对弈",
+      "buy": "购买",
+      "twist": "转动",
+      "ended": "结束"
+    }
+  },
+  "music": {
+    "play": "播放 Tendts Cosmic Swimmer",
+    "stop": "停止 Tendts Cosmic Swimmer",
+    "playTitle": "点击播放音乐",
+    "stopTitle": "点击停止音乐",
+    "volume": "音量",
+    "credit": "Tendts · Cosmic Swimmer"
+  },
+  "lead": {
+    "white": "白方",
+    "black": "黑方",
+    "none": "无"
+  }
+}

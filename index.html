@@ -63,7 +63,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Noto+Sans:wght@400;600&family=Noto+Sans+SC:wght@400;600&family=Source+Sans+3:wght@400;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/src/style.css" />
@@ -90,7 +90,10 @@
       <canvas id="board"></canvas>
       <header class="topbar">
         <h1>TensorChess</h1>
+        <div class="topbar-end">
+        <nav id="language-switcher" class="language-switcher" aria-label="Language"></nav>
         <a
+          id="github-link"
           class="icon-btn"
           href="https://github.com/gitwork-oss/TensorChess"
           target="_blank"
@@ -102,6 +105,7 @@
             <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.04-.02-2.05-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.3 3.5 1 .11-.79.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22 0 1.61-.01 2.9-.01 3.29 0 .32.22.7.82.58A12.01 12.01 0 0 0 24 12c0-6.63-5.37-12-12-12Z" />
           </svg>
         </a>
+        </div>
       </header>
       <p id="omen" class="omen" hidden></p>
       <aside class="hud" id="hud">
@@ -114,12 +118,12 @@
         <p id="status">Olympian to move</p>
         <div class="favor" id="favor">
           <div class="favor-row">
-            <span>Olympian</span>
+            <span id="favor-white-label">Olympian</span>
             <div class="favor-track"><i id="favor-white"></i></div>
             <span id="favor-white-n">0</span>
           </div>
           <div class="favor-row">
-            <span>Hades</span>
+            <span id="favor-black-label">Hades</span>
             <div class="favor-track hades"><i id="favor-black"></i></div>
             <span id="favor-black-n">0</span>
           </div>
@@ -138,9 +142,9 @@
       </aside>
       <section id="lobby" class="overlay">
         <div class="overlay-card">
-          <p class="eyebrow">Four faces. Four gods.</p>
+          <p class="eyebrow" id="lobby-eyebrow">Four faces. Four gods.</p>
           <h2>TensorChess</h2>
-          <p>Ares, Aphrodite, Athena, and Zeus hold the tetrahedron. Two champions contest the marble, raise temples, and turn the world.</p>
+          <p id="lobby-blurb">Ares, Aphrodite, Athena, and Zeus hold the tetrahedron. Two champions contest the marble, raise temples, and turn the world.</p>
           <ul class="god-row">
             <li><span class="god-dot ares"></span>Ares</li>
             <li><span class="god-dot aphrodite"></span>Aphrodite</li>
@@ -148,24 +152,29 @@
             <li><span class="god-dot zeus"></span>Zeus</li>
           </ul>
           <label>
-            Olympian champion
+            <span id="white-label">Olympian champion</span>
             <input id="white-name" type="text" maxlength="24" value="Olympian" />
           </label>
           <label>
-            Underworld champion
+            <span id="black-label">Underworld champion</span>
             <input id="black-name" type="text" maxlength="24" value="Hades" />
           </label>
           <div class="lobby-actions">
             <button id="start-match" type="button">Enter the contest</button>
             <button id="start-sim" type="button">Consult the oracle</button>
           </div>
-          <h3>Saved contests</h3>
+          <div id="oracle-picker" class="oracle-picker" hidden>
+            <p id="oracle-title"></p>
+            <div id="oracle-gods" class="oracle-gods"></div>
+            <button id="oracle-cancel" type="button"></button>
+          </div>
+          <h3 id="lobby-saved">Saved contests</h3>
           <div id="saved-matches" class="saved-matches"></div>
         </div>
       </section>
       <section id="handoff" class="overlay hidden">
         <div class="overlay-card">
-          <p class="eyebrow">Pass the marble</p>
+          <p class="eyebrow" id="handoff-eyebrow">Pass the marble</p>
           <h2 id="handoff-title">Pass the device</h2>
           <p id="handoff-copy">The next champion is up.</p>
           <button id="handoff-ready" type="button">Approach the altar</button>
@@ -174,10 +183,10 @@
       <div class="infinity-dock">
         <button id="infinity" class="infinity" type="button" aria-pressed="false" aria-label="Play Tendts Cosmic Swimmer">
           <canvas id="infinity-curve"></canvas>
-          <span class="infinity-credit">Tendts · Cosmic Swimmer</span>
+          <span class="infinity-credit" id="infinity-credit">Tendts · Cosmic Swimmer</span>
         </button>
         <label class="infinity-volume">
-          Volume
+          <span id="volume-label">Volume</span>
           <input id="bgm-volume" type="range" min="0" max="1" step="0.01" value="0.42" />
         </label>
       </div>

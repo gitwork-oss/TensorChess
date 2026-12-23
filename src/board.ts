@@ -18,6 +18,7 @@ import {
   type CellId,
   type GameState,
 } from "../engine/src/index.ts";
+import { t } from "./i18n/index.ts";
 import { createPieceMesh, disposeObject } from "./pieces.ts";
 import { FACE_ACCENTS, THEME } from "./theme.ts";
 
@@ -190,8 +191,8 @@ export function syncPieces(group: Group, state: GameState): void {
 
 export function formatCell(cell: CellId | null): string {
   if (!cell) {
-    return "Selected: none";
+    return t("cell.none");
   }
-  const god = ["Ares", "Aphrodite", "Athena", "Zeus"][cell.face] ?? `Face ${cell.face}`;
-  return `Selected: ${god} · Cell ${cell.index}`;
+  const god = ["Ares", "Aphrodite", "Athena", "Zeus"][cell.face] ?? t("cell.unknownFace", { face: cell.face });
+  return t("cell.selected", { god, index: cell.index });
 }

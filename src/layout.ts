@@ -1,3 +1,5 @@
+import { t } from "./i18n/index.ts";
+
 export const COMPACT_MAX_WIDTH = 720;
 export const COMPACT_MAX_HEIGHT = 520;
 
@@ -14,13 +16,9 @@ export function isCompactViewport(width: number, height: number): boolean {
 
 export function playHint(compact: boolean, simulation: boolean): string {
   if (simulation) {
-    return compact
-      ? "Watching a simulation · Drag to rotate · Pinch to zoom"
-      : "Watching a simulation · Drag to rotate · Scroll to zoom";
+    return compact ? t("hint.simCompact") : t("hint.simDesktop");
   }
-  return compact
-    ? "Drag to rotate · Pinch to zoom · Tap a piece, then a legal cell"
-    : "Drag to rotate · Scroll to zoom · Click a piece, then a legal cell";
+  return compact ? t("hint.playCompact") : t("hint.playDesktop");
 }
 
 export function cameraDistanceForViewport(width: number, height: number): number {

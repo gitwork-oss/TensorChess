@@ -33,6 +33,8 @@ export const COPY = {
     empty: "No contests saved yet",
     white: "Olympian champion",
     black: "Underworld champion",
+    oracleTitle: "Which god should the oracle enthrone?",
+    oracleCancel: "Return to the contest",
   },
   handoff: {
     ready: "Approach the altar",
@@ -45,5 +47,8 @@ export const COPY = {
   simulation: {
     white: "Oracle",
     black: "Shade",
+    seeking: "Oracle seeking",
+    recast: "The favored god did not prevail. The oracle casts again.",
+    fail: "The oracle could not enthrone",
   },
 } as const;

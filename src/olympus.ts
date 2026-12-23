@@ -7,6 +7,7 @@ import {
   type PlayerId,
 } from "../engine/src/index.ts";
 import type { HouseId } from "../rank/src/index.ts";
+import { displaySeatName, t } from "./i18n/index.ts";
 
 export const FACE_GODS = [
   {
@@ -95,34 +96,34 @@ export function omenBetween(
   seats: Record<PlayerId, string>,
 ): string | null {
   if (!prev) {
-    return `${seats[next.current]} steps onto the marble. The gods are watching.`;
+    return t("omen.open", { seat: displaySeatName(seats[next.current]) });
   }
   if (next.phase === "ended" && prev.phase !== "ended") {
     if (next.winner === "draw") {
-      return "The Fates call a draw. Neither throne is claimed.";
+      return t("omen.draw");
     }
     if (next.winner === "white" || next.winner === "black") {
-      return `${seats[next.winner]} takes the laurels. Olympus remembers.`;
+      return t("omen.win", { seat: displaySeatName(seats[next.winner]) });
     }
   }
   for (const player of ["white", "black"] as const) {
     if (next.players[player].captures > prev.players[player].captures) {
-      return `${seats[player]} claims a fallen champion. Ares nods.`;
+      return t("omen.capture", { seat: displaySeatName(seats[player]) });
     }
   }
   for (const player of ["white", "black"] as const) {
     if (ownedCount(next, player) > ownedCount(prev, player)) {
-      return `${seats[player]} raises a temple. Tribute will follow.`;
+      return t("omen.temple", { seat: displaySeatName(seats[player]) });
     }
   }
   if (next.phase === "buy" && prev.phase !== "buy") {
-    return "The temple doors open. Buy the cell, or leave the offering.";
+    return t("omen.buy");
   }
   if (next.phase === "twist" && prev.phase !== "twist") {
-    return "Atlas waits. Turn a vertex, or let the world stand.";
+    return t("omen.twist");
   }
   if (next.current !== prev.current && next.phase === "chess") {
-    return `${seats[next.current]} inherits the contest.`;
+    return t("omen.inherit", { seat: displaySeatName(seats[next.current]) });
   }
   return null;
 }
@@ -238,5 +239,5 @@ export function godImpactBanner(result: GodImpactResult): string {
   if (!row) {
     throw new Error(`missing impact row for ${result.winner.god}`);
   }
-  return `${result.winner.god} had the greatest impact (${row.impact.toFixed(1)}).`;
+  return t("omen.impact", { god: result.winner.god, impact: row.impact.toFixed(1) });
 }

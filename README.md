@@ -2,7 +2,7 @@
 
 A 3D chess game on the four triangular planes of a tetrahedron.
 
-Version: `0.4.crisp`
+Version: `0.5.oracle`
 
 Changelog: [`CHANGELOG.md`](CHANGELOG.md)
 
@@ -46,7 +46,11 @@ Match storage lives in [`persist/`](persist/) behind a `MatchRepository` interfa
 
 ## Simulation
 
-The lobby can also run a simulation. Both sides use a greedy LIFE-score policy: each legal command is scored by the resulting self-minus-opponent LIFE total, with a small capture and buy bonus. The runner applies one command at a time so the board can be watched, paused, and resumed. If a side has no legal chess move, the engine offers `SkipChess` so the turn can continue.
+Consult the oracle lets the player pick Ares, Aphrodite, Athena, or Zeus. Both sides then play a face-biased policy that still finishes the LIFE contest, but prefers landings, captures, and buys on that god's face. If another god wins by face-local impact, the oracle recasts until the chosen god prevails or eight recasts are used. Older oracle saves without a preferred face keep the greedy LIFE-score policy. The runner applies one command at a time so the board can be watched, paused, and resumed. If a side has no legal chess move, the engine offers `SkipChess` so the turn can continue.
+
+## Languages
+
+The host serves English, French, Spanish, Chinese, Russian, Polish, and Greek through `use-intl`. A top-bar switcher stores the choice in `localStorage`.
 
 ## Ranking
 

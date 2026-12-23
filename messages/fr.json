@@ -1,0 +1,158 @@
+{
+  "language": {
+    "label": "Langue",
+    "en": "English",
+    "fr": "Français",
+    "es": "Español",
+    "zh": "简体中文",
+    "ru": "Русский",
+    "pl": "Polski",
+    "el": "Ελληνικά"
+  },
+  "copy": {
+    "title": "TensorChess",
+    "hint": "Glisser pour tourner · Molette pour zoomer · Cliquer une pièce, puis une case légale",
+    "phase": {
+      "chess": "Tournoi d'Ares : déplacer ou capturer",
+      "buy": "Tribut du temple : acheter cette case ou passer",
+      "twist": "Tour d'Atlas : pivoter un sommet ou passer",
+      "ended": "Les Parques ont parlé"
+    },
+    "layers": {
+      "instinct": "Ares",
+      "emotion": "Aphrodite",
+      "logic": "Athena",
+      "spirit": "Zeus"
+    },
+    "players": {
+      "white": "Olympien",
+      "black": "Hadès"
+    },
+    "actions": {
+      "buy": "Consacrer la case",
+      "skipBuy": "Passer le tribut",
+      "skipTwist": "Laisser le monde",
+      "skipChess": "Passer le tournoi",
+      "twist": "Tourner"
+    },
+    "lobby": {
+      "title": "TensorChess",
+      "start": "Entrer dans le tournoi",
+      "simulate": "Consulter l'oracle",
+      "resume": "Reprendre",
+      "remove": "Supprimer",
+      "empty": "Aucun tournoi enregistré",
+      "white": "Champion olympien",
+      "black": "Champion des Enfers",
+      "oracleTitle": "Quel dieu l'oracle doit-il introniser ?",
+      "oracleCancel": "Revenir au tournoi"
+    },
+    "handoff": {
+      "ready": "Approcher l'autel"
+    },
+    "hud": {
+      "lobby": "Retour au salon",
+      "pause": "Pause de l'oracle",
+      "resume": "Reprendre l'oracle"
+    },
+    "simulation": {
+      "white": "Oracle",
+      "black": "Ombre",
+      "seeking": "L'oracle cherche",
+      "recast": "Le dieu favori n'a pas prévalu. L'oracle relance.",
+      "fail": "L'oracle n'a pas pu introniser"
+    }
+  },
+  "meta": {
+    "description": "Échecs 3D sur un tétraèdre. Ares, Aphrodite, Athena et Zeus tiennent les quatre faces.",
+    "github": "Code source sur GitHub",
+    "githubTitle": "Code source"
+  },
+  "lobby": {
+    "eyebrow": "Quatre faces. Quatre dieux.",
+    "blurb": "Ares, Aphrodite, Athena et Zeus tiennent le tétraèdre. Deux champions disputent le marbre, élèvent des temples et tournent le monde.",
+    "saved": "Tournois enregistrés",
+    "idle": "Entrer dans le tournoi ou consulter l'oracle"
+  },
+  "handoff": {
+    "eyebrow": "Passer le marbre",
+    "title": "Passer l'appareil",
+    "waiting": "Le prochain champion est prêt.",
+    "approaches": "{name} approche",
+    "pass": "Passez l'appareil, puis approchez l'autel."
+  },
+  "hud": {
+    "hide": "Masquer",
+    "match": "Partie",
+    "idleScore": "Faveur 0 · 0",
+    "idleRank": "Mortel · Ω1 Infyn",
+    "idleAffect": "Amour / haine / loyauté",
+    "laurels": "Lauriers : {name}",
+    "draw": "égalité",
+    "turn": "{seat} · {cash} drachmes · tour {turn}",
+    "favor": "Faveur {white} · {black}",
+    "rank": "{whiteOrder} {whiteGlyph} {whiteName} · {blackOrder} {blackGlyph} {blackName} · Tête {lead}",
+    "affect": "A {love} · H {hate} · L {loyalty} · J {jealousy}",
+    "temples": "{white} · {black} temples"
+  },
+  "hint": {
+    "playDesktop": "Glisser pour tourner · Molette pour zoomer · Cliquer une pièce, puis une case légale",
+    "playCompact": "Glisser pour tourner · Pincer pour zoomer · Toucher une pièce, puis une case légale",
+    "simDesktop": "Simulation en cours · Glisser pour tourner · Molette pour zoomer",
+    "simCompact": "Simulation en cours · Glisser pour tourner · Pincer pour zoomer"
+  },
+  "gods": {
+    "0": { "domain": "Guerre et impulsion" },
+    "1": { "domain": "Désir et lien" },
+    "2": { "domain": "Stratégie et art" },
+    "3": { "domain": "Ciel et décret" }
+  },
+  "order": {
+    "clyma": "Mortel",
+    "krona": "Héros",
+    "exyna": "Demi-dieu",
+    "cynta": "Olympien"
+  },
+  "omen": {
+    "open": "{seat} entre sur le marbre. Les dieux regardent.",
+    "draw": "Les Parques déclarent l'égalité. Aucun trône n'est pris.",
+    "win": "{seat} prend les lauriers. L'Olympe s'en souvient.",
+    "capture": "{seat} prend un champion tombé. Ares hoche la tête.",
+    "temple": "{seat} élève un temple. Le tribut suivra.",
+    "buy": "Les portes du temple s'ouvrent. Achetez la case, ou laissez l'offrande.",
+    "twist": "Atlas attend. Tournez un sommet, ou laissez le monde.",
+    "inherit": "{seat} hérite du tournoi.",
+    "impact": "{god} a eu le plus grand impact ({impact}).",
+    "fail": "{fail} {god}."
+  },
+  "cell": {
+    "none": "Sélection : aucune",
+    "selected": "Sélection : {god} · Case {index}",
+    "unknownFace": "Face {face}"
+  },
+  "saved": {
+    "line": "{white} contre {black} · {mode}{god} · {phase} · {stamp}",
+    "oracle": "oracle",
+    "contest": "tournoi",
+    "seeking": " · {label}",
+    "phase": {
+      "chess": "jeu",
+      "buy": "achat",
+      "twist": "pivot",
+      "ended": "terminé"
+    }
+  },
+  "music": {
+    "play": "Lire Tendts Cosmic Swimmer",
+    "stop": "Arrêter Tendts Cosmic Swimmer",
+    "playTitle": "Cliquer pour lire la musique",
+    "stopTitle": "Cliquer pour arrêter la musique",
+    "volume": "Volume",
+    "credit": "Tendts · Cosmic Swimmer"
+  },
+  "lead": {
+    "white": "blanc",
+    "black": "noir",
+    "none": "aucun"
+  }
+}

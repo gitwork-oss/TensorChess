@@ -11,6 +11,7 @@ export type LocalMatch = {
   history: Command[];
   createdAt: number;
   updatedAt: number;
+  preferredFace?: number;
 };
 
 export type SessionSnapshot = {

@@ -1,0 +1,158 @@
+{
+  "language": {
+    "label": "Język",
+    "en": "English",
+    "fr": "Français",
+    "es": "Español",
+    "zh": "简体中文",
+    "ru": "Русский",
+    "pl": "Polski",
+    "el": "Ελληνικά"
+  },
+  "copy": {
+    "title": "TensorChess",
+    "hint": "Przeciągnij, aby obrócić · Kółko, aby przybliżyć · Kliknij figurę, potem legalne pole",
+    "phase": {
+      "chess": "Turniej Ares: ruch albo bicie",
+      "buy": "Danina świątyni: kup to pole albo pomiń",
+      "twist": "Obrót Atlasa: obróć wierzchołek albo pomiń",
+      "ended": "Mojry przemówiły"
+    },
+    "layers": {
+      "instinct": "Ares",
+      "emotion": "Aphrodite",
+      "logic": "Athena",
+      "spirit": "Zeus"
+    },
+    "players": {
+      "white": "Olimpijczyk",
+      "black": "Hades"
+    },
+    "actions": {
+      "buy": "Poświęć pole",
+      "skipBuy": "Pomiń daninę",
+      "skipTwist": "Zostaw świat",
+      "skipChess": "Pomiń turniej",
+      "twist": "Obróć"
+    },
+    "lobby": {
+      "title": "TensorChess",
+      "start": "Wejdź do turnieju",
+      "simulate": "Zapytaj wyrocznię",
+      "resume": "Wznów",
+      "remove": "Usuń",
+      "empty": "Nie ma jeszcze zapisanych turniejów",
+      "white": "Czempion olimpijski",
+      "black": "Czempion podziemi",
+      "oracleTitle": "Którego boga ma osadzić wyrocznia?",
+      "oracleCancel": "Wróć do turnieju"
+    },
+    "handoff": {
+      "ready": "Podejdź do ołtarza"
+    },
+    "hud": {
+      "lobby": "Wróć do holu",
+      "pause": "Wstrzymaj wyrocznię",
+      "resume": "Wznów wyrocznię"
+    },
+    "simulation": {
+      "white": "Wyrocznia",
+      "black": "Cień",
+      "seeking": "Wyrocznia szuka",
+      "recast": "Uprzywilejowany bóg nie zwyciężył. Wyrocznia rzuca ponownie.",
+      "fail": "Wyrocznia nie zdołała osadzić"
+    }
+  },
+  "meta": {
+    "description": "Trójwymiarowe szachy na czworościanie. Ares, Aphrodite, Athena i Zeus trzymają cztery ściany.",
+    "github": "Otwarty kod na GitHubie",
+    "githubTitle": "Otwarty kod"
+  },
+  "lobby": {
+    "eyebrow": "Cztery ściany. Czterej bogowie.",
+    "blurb": "Ares, Aphrodite, Athena i Zeus trzymają czworościan. Dwaj czempioni walczą o marmur, wznoszą świątynie i obracają świat.",
+    "saved": "Zapisane turnieje",
+    "idle": "Wejdź do turnieju albo zapytaj wyrocznię"
+  },
+  "handoff": {
+    "eyebrow": "Podaj marmur",
+    "title": "Podaj urządzenie",
+    "waiting": "Następny czempion jest gotowy.",
+    "approaches": "{name} podchodzi",
+    "pass": "Podaj urządzenie, potem podejdź do ołtarza."
+  },
+  "hud": {
+    "hide": "Ukryj",
+    "match": "Partia",
+    "idleScore": "Przychylność 0 · 0",
+    "idleRank": "Śmiertelnik · Ω1 Infyn",
+    "idleAffect": "Miłość / nienawiść / lojalność",
+    "laurels": "Laury: {name}",
+    "draw": "remis",
+    "turn": "{seat} · {cash} drachm · tura {turn}",
+    "favor": "Przychylność {white} · {black}",
+    "rank": "{whiteOrder} {whiteGlyph} {whiteName} · {blackOrder} {blackGlyph} {blackName} · Prowadzi {lead}",
+    "affect": "M {love} · N {hate} · L {loyalty} · Z {jealousy}",
+    "temples": "{white} · {black} świątyń"
+  },
+  "hint": {
+    "playDesktop": "Przeciągnij, aby obrócić · Kółko, aby przybliżyć · Kliknij figurę, potem legalne pole",
+    "playCompact": "Przeciągnij, aby obrócić · Uszczypnij, aby przybliżyć · Dotknij figury, potem legalnego pola",
+    "simDesktop": "Trwa symulacja · Przeciągnij, aby obrócić · Kółko, aby przybliżyć",
+    "simCompact": "Trwa symulacja · Przeciągnij, aby obrócić · Uszczypnij, aby przybliżyć"
+  },
+  "gods": {
+    "0": { "domain": "Wojna i impuls" },
+    "1": { "domain": "Pożądanie i więź" },
+    "2": { "domain": "Strategia i kunszt" },
+    "3": { "domain": "Niebo i dekret" }
+  },
+  "order": {
+    "clyma": "Śmiertelnik",
+    "krona": "Bohater",
+    "exyna": "Półbóg",
+    "cynta": "Olimpijczyk"
+  },
+  "omen": {
+    "open": "{seat} wstępuje na marmur. Bogowie patrzą.",
+    "draw": "Mojry ogłaszają remis. Żaden tron nie zostaje zajęty.",
+    "win": "{seat} bierze laury. Olimp pamięta.",
+    "capture": "{seat} bierze poległego czempiona. Ares kiwa głową.",
+    "temple": "{seat} wznosi świątynię. Danina nadejdzie.",
+    "buy": "Drzwi świątyni się otwierają. Kup pole albo zostaw ofiarę.",
+    "twist": "Atlas czeka. Obróć wierzchołek albo zostaw świat.",
+    "inherit": "{seat} przejmuje turniej.",
+    "impact": "{god} miał największy wpływ ({impact}).",
+    "fail": "{fail} {god}."
+  },
+  "cell": {
+    "none": "Wybrane: nic",
+    "selected": "Wybrane: {god} · Pole {index}",
+    "unknownFace": "Ściana {face}"
+  },
+  "saved": {
+    "line": "{white} kontra {black} · {mode}{god} · {phase} · {stamp}",
+    "oracle": "wyrocznia",
+    "contest": "turniej",
+    "seeking": " · {label}",
+    "phase": {
+      "chess": "gra",
+      "buy": "kupno",
+      "twist": "obrót",
+      "ended": "zakończone"
+    }
+  },
+  "music": {
+    "play": "Odtwórz Tendts Cosmic Swimmer",
+    "stop": "Zatrzymaj Tendts Cosmic Swimmer",
+    "playTitle": "Kliknij, aby odtworzyć muzykę",
+    "stopTitle": "Kliknij, aby zatrzymać muzykę",
+    "volume": "Głośność",
+    "credit": "Tendts · Cosmic Swimmer"
+  },
+  "lead": {
+    "white": "białe",
+    "black": "czarne",
+    "none": "nikt"
+  }
+}

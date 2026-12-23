@@ -65,4 +65,38 @@ describe("LocalMatchSession", () => {
     expect(session.snapshot().view).toBe("play");
     expect(session.snapshot().match?.state.current).toBe("black");
   });
+
+  it("stores the preferred god face on an oracle match", async () => {
+    const repo = new MemoryMatchRepository<LocalMatch>();
+    const session = new LocalMatchSession(repo);
+    await session.startSimulation(2);
+    expect(session.snapshot().match?.preferredFace).toBe(2);
+    await finishWhiteTurn(session);
+    expect(session.snapshot().view).toBe("play");
+    const id = session.snapshot().match?.id ?? "";
+    const resumed = new LocalMatchSession(repo);
+    await resumed.resume(id);
+    expect(resumed.snapshot().match?.preferredFace).toBe(2);
+  });
+
+  it("rejects an unknown preferred face", async () => {
+    const repo = new MemoryMatchRepository<LocalMatch>();
+    const session = new LocalMatchSession(repo);
+    await expect(session.startSimulation(8)).rejects.toThrow(/unknown tetrahedron face/);
+  });
+
+  it("resumes an older oracle save without a preferred face", async () => {
+    const repo = new MemoryMatchRepository<LocalMatch>();
+    const session = new LocalMatchSession(repo);
+    await session.startSimulation();
+    const saved = session.snapshot().match;
+    if (!saved) {
+      throw new Error("missing simulation match");
+    }
+    expect(saved.preferredFace).toBeUndefined();
+    const resumed = new LocalMatchSession(repo);
+    await resumed.resume(saved.id);
+    expect(resumed.snapshot().match?.preferredFace).toBeUndefined();
+    expect(resumed.snapshot().view).toBe("play");
+  });
 });

@@ -13,7 +13,7 @@
   --safe-left: env(safe-area-inset-left, 0px);
   --topbar-h: 52px;
   --hud-dock: 0px;
-  font-family: "Source Sans 3", "Avenir Next", "Segoe UI", sans-serif;
+  font-family: "Source Sans 3", "Noto Sans", "Noto Sans SC", "Avenir Next", "Segoe UI", sans-serif;
 }
 
 * {
@@ -69,6 +69,46 @@ body,
   font-weight: 700;
   letter-spacing: 0.08em;
   pointer-events: none;
+}
+
+.topbar-end {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.language-switcher {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  pointer-events: auto;
+}
+
+.language-switcher button {
+  min-width: 28px;
+  min-height: 28px;
+  padding: 2px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.language-switcher button[aria-current="true"] {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.language-switcher button:hover,
+.language-switcher button:focus-visible {
+  color: var(--accent);
+  outline: none;
 }
 
 .icon-btn {
@@ -346,6 +386,48 @@ body,
   margin-bottom: 12px;
 }
 
+.oracle-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 0 14px;
+}
+
+.oracle-picker[hidden] {
+  display: none;
+}
+
+.oracle-picker p {
+  margin: 0;
+  color: var(--text);
+}
+
+.oracle-gods {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.oracle-gods button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-height: 64px;
+  text-align: left;
+}
+
+.oracle-gods button span {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.oracle-god-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .saved-matches {
   display: flex;
   flex-direction: column;
@@ -469,6 +551,16 @@ body,
     border-radius: 12px;
   }
 
+  .topbar {
+    gap: 8px;
+  }
+
+  .language-switcher button {
+    min-width: 24px;
+    padding: 2px 4px;
+    font-size: 0.68rem;
+  }
+
   .hud-toggle {
     display: inline-flex;
     align-items: center;
@@ -515,6 +607,10 @@ body,
   .lobby-actions {
     display: grid;
     grid-template-columns: 1fr 1fr;
+  }
+
+  .oracle-gods button {
+    min-height: 72px;
   }
 
   .saved-match-actions {
