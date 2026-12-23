@@ -2,7 +2,7 @@
 
 A 3D chess game on the four triangular planes of a tetrahedron.
 
-Version: `0.7.lan`
+Version: `0.8.invite`
 
 Changelog: [`CHANGELOG.md`](CHANGELOG.md)
 
@@ -40,7 +40,7 @@ The original **Tendts — Cosmic Swimmer** track loops in the background at 114 
 
 ## LAN 2 player
 
-Each champion uses their own device on the same Wi-Fi. One machine runs `npm run lan`, which serves the app on port 8787 and opens a same-origin WebSocket relay. The host creates a room and plays Olympian. The guest joins with the room code and plays Hades. The relay applies engine commands and broadcasts the new state. GitHub Pages stays a static host and cannot keep a live room. Leave the sanctuary closes the lobby overlay so the tetrahedron can be viewed, and Enter the sanctuary brings the lobby back.
+Each champion uses their own device. On GitHub Pages, the host browser runs the room. The host shares an invite, the guest returns an answer, and the two browsers then talk over a WebRTC data channel. On the same Wi-Fi, one machine can still run `npm run lan`, which serves the app on port 8787 and opens a same-origin WebSocket relay. The host plays Olympian. The guest plays Hades. The host relay applies engine commands and broadcasts the new state. Leave the sanctuary closes the lobby overlay so the tetrahedron can be viewed, and Enter the sanctuary brings the lobby back.
 
 LAN host, join, and phone-reachability checks are in [`NETWORK_PLAYBOOK.md`](NETWORK_PLAYBOOK.md). Release steps are in [`SHIPPING_PLAYBOOK.md`](SHIPPING_PLAYBOOK.md).
 
@@ -85,4 +85,7 @@ npm test
 ```
 
 Then open the local Vite URL shown in the terminal.
-- Use my playbooks
+
+## Contributing
+
+Read [`CONTRIBUTING.md`](CONTRIBUTING.md) for the project rules and how to open a pull request.

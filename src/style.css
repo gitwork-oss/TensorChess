@@ -439,12 +439,24 @@ body,
   font-size: 0.85rem;
 }
 
-.overlay-card input {
+.overlay-card label[hidden] {
+  display: none;
+}
+
+.overlay-card input,
+.overlay-card textarea {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: rgba(11, 16, 32, 0.86);
   color: var(--text);
   padding: 8px 10px;
+}
+
+.overlay-card textarea {
+  resize: vertical;
+  min-height: 4.5rem;
+  font: inherit;
+  word-break: break-all;
 }
 
 .lobby-actions {
@@ -466,7 +478,12 @@ body,
 
 .lan-waiting[hidden],
 .lan-note[hidden],
-.lan-panel[hidden] {
+.lan-panel[hidden],
+.lan-invite-label[hidden],
+#lan-invite-label[hidden],
+#lan-guest-handshake[hidden],
+#lan-host-handshake[hidden],
+#lan-host-tab[hidden] {
   display: none;
 }
 

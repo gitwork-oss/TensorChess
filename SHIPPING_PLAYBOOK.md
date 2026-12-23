@@ -2,7 +2,7 @@
 
 Use this when a TensorChess change is ready to leave the machine and go live on GitHub Pages.
 
-Pushing `main` to `gitwork-oss/TensorChess` deploys Pages. The live site is `https://gitwork-oss.github.io/TensorChess/`. That host is static. LAN rooms still need `npm run lan` on one machine.
+Pushing `main` to `gitwork-oss/TensorChess` deploys Pages. The live site is `https://gitwork-oss.github.io/TensorChess/`. That host is static. Pages contests run in the host browser. Same-Wi-Fi rooms can still use `npm run lan` on one machine.
 
 ## Before the bump
 
@@ -13,7 +13,7 @@ Pushing `main` to `gitwork-oss/TensorChess` deploys Pages. The live site is `htt
    - `npm test`
    - `npm run build`
    - Browser pass for UI, lobby, and play
-   - LAN pass from [`NETWORK_PLAYBOOK.md`](NETWORK_PLAYBOOK.md) when host, join, relay, or join-URL code changed
+   - LAN pass from [`NETWORK_PLAYBOOK.md`](NETWORK_PLAYBOOK.md) when host, join, relay, invite, or join-URL code changed
 
 ## Version
 
@@ -49,18 +49,20 @@ curl -sS -o /dev/null -w "pages %{http_code}\n" https://gitwork-oss.github.io/Te
 ```
 
 3. Confirm the new build is actually live. Fetch the page and a hashed asset, then look for copy or behavior from this release.
-4. Open `https://gitwork-oss.github.io/TensorChess/` and check the lobby. Host or Join on Pages should say that LAN play needs `npm run lan` on one machine.
+4. Open `https://gitwork-oss.github.io/TensorChess/` and check the lobby. Host should create a room and show an invite. Join should accept that invite.
 
 ## After a LAN release
 
-Pages cannot keep a room. After shipping LAN work, still prove a local contest:
+After shipping LAN work, prove both play paths:
 
-1. `npm run lan`
-2. `curl -sS http://127.0.0.1:8787/lan-info`
-3. Host on one device, join from the Wi-Fi URL on the other
-4. Play one full turn, including the guest reply
+1. Pages: host on the live site, send the invite, paste the guest answer, then play one full turn
+2. Local Wi-Fi:
+   - `npm run lan`
+   - `curl -sS http://127.0.0.1:8787/lan-info`
+   - Host on one device, join from the Wi-Fi URL on the other
+   - Play one full turn, including the guest reply
 
-Join-URL ranking, bridge addresses, and relay restarts stay in [`NETWORK_PLAYBOOK.md`](NETWORK_PLAYBOOK.md).
+The host Pages tab must stay open. Join-URL ranking, bridge addresses, invite handshake, and relay restarts stay in [`NETWORK_PLAYBOOK.md`](NETWORK_PLAYBOOK.md).
 
 ## Command card
 

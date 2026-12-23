@@ -9,7 +9,12 @@ import {
 import { LanMatchSession } from "../lanSession.ts";
 import type { LanTransport, LanTransportHandlers } from "../lanTransport.ts";
 import { canControlSeat, turnStatusLine } from "../turnCopy.ts";
-import { lanNeedsLocalRelay, preferredLanJoinUrl } from "../../lanAccess.ts";
+import {
+  lanNeedsLocalRelay,
+  pagesJoinUrl,
+  preferredLanJoinUrl,
+  usesBrowserPeerRelay,
+} from "../../lanAccess.ts";
 
 class LoopbackHub {
   readonly relay = new LanRelay();
@@ -204,9 +209,13 @@ describe("turn copy", () => {
 });
 
 describe("LAN access", () => {
-  it("treats GitHub Pages as a static host without a relay", () => {
+  it("uses the in-browser peer relay on GitHub Pages", () => {
+    expect(usesBrowserPeerRelay("gitwork-oss.github.io", "/TensorChess/")).toBe(true);
     expect(lanNeedsLocalRelay("gitwork-oss.github.io", "/TensorChess/")).toBe(true);
-    expect(lanNeedsLocalRelay("localhost", "/")).toBe(false);
+    expect(usesBrowserPeerRelay("localhost", "/")).toBe(false);
+    expect(pagesJoinUrl("https://gitwork-oss.github.io", "/TensorChess/")).toBe(
+      "https://gitwork-oss.github.io/TensorChess/",
+    );
   });
 
   it("prints the Wi-Fi join URL when the host opened localhost", () => {

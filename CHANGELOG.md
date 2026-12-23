@@ -2,6 +2,23 @@
 
 Versions use `0.MINOR.name`. The name marks the release theme.
 
+## 0.8.invite — 2026-12-23
+
+GitHub Pages contests through an in-browser invite handshake.
+
+### Pages
+
+- Host a contest on the live site. The host browser runs the room and must keep that tab open
+- The waiting room prints the Pages URL, the room code, and an invite
+- The guest pastes the invite, returns an answer, and the host accepts it
+- After the handshake, the two browsers play over a WebRTC data channel
+- Same-Wi-Fi rooms can still use `npm run lan`
+
+### Docs
+
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) records project rules and how to open a pull request
+- [`NETWORK_PLAYBOOK.md`](NETWORK_PLAYBOOK.md) and [`SHIPPING_PLAYBOOK.md`](SHIPPING_PLAYBOOK.md) cover the Pages invite path and the local Wi-Fi path
+
 ## 0.7.lan — 2026-12-23
 
 LAN contests on two devices, with a Wi-Fi join URL and a shipping playbook.

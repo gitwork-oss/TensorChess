@@ -174,11 +174,42 @@
               <span id="room-code-label">Room code</span>
               <input id="room-code" type="text" maxlength="4" autocomplete="off" spellcheck="false" />
             </label>
+            <label id="lan-invite-label" hidden>
+              <span id="lan-paste-invite-label">Paste invite</span>
+              <textarea id="lan-invite" rows="3" autocomplete="off" spellcheck="false"></textarea>
+            </label>
+            <div id="lan-guest-handshake" hidden>
+              <p id="lan-guest-answer-hint">Send this answer back to the host.</p>
+              <label>
+                <span id="lan-guest-answer-label">Your answer</span>
+                <textarea id="lan-guest-answer" rows="3" readonly></textarea>
+              </label>
+              <button id="lan-copy-answer" type="button">Copy answer</button>
+              <button id="lan-guest-cancel" type="button">Cancel LAN contest</button>
+            </div>
             <p id="lan-note" class="lan-note" hidden></p>
           </div>
           <div id="lan-waiting" class="lan-waiting" hidden>
             <p id="lan-room"></p>
             <p id="lan-join-hint"></p>
+            <p id="lan-host-tab" hidden>Keep this tab open. The host browser runs the contest.</p>
+            <div id="lan-host-handshake" hidden>
+              <p id="lan-invite-hint">Send this invite to the other champion. Keep this tab open.</p>
+              <label>
+                <span id="lan-invite-field-label">Invite</span>
+                <textarea id="lan-host-invite" rows="3" readonly></textarea>
+              </label>
+              <div class="lobby-actions">
+                <button id="lan-copy-invite" type="button">Copy invite</button>
+                <button id="lan-copy-invite-link" type="button">Copy invite link</button>
+              </div>
+              <p id="lan-answer-hint">Paste the guest answer, then accept it.</p>
+              <label>
+                <span id="lan-answer-label">Guest answer</span>
+                <textarea id="lan-answer" rows="3" autocomplete="off" spellcheck="false"></textarea>
+              </label>
+              <button id="lan-accept-answer" type="button">Accept answer</button>
+            </div>
             <p id="lan-waiting-copy">Waiting for the underworld champion</p>
             <button id="lan-cancel" type="button">Cancel LAN contest</button>
           </div>

@@ -2,9 +2,20 @@
 
 Use this when two champions cannot host, join, or stay in a LAN contest.
 
-LAN play needs one machine running `npm run lan`. That process serves the app and the WebSocket relay on port `8787`. `npm run dev` on port `5173` is a local preview and has no relay. GitHub Pages is a static host and cannot keep a live room.
+There are two play paths. GitHub Pages uses an in-browser invite handshake. The host tab runs the room, the guest returns an answer, and the match then travels over a WebRTC data channel. Same-Wi-Fi play can still use `npm run lan`. That process serves the app and the WebSocket relay on port `8787`. `npm run dev` on port `5173` is a local preview and has no relay.
 
-Host is Olympian. Guest is Hades. Both devices must open the same LAN server on the same Wi-Fi. The guest joins with the four-character room code.
+Host is Olympian. Guest is Hades. On `npm run lan`, both devices open the same LAN server on the same Wi-Fi and the guest joins with the four-character room code. On Pages, the guest pastes the host invite, then the host pastes the guest answer. The host tab must stay open.
+
+## Start a Pages contest
+
+1. Both champions open `https://gitwork-oss.github.io/TensorChess/`.
+2. Host chooses **Host a LAN contest**. The waiting room prints the Pages URL, the room code, and the invite.
+3. Guest pastes that invite, or opens the copied invite link, then chooses **Join a LAN contest**.
+4. Guest copies the answer and sends it back to the host.
+5. Host pastes the answer and chooses **Accept answer**.
+6. After the guest joins, the host HUD should say **Your turn, {host}**. The guest HUD should say **Waiting for {host}**.
+
+Keep the host tab open for the whole contest. If that tab closes, the room ends.
 
 ## Start a LAN contest
 
@@ -78,8 +89,8 @@ curl -sS http://127.0.0.1:8787/lan-info
 
 What we found:
 
-- LAN work lives in `net/`, `scripts/lanRelayPlugin.ts`, `scripts/lanAddresses.ts`, and `vite.lan.config.ts`
-- The live Pages site cannot host a room. The lobby says **LAN play needs npm run lan on one machine.**
+- LAN work lives in `net/`, `scripts/lanRelayPlugin.ts`, `scripts/lanAddresses.ts`, `vite.lan.config.ts`, and the Pages peer files under `src/match/`
+- The live Pages site hosts a room in the browser. It does not run `npm run lan`.
 - Port `5173` is the usual Vite preview. Port `8787` is the LAN server with `strictPort: true`
 
 If `8787` is already taken, stop the old LAN process, then start `npm run lan` again. After a relay or address-plugin change, restart `npm run lan`. The old process keeps the previous join-URL logic.
@@ -133,10 +144,11 @@ If the printed URL is still a bridge address, the LAN server is stale. Restart `
 
 Checks:
 
-- Both devices opened the LAN server on `8787`, not Pages and not `5173`
-- Guest used the room code from the host waiting room
-- `curl` to `/lan-info` works from the host
-- The guest browser can open `http://<wifi-ip>:8787/`
+- For `npm run lan`, both devices opened the LAN server on `8787`, not Pages and not `5173`
+- For Pages, the guest pasted the host invite and the host accepted the guest answer
+- Guest used the room code from the host waiting room on the Wi-Fi path
+- `curl` to `/lan-info` works from the host on the Wi-Fi path
+- The guest browser can open `http://<wifi-ip>:8787/` on the Wi-Fi path
 
 The client connects to the same origin WebSocket path `/lan`. If the page loads and Host or Join still fails with **Could not reach the LAN relay**, the HTTP page is up and the socket upgrade is not.
 
@@ -193,10 +205,13 @@ npm run lan
 - `vite.lan.config.ts`: LAN host, port `8787`
 - `src/lanAccess.ts`: Pages detection and printed join URL
 - `src/match/lanSession.ts`, `src/match/lanTransport.ts`: host and guest session
+- `src/match/hostRelayTransport.ts`: in-tab `LanRelay` for a Pages host
+- `src/match/pagesLan.ts`, `src/match/webrtcPeer.ts`, `src/match/invite.ts`: Pages invite handshake and data channel
 
 ## Confirmed after the follow-up session
 
-- Two browser tabs on the host machine can host and join. The waiting room prints the Wi-Fi URL.
+- Two browser tabs on the host machine can host and join a `npm run lan` contest. The waiting room prints the Wi-Fi URL.
+- Pages contests use an invite and answer. The host tab runs the room.
 - After join, the host HUD says **Your turn, Olympian** and the guest HUD says **Waiting for Olympian**.
 - A live relay contest on port `8787` completed Olympian's move, buy, and twist, then Hades' reply. Host and guest stayed on the same state and command history.
 - Illegal commands stay in play. The host catches the failure and shows it as an omen instead of dropping the contest.

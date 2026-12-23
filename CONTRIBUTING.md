@@ -1,0 +1,131 @@
+# Contributing to TensorChess
+
+Thanks for helping with TensorChess. This guide covers the project rules and how to open a pull request against [gitwork-oss/TensorChess](https://github.com/gitwork-oss/TensorChess).
+
+Play the live build at [gitwork-oss.github.io/TensorChess](https://gitwork-oss.github.io/TensorChess/). Pages contests use an in-browser invite handshake. Same-Wi-Fi rooms can still use `npm run lan` on one machine.
+
+## Getting started
+
+Use Node.js 22, matching the Pages workflow.
+
+```bash
+git clone https://github.com/gitwork-oss/TensorChess.git
+cd TensorChess
+npm install
+npm test
+npm run dev
+```
+
+`npm run dev` serves a local preview on port `5173`. `npm run lan` serves the app and the LAN relay on port `8787`.
+
+Fork the repo if you do not have push access to `gitwork-oss/TensorChess`. Keep `main` up to date with the public repo before you branch.
+
+## Architecture
+
+Keep these layers separate:
+
+- `engine/` owns topology, turns, LIFE scoring, and `COPY`. No Three.js or DOM imports.
+- `rank/` owns Omegabet ranking. No Three.js or engine board rendering.
+- `persist/` owns match storage behind `MatchRepository`.
+- `net/` owns the LAN room protocol and authoritative relay. No Three.js or DOM imports.
+- `src/` is the host adapter: board, HUD, lobby, simulation, ambience, and Olympus presentation.
+
+Face gods live in `src/olympus.ts`: face 0 Ares, 1 Aphrodite, 2 Athena, 3 Zeus. God impact is face-local only: pieces, temples, captures, and buys on that face. LIFE coherence decides the mortal contest. Face-local impact decides the winning god.
+
+Signature moves stay procedural Three.js in the existing tick loop. Keep animation in that loop.
+
+Keep `engine/`, `rank/`, `persist/`, and `net/` extractable.
+
+## Code
+
+- Write tests for new functionality. Tests exist to catch bugs.
+- If a value is unknown, throw or surface the error.
+- Use try/catch where a throw would otherwise break play, persistence, or boot.
+- Keep em dashes out of code and catalogs.
+- Put user-facing strings in `COPY` or the Olympus omen helpers.
+- When you add or remove copy, update all seven catalogs: English, French, Spanish, Chinese, Russian, Polish, and Greek. Keep the English catalog aligned with `COPY`, and keep placeholders the same in every locale.
+
+## Checks before a pull request
+
+Run these from the repo root:
+
+```bash
+npm test
+npm run build
+```
+
+For UI, lobby, or play changes, open the app in a browser and exercise the changed flow. Check nearby screens that share the same state.
+
+For LAN host, join, relay, invite, or join-URL changes, follow [`NETWORK_PLAYBOOK.md`](NETWORK_PLAYBOOK.md). For `npm run lan`, confirm `/lan-info` ranks the Wi-Fi address first, then host and join, then play one full turn including the guest reply. For Pages, host a contest, pass the invite and answer, then play one full turn.
+
+Pages CI currently runs `npm test` and `npm run build` on pushes to `main`. Run those commands locally before you open the pull request.
+
+## Pull requests
+
+Target `main` on `gitwork-oss/TensorChess`.
+
+1. Create a branch from current `main`:
+
+```bash
+git checkout main
+git pull gitwork-oss main
+git checkout -b fix/short-topic
+```
+
+Use a short branch name that names the work, such as `fix/lan-join-url` or `feat/oracle-copy`.
+
+2. Make the change, with tests for new functionality.
+3. Run `npm test` and `npm run build`.
+4. Commit with a message that says why the change exists. Recent releases use messages such as `Ship TensorChess 0.7.lan with two-device contests, Wi-Fi join URLs, and playbooks for LAN and Pages deploys.`
+5. Push the branch:
+
+```bash
+git push -u origin HEAD
+```
+
+If `origin` is your fork, that push goes to the fork. If you have write access to the public repo, push the branch to `gitwork-oss`.
+
+6. Open the pull request against `gitwork-oss/TensorChess` `main`:
+
+```bash
+gh pr create --repo gitwork-oss/TensorChess --base main --title "the pr title" --body "$(cat <<'EOF'
+## Summary
+- What changed and why
+
+## Test plan
+- [ ] npm test
+- [ ] npm run build
+- [ ] Browser or LAN checks that match the change
+
+EOF
+)"
+```
+
+You can also open the pull request from the GitHub compare page for your branch.
+
+A useful pull request includes:
+
+- The problem and the change
+- The checks you ran
+- Screenshots or a short note for UI changes
+- LAN notes when host, join, or the relay changed
+
+Leave version bumps and changelog sections for the release. Maintainers ship from [`SHIPPING_PLAYBOOK.md`](SHIPPING_PLAYBOOK.md).
+
+## What stays out of git
+
+Do not commit secrets, `.env` files, `node_modules/`, or `dist/`.
+
+## Releases
+
+App version style is `0.MINOR.name`, matching `0.1.genesis`, `0.6.sanctuary`, and `0.7.lan`.
+
+A release bumps `package.json`, `package-lock.json`, and `README.md` together, adds a new `CHANGELOG.md` section, and lands on `main`. Pushing `main` to `gitwork-oss/TensorChess` deploys GitHub Pages. After deploy, ping `https://gitwork-oss.github.io/TensorChess/` and confirm the new build is live.
+
+Engine and rank package versions stay independent unless those packages themselves change.
+
+## Playbooks
+
+- [`NETWORK_PLAYBOOK.md`](NETWORK_PLAYBOOK.md): LAN host, join, Wi-Fi address, Pages invite handshake, and relay checks
+- [`SHIPPING_PLAYBOOK.md`](SHIPPING_PLAYBOOK.md): version, commit, Pages deploy, and live-build confirmation
+- [`AGENTS.md`](AGENTS.md): the same architecture and ship rules for coding agents

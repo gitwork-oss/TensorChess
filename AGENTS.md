@@ -36,3 +36,4 @@ TensorChess is a Vite + Three.js host around an extractable rules engine. Keep t
 - After every deployment, ping `https://gitwork-oss.github.io/TensorChess/` and confirm the new build is live.
 - Do not commit secrets, `.env` files, or `dist/`.
 - Release steps live in [`SHIPPING_PLAYBOOK.md`](SHIPPING_PLAYBOOK.md). LAN host and join checks live in [`NETWORK_PLAYBOOK.md`](NETWORK_PLAYBOOK.md).
+- Contribution and pull request rules live in [`CONTRIBUTING.md`](CONTRIBUTING.md).

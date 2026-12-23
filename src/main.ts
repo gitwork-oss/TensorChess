@@ -30,14 +30,17 @@ import {
   BrowserLanTransport,
   ContestSession,
   LocalMatchSession,
+  PagesLanBridge,
   canControlSeat,
   createMatchRepository,
+  inviteFromLocationHash,
+  inviteLink,
   lanSocketUrl,
   readLanInfo,
   turnStatusLine,
   type SessionSnapshot,
 } from "./match/index.ts";
-import { lanNeedsLocalRelay, preferredLanJoinUrl } from "./lanAccess.ts";
+import { pagesJoinUrl, preferredLanJoinUrl, usesBrowserPeerRelay } from "./lanAccess.ts";
 import { LanMatchSession } from "./match/lanSession.ts";
 import { bootAmbience, mountAmbience, refreshAmbienceCopy } from "./ambience.ts";
 import {
@@ -120,11 +123,31 @@ const hostLanEl = document.querySelector<HTMLButtonElement>("#host-lan");
 const joinLanEl = document.querySelector<HTMLButtonElement>("#join-lan");
 const roomCodeEl = document.querySelector<HTMLInputElement>("#room-code");
 const roomCodeLabelEl = document.querySelector<HTMLElement>("#room-code-label");
+const lanInviteLabelEl = document.querySelector<HTMLElement>("#lan-invite-label");
+const lanPasteInviteLabelEl = document.querySelector<HTMLElement>("#lan-paste-invite-label");
+const lanInviteEl = document.querySelector<HTMLTextAreaElement>("#lan-invite");
+const lanGuestHandshakeEl = document.querySelector<HTMLElement>("#lan-guest-handshake");
+const lanGuestAnswerHintEl = document.querySelector<HTMLParagraphElement>("#lan-guest-answer-hint");
+const lanGuestAnswerLabelEl = document.querySelector<HTMLElement>("#lan-guest-answer-label");
+const lanGuestAnswerEl = document.querySelector<HTMLTextAreaElement>("#lan-guest-answer");
+const lanCopyAnswerEl = document.querySelector<HTMLButtonElement>("#lan-copy-answer");
+const lanGuestCancelEl = document.querySelector<HTMLButtonElement>("#lan-guest-cancel");
 const lanNoteEl = document.querySelector<HTMLParagraphElement>("#lan-note");
 const lanPanelEl = document.querySelector<HTMLElement>("#lan-panel");
 const lanWaitingEl = document.querySelector<HTMLElement>("#lan-waiting");
 const lanRoomEl = document.querySelector<HTMLParagraphElement>("#lan-room");
 const lanJoinHintEl = document.querySelector<HTMLParagraphElement>("#lan-join-hint");
+const lanHostTabEl = document.querySelector<HTMLParagraphElement>("#lan-host-tab");
+const lanHostHandshakeEl = document.querySelector<HTMLElement>("#lan-host-handshake");
+const lanInviteHintEl = document.querySelector<HTMLParagraphElement>("#lan-invite-hint");
+const lanInviteFieldLabelEl = document.querySelector<HTMLElement>("#lan-invite-field-label");
+const lanHostInviteEl = document.querySelector<HTMLTextAreaElement>("#lan-host-invite");
+const lanCopyInviteEl = document.querySelector<HTMLButtonElement>("#lan-copy-invite");
+const lanCopyInviteLinkEl = document.querySelector<HTMLButtonElement>("#lan-copy-invite-link");
+const lanAnswerHintEl = document.querySelector<HTMLParagraphElement>("#lan-answer-hint");
+const lanAnswerLabelEl = document.querySelector<HTMLElement>("#lan-answer-label");
+const lanAnswerEl = document.querySelector<HTMLTextAreaElement>("#lan-answer");
+const lanAcceptAnswerEl = document.querySelector<HTMLButtonElement>("#lan-accept-answer");
 const lanWaitingCopyEl = document.querySelector<HTMLParagraphElement>("#lan-waiting-copy");
 const lanCancelEl = document.querySelector<HTMLButtonElement>("#lan-cancel");
 const oraclePickerEl = document.querySelector<HTMLDivElement>("#oracle-picker");
@@ -182,11 +205,31 @@ if (
   !joinLanEl ||
   !roomCodeEl ||
   !roomCodeLabelEl ||
+  !lanInviteLabelEl ||
+  !lanPasteInviteLabelEl ||
+  !lanInviteEl ||
+  !lanGuestHandshakeEl ||
+  !lanGuestAnswerHintEl ||
+  !lanGuestAnswerLabelEl ||
+  !lanGuestAnswerEl ||
+  !lanCopyAnswerEl ||
+  !lanGuestCancelEl ||
   !lanNoteEl ||
   !lanPanelEl ||
   !lanWaitingEl ||
   !lanRoomEl ||
   !lanJoinHintEl ||
+  !lanHostTabEl ||
+  !lanHostHandshakeEl ||
+  !lanInviteHintEl ||
+  !lanInviteFieldLabelEl ||
+  !lanHostInviteEl ||
+  !lanCopyInviteEl ||
+  !lanCopyInviteLinkEl ||
+  !lanAnswerHintEl ||
+  !lanAnswerLabelEl ||
+  !lanAnswerEl ||
+  !lanAcceptAnswerEl ||
   !lanWaitingCopyEl ||
   !lanCancelEl ||
   !oraclePickerEl ||
@@ -246,11 +289,31 @@ const hostLan = hostLanEl;
 const joinLan = joinLanEl;
 const roomCode = roomCodeEl;
 const roomCodeLabel = roomCodeLabelEl;
+const lanInviteLabel = lanInviteLabelEl;
+const lanPasteInviteLabel = lanPasteInviteLabelEl;
+const lanInvite = lanInviteEl;
+const lanGuestHandshake = lanGuestHandshakeEl;
+const lanGuestAnswerHint = lanGuestAnswerHintEl;
+const lanGuestAnswerLabel = lanGuestAnswerLabelEl;
+const lanGuestAnswer = lanGuestAnswerEl;
+const lanCopyAnswer = lanCopyAnswerEl;
+const lanGuestCancel = lanGuestCancelEl;
 const lanNote = lanNoteEl;
 const lanPanel = lanPanelEl;
 const lanWaiting = lanWaitingEl;
 const lanRoom = lanRoomEl;
 const lanJoinHint = lanJoinHintEl;
+const lanHostTab = lanHostTabEl;
+const lanHostHandshake = lanHostHandshakeEl;
+const lanInviteHint = lanInviteHintEl;
+const lanInviteFieldLabel = lanInviteFieldLabelEl;
+const lanHostInvite = lanHostInviteEl;
+const lanCopyInvite = lanCopyInviteEl;
+const lanCopyInviteLink = lanCopyInviteLinkEl;
+const lanAnswerHint = lanAnswerHintEl;
+const lanAnswerLabel = lanAnswerLabelEl;
+const lanAnswer = lanAnswerEl;
+const lanAcceptAnswer = lanAcceptAnswerEl;
 const lanWaitingCopy = lanWaitingCopyEl;
 const lanCancel = lanCancelEl;
 const oraclePicker = oraclePickerEl;
@@ -384,6 +447,13 @@ const pointer = new Vector2();
 let session: ContestSession | null = null;
 let sessionBoot: Promise<void> = Promise.resolve();
 let sessionBootError: string | null = null;
+const browserPeerRelay = usesBrowserPeerRelay(
+  window.location.hostname,
+  import.meta.env.BASE_URL,
+);
+let pagesLan: PagesLanBridge | null = null;
+let hostInvite = "";
+let guestAnswer = "";
 let runner: SimulationRunner | null = null;
 let snapshot: SessionSnapshot = {
   view: "lobby",
@@ -439,6 +509,18 @@ function displayNotice(notice: string | null): string {
   if (notice === COPY.lobby.sessionFailed) {
     return t("copy.lobby.sessionFailed");
   }
+  if (notice === COPY.lobby.lanNeedInvite) {
+    return t("copy.lobby.lanNeedInvite");
+  }
+  if (notice === COPY.lobby.lanNeedAnswer) {
+    return t("copy.lobby.lanNeedAnswer");
+  }
+  if (notice === COPY.lobby.lanInviteInvalid) {
+    return t("copy.lobby.lanInviteInvalid");
+  }
+  if (notice === COPY.lobby.lanHandshakeFailed) {
+    return t("copy.lobby.lanHandshakeFailed");
+  }
   return notice;
 }
 
@@ -481,6 +563,19 @@ function paintStaticCopy(previousLocale: AppLocale = currentLocale()): void {
   hostLan.textContent = t("copy.lobby.hostLan");
   joinLan.textContent = t("copy.lobby.joinLan");
   roomCodeLabel.textContent = t("copy.lobby.roomCode");
+  lanPasteInviteLabel.textContent = t("copy.lobby.lanPasteInvite");
+  lanGuestAnswerHint.textContent = t("copy.lobby.lanGuestAnswerHint");
+  lanGuestAnswerLabel.textContent = t("copy.lobby.lanGuestAnswer");
+  lanCopyAnswer.textContent = t("copy.lobby.lanCopyAnswer");
+  lanGuestCancel.textContent = t("copy.lobby.lanCancel");
+  lanHostTab.textContent = t("copy.lobby.lanHostTab");
+  lanInviteHint.textContent = t("copy.lobby.lanInviteHint");
+  lanInviteFieldLabel.textContent = t("copy.lobby.lanInvite");
+  lanCopyInvite.textContent = t("copy.lobby.lanCopyInvite");
+  lanCopyInviteLink.textContent = t("copy.lobby.lanCopyInviteLink");
+  lanAnswerHint.textContent = t("copy.lobby.lanAnswerHint");
+  lanAnswerLabel.textContent = t("copy.lobby.lanAnswer");
+  lanAcceptAnswer.textContent = t("copy.lobby.lanAcceptAnswer");
   lanWaitingCopy.textContent = t("copy.lobby.lanWaiting");
   lanCancel.textContent = t("copy.lobby.lanCancel");
   leaveSanctuaryLabel.textContent = t("copy.lobby.leaveSanctuary");
@@ -687,14 +782,26 @@ function renderHud(): void {
   lanPanel.hidden = waitingLan;
   lanWaiting.hidden = !waitingLan;
   startSim.hidden = waitingLan;
+  roomCode.parentElement?.toggleAttribute("hidden", browserPeerRelay);
+  lanInviteLabel.hidden = !browserPeerRelay;
+  lanGuestHandshake.hidden = guestAnswer.length === 0;
+  lanGuestAnswer.value = guestAnswer;
   if (waitingLan && snapshot.lan) {
     lanRoom.textContent = t("copy.lobby.lanRoom", { code: snapshot.lan.roomCode });
-    const joinUrl = preferredLanJoinUrl(
-      snapshot.lan.joinUrls,
-      window.location.hostname,
-      window.location.origin,
-    );
+    const joinUrl = browserPeerRelay
+      ? pagesJoinUrl(window.location.origin, import.meta.env.BASE_URL)
+      : preferredLanJoinUrl(
+          snapshot.lan.joinUrls,
+          window.location.hostname,
+          window.location.origin,
+        );
     lanJoinHint.textContent = t("copy.lobby.lanJoinHint", { url: joinUrl });
+    lanHostTab.hidden = !browserPeerRelay;
+    lanHostHandshake.hidden = !browserPeerRelay;
+    lanHostInvite.value = hostInvite;
+  } else {
+    lanHostTab.hidden = true;
+    lanHostHandshake.hidden = true;
   }
   const notice = displayNotice(snapshot.notice ?? snapshot.lan?.notice ?? null);
   lanNote.hidden = notice.length === 0;
@@ -1089,12 +1196,53 @@ window.addEventListener("keydown", (event) => {
   leaveSanctuaryPrecinct();
 });
 async function prepareLan(): Promise<string[]> {
-  if (lanNeedsLocalRelay(window.location.hostname, import.meta.env.BASE_URL)) {
-    throw new Error(COPY.lobby.lanNeedsRelay);
+  if (browserPeerRelay) {
+    return [pagesJoinUrl(window.location.origin, import.meta.env.BASE_URL)];
   }
   const info = await readLanInfo();
   const lanUrls = info.urls.filter((url) => !url.includes("127.0.0.1"));
   return lanUrls.length > 0 ? lanUrls : info.urls;
+}
+
+function pagesInviteText(): string {
+  const pasted = lanInvite.value.trim();
+  if (pasted.length > 0) {
+    return pasted;
+  }
+  return inviteFromLocationHash(window.location.hash) ?? "";
+}
+
+function handshakeError(error: unknown): Error {
+  const message = error instanceof Error ? error.message : COPY.lobby.lanHandshakeFailed;
+  if (
+    message === "Invite is empty" ||
+    message === "Invite is invalid" ||
+    message === "Invite version is invalid" ||
+    message === "Invite kind is invalid" ||
+    message === "Invite type must match its kind" ||
+    message === "Invite room code is invalid" ||
+    message === "Invite is missing a session description" ||
+    message === "Guest needs the host offer invite" ||
+    message === "Host needs the guest answer invite" ||
+    message === "Answer invite does not match this room"
+  ) {
+    return new Error(COPY.lobby.lanInviteInvalid);
+  }
+  if (
+    message === "Browser contest could not connect" ||
+    message === "LAN data channel failed" ||
+    message === "LAN data channel closed"
+  ) {
+    return new Error(COPY.lobby.lanHandshakeFailed);
+  }
+  return error instanceof Error ? error : new Error(COPY.lobby.lanHandshakeFailed);
+}
+
+async function copyText(value: string): Promise<void> {
+  if (value.trim().length === 0) {
+    throw new Error(COPY.lobby.lanHandshakeFailed);
+  }
+  await navigator.clipboard.writeText(value);
 }
 
 let lanBusy = false;
@@ -1109,7 +1257,7 @@ async function runLanAction(action: () => Promise<void>): Promise<void> {
   try {
     await action();
   } catch (error) {
-    const message = error instanceof Error ? error.message : COPY.lobby.lanNeedsRelay;
+    const message = error instanceof Error ? error.message : COPY.lobby.lanHandshakeFailed;
     lanNote.hidden = false;
     lanNote.textContent = displayNotice(message);
   } finally {
@@ -1133,7 +1281,32 @@ hostLan.addEventListener("click", () => {
   void runLanAction(async () => {
     const active = await requireSession();
     const urls = await prepareLan();
+    hostInvite = "";
+    guestAnswer = "";
+    lanAnswer.value = "";
+    if (browserPeerRelay) {
+      if (!pagesLan) {
+        throw new Error(COPY.lobby.sessionFailed);
+      }
+      await pagesLan.prepareHost();
+    }
     await active.hostLan(whiteName.value, urls);
+    if (browserPeerRelay) {
+      if (!pagesLan) {
+        throw new Error(COPY.lobby.sessionFailed);
+      }
+      const code = active.snapshot().lan?.roomCode;
+      if (!code) {
+        throw new Error(COPY.lobby.sessionFailed);
+      }
+      try {
+        hostInvite = await pagesLan.beginHostOffer(code);
+      } catch (error) {
+        await active.leaveToLobby();
+        throw handshakeError(error);
+      }
+      paint();
+    }
   });
 });
 joinLan.addEventListener("click", () => {
@@ -1142,11 +1315,76 @@ joinLan.addEventListener("click", () => {
   void runLanAction(async () => {
     const active = await requireSession();
     await prepareLan();
+    if (browserPeerRelay) {
+      if (!pagesLan) {
+        throw new Error(COPY.lobby.sessionFailed);
+      }
+      const invite = pagesInviteText();
+      if (invite.length === 0) {
+        throw new Error(COPY.lobby.lanNeedInvite);
+      }
+      try {
+        const prepared = await pagesLan.prepareGuest(invite);
+        guestAnswer = prepared.answer;
+        paint();
+        await active.joinLan(prepared.code, blackName.value);
+      } catch (error) {
+        throw handshakeError(error);
+      }
+      return;
+    }
     await active.joinLan(roomCode.value, blackName.value);
   });
 });
-lanCancel.addEventListener("click", () => {
+lanAcceptAnswer.addEventListener("click", () => {
+  void runLanAction(async () => {
+    if (!pagesLan) {
+      throw new Error(COPY.lobby.sessionFailed);
+    }
+    const answer = lanAnswer.value.trim();
+    if (answer.length === 0) {
+      throw new Error(COPY.lobby.lanNeedAnswer);
+    }
+    try {
+      await pagesLan.acceptHostAnswer(answer);
+    } catch (error) {
+      throw handshakeError(error);
+    }
+  });
+});
+lanCopyInvite.addEventListener("click", () => {
+  void copyText(hostInvite).catch((error: unknown) => {
+    const message = error instanceof Error ? error.message : COPY.lobby.lanHandshakeFailed;
+    lanNote.hidden = false;
+    lanNote.textContent = displayNotice(message);
+  });
+});
+lanCopyInviteLink.addEventListener("click", () => {
+  const pageUrl = pagesJoinUrl(window.location.origin, import.meta.env.BASE_URL);
+  void copyText(inviteLink(pageUrl, hostInvite)).catch((error: unknown) => {
+    const message = error instanceof Error ? error.message : COPY.lobby.lanHandshakeFailed;
+    lanNote.hidden = false;
+    lanNote.textContent = displayNotice(message);
+  });
+});
+lanCopyAnswer.addEventListener("click", () => {
+  void copyText(guestAnswer).catch((error: unknown) => {
+    const message = error instanceof Error ? error.message : COPY.lobby.lanHandshakeFailed;
+    lanNote.hidden = false;
+    lanNote.textContent = displayNotice(message);
+  });
+});
+function cancelPagesHandshake(): void {
+  hostInvite = "";
+  guestAnswer = "";
+  lanAnswer.value = "";
   void session?.leaveToLobby();
+}
+lanCancel.addEventListener("click", () => {
+  cancelPagesHandshake();
+});
+lanGuestCancel.addEventListener("click", () => {
+  cancelPagesHandshake();
 });
 startSim.addEventListener("click", () => {
   oraclePicker.hidden = false;
@@ -1174,13 +1412,18 @@ lobbyReturn.addEventListener("click", () => {
   oraclePicker.hidden = true;
   sanctuaryOpen = true;
   stopGodMove();
+  hostInvite = "";
+  guestAnswer = "";
+  lanAnswer.value = "";
   void session?.leaveToLobby();
 });
 
 async function bootMatch(): Promise<void> {
   const repo = await createMatchRepository();
   const local = new LocalMatchSession(repo);
-  const lan = new LanMatchSession(new BrowserLanTransport(lanSocketUrl(window.location)));
+  pagesLan = browserPeerRelay ? new PagesLanBridge() : null;
+  const lanTransport = pagesLan ?? new BrowserLanTransport(lanSocketUrl(window.location));
+  const lan = new LanMatchSession(lanTransport);
   session = new ContestSession(local, lan);
   runner = new SimulationRunner(local, new GreedyScorePolicy());
   session.subscribe((next) => {
@@ -1189,6 +1432,10 @@ async function bootMatch(): Promise<void> {
     syncSimulation();
   });
   await session.refreshLobby();
+  const hashedInvite = inviteFromLocationHash(window.location.hash);
+  if (hashedInvite) {
+    lanInvite.value = hashedInvite;
+  }
 }
 
 hostLan.disabled = true;
