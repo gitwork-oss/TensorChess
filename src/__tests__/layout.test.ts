@@ -40,5 +40,6 @@ describe("camera distance", () => {
     expect(cameraDistanceForViewport(390, 844)).toBe(COMPACT_PORTRAIT_CAMERA_DISTANCE);
     expect(cameraDistanceForViewport(844, 390)).toBe(COMPACT_LANDSCAPE_CAMERA_DISTANCE);
     expect(cameraDistanceForViewport(1280, 800)).toBe(DESKTOP_CAMERA_DISTANCE);
+    expect(DESKTOP_CAMERA_DISTANCE).toBeLessThan(COMPACT_LANDSCAPE_CAMERA_DISTANCE);
   });
 });

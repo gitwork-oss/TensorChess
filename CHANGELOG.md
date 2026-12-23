@@ -2,6 +2,22 @@
 
 Versions use `0.MINOR.name`. The name marks the release theme.
 
+## 0.4.crisp — 2026-12-23
+
+Sharper Retina board rendering and a cleaner saved-contest lobby.
+
+### Board
+
+- Native device pixel ratio, refreshed on resize
+- Opaque WebGL canvas with reliable antialiasing
+- Closer desktop camera so each cell covers more pixels
+- Lower ACES exposure so cell and piece edges stay hard
+
+### Play
+
+- Saved contest Resume and Delete buttons share equal width with a gap between them
+- Lobby card is slightly wider so match labels stay readable
+
 ## 0.3.seal — 2026-12-23
 
 Gold tetrahedron seal for the tab icon and social preview.

@@ -4,6 +4,7 @@ import {
   AmbientLight,
   DirectionalLight,
   HemisphereLight,
+  Color,
   PerspectiveCamera,
   Raycaster,
   Scene,
@@ -52,6 +53,7 @@ import {
   syncPieces,
 } from "./board.ts";
 import { GreedyScorePolicy, SimulationRunner } from "./sim/index.ts";
+import { THEME } from "./theme.ts";
 
 bootAmbience();
 
@@ -165,12 +167,32 @@ const scene = new Scene();
 const camera = new PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 100);
 camera.position.set(1.95, 1.52, 2.12);
 
-const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-renderer.setSize(window.innerWidth, window.innerHeight);
+const context = canvas.getContext("webgl2", {
+  alpha: false,
+  antialias: true,
+  depth: true,
+  stencil: false,
+  premultipliedAlpha: true,
+  preserveDrawingBuffer: false,
+  powerPreference: "default",
+  failIfMajorPerformanceCaveat: false,
+});
+if (!context) {
+  throw new Error("WebGL2 is required");
+}
+const renderer = new WebGLRenderer({ canvas, context, antialias: true, alpha: false });
+renderer.setClearColor(THEME.bg, 1);
 renderer.outputColorSpace = SRGBColorSpace;
 renderer.toneMapping = ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.18;
+renderer.toneMappingExposure = 1;
+scene.background = new Color(THEME.bg);
+
+function syncRendererSize(): void {
+  renderer.setPixelRatio(window.devicePixelRatio || 1);
+  renderer.setSize(window.innerWidth, window.innerHeight);
+}
+
+syncRendererSize();
 
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true;
@@ -252,6 +274,7 @@ function renderSavedMatches(): void {
     const mode = match.mode === "simulation" ? "oracle" : "contest";
     label.textContent = `${match.seats.white} vs ${match.seats.black} · ${mode} · ${match.state.phase} · ${stamp}`;
     const buttons = document.createElement("div");
+    buttons.className = "saved-match-actions";
     const resume = document.createElement("button");
     resume.type = "button";
     resume.textContent = COPY.lobby.resume;
@@ -477,7 +500,7 @@ function resize(): void {
   const height = window.innerHeight;
   camera.aspect = width / height;
   camera.updateProjectionMatrix();
-  renderer.setSize(width, height);
+  syncRendererSize();
   const compact = isCompactViewport(width, height);
   document.documentElement.classList.toggle("is-compact", compact);
   if (lastCompact !== compact) {
