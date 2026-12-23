@@ -43,7 +43,7 @@ Keep `engine/`, `rank/`, `persist/`, and `net/` extractable.
 - Use try/catch where a throw would otherwise break play, persistence, or boot.
 - Keep em dashes out of code and catalogs.
 - Put user-facing strings in `COPY` or the Olympus omen helpers.
-- When you add or remove copy, update all seven catalogs: English, French, Spanish, Chinese, Russian, Polish, and Greek. Keep the English catalog aligned with `COPY`, and keep placeholders the same in every locale.
+- When you add or remove copy, follow [`COPY_I18N_PLAYBOOK.md`](COPY_I18N_PLAYBOOK.md): update all seven catalogs and keep English aligned with `COPY`.
 
 ## Checks before a pull request
 
@@ -54,9 +54,13 @@ npm test
 npm run build
 ```
 
+Use [`TESTING_PLAYBOOK.md`](TESTING_PLAYBOOK.md) to pick extra checks for your change.
+
 For UI, lobby, or play changes, open the app in a browser and exercise the changed flow. Check nearby screens that share the same state.
 
 For LAN host, join, relay, invite, or join-URL changes, follow [`NETWORK_PLAYBOOK.md`](NETWORK_PLAYBOOK.md). For `npm run lan`, confirm `/lan-info` ranks the Wi-Fi address first, then host and join, then play one full turn including the guest reply. For Pages, host a contest, pass the invite and answer, then play one full turn.
+
+Use [`LOCAL_DEV_PLAYBOOK.md`](LOCAL_DEV_PLAYBOOK.md) when you are unsure which port or command to run.
 
 Pages CI currently runs `npm test` and `npm run build` on pushes to `main`. Run those commands locally before you open the pull request.
 
@@ -126,6 +130,17 @@ Engine and rank package versions stay independent unless those packages themselv
 
 ## Playbooks
 
+- [`LOCAL_DEV_PLAYBOOK.md`](LOCAL_DEV_PLAYBOOK.md): dev server, ports, and Pages-style preview
+- [`COPY_I18N_PLAYBOOK.md`](COPY_I18N_PLAYBOOK.md): `COPY`, seven catalogs, and locale checks
+- [`TESTING_PLAYBOOK.md`](TESTING_PLAYBOOK.md): tests and browser smoke before a PR
 - [`NETWORK_PLAYBOOK.md`](NETWORK_PLAYBOOK.md): LAN host, join, Wi-Fi address, Pages invite handshake, and relay checks
 - [`SHIPPING_PLAYBOOK.md`](SHIPPING_PLAYBOOK.md): version, commit, Pages deploy, and live-build confirmation
+- [`MAINTAINER_PLAYBOOK.md`](MAINTAINER_PLAYBOOK.md): remotes, protected `main`, and post-ship checks
+- [`CONTENT_PLAYBOOK.md`](CONTENT_PLAYBOOK.md): music and assets separate from the MIT license
+- [`SECURITY_PRIVACY_PLAYBOOK.md`](SECURITY_PRIVACY_PLAYBOOK.md): WebRTC, LAN, and storage
+- [`SECURITY.md`](SECURITY.md): how to report vulnerabilities
 - [`AGENTS.md`](AGENTS.md): the same architecture and ship rules for coding agents
+
+## License
+
+By contributing, you agree that your contributions are licensed under the [MIT License](LICENSE). Do not commit third-party assets you do not have rights to ship. See [`CONTENT_PLAYBOOK.md`](CONTENT_PLAYBOOK.md).

@@ -2,6 +2,27 @@
 
 Versions use `0.MINOR.name`. The name marks the release theme.
 
+## 0.9.charter — 2026-12-23
+
+MIT license, contributor playbooks, and security reporting.
+
+### License
+
+- [`LICENSE`](LICENSE) applies MIT to source and documentation
+- [`CONTENT_PLAYBOOK.md`](CONTENT_PLAYBOOK.md) separates bundled music and assets from code licensing
+
+### Playbooks
+
+- [`COPY_I18N_PLAYBOOK.md`](COPY_I18N_PLAYBOOK.md): `COPY`, seven catalogs, and locale checks
+- [`LOCAL_DEV_PLAYBOOK.md`](LOCAL_DEV_PLAYBOOK.md): `dev`, `lan`, and Pages-style preview
+- [`TESTING_PLAYBOOK.md`](TESTING_PLAYBOOK.md): checks before a PR or release
+- [`MAINTAINER_PLAYBOOK.md`](MAINTAINER_PLAYBOOK.md): remotes, ship flow, and post-deploy checks
+- [`SECURITY_PRIVACY_PLAYBOOK.md`](SECURITY_PRIVACY_PLAYBOOK.md) and [`SECURITY.md`](SECURITY.md): WebRTC, LAN, and vulnerability reporting
+
+### Docs
+
+- [`README.md`](README.md), [`CONTRIBUTING.md`](CONTRIBUTING.md), and [`AGENTS.md`](AGENTS.md) link the new playbooks
+
 ## 0.8.invite — 2026-12-23
 
 GitHub Pages contests through an in-browser invite handshake.

@@ -216,3 +216,4 @@ npm run lan
 - A live relay contest on port `8787` completed Olympian's move, buy, and twist, then Hades' reply. Host and guest stayed on the same state and command history.
 - Illegal commands stay in play. The host catches the failure and shows it as an omen instead of dropping the contest.
 - Shipping steps live in [`SHIPPING_PLAYBOOK.md`](SHIPPING_PLAYBOOK.md).
+- Local commands and ports live in [`LOCAL_DEV_PLAYBOOK.md`](LOCAL_DEV_PLAYBOOK.md).

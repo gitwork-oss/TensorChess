@@ -13,6 +13,7 @@ Pushing `main` to `gitwork-oss/TensorChess` deploys Pages. The live site is `htt
    - `npm test`
    - `npm run build`
    - Browser pass for UI, lobby, and play
+   - Test plan from [`TESTING_PLAYBOOK.md`](TESTING_PLAYBOOK.md)
    - LAN pass from [`NETWORK_PLAYBOOK.md`](NETWORK_PLAYBOOK.md) when host, join, relay, invite, or join-URL code changed
 
 ## Version

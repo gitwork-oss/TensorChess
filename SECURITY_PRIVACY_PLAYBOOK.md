@@ -1,0 +1,28 @@
+# TensorChess security and privacy playbook
+
+TensorChess on GitHub Pages is a static client. There is no project-owned game server in the default deployment.
+
+## Pages contests (WebRTC)
+
+- The **host browser** runs the authoritative relay (`LanRelay` in the host tab)
+- The **invite** and **answer** blobs carry WebRTC session descriptions. Treat them like join credentials: anyone with the blob can try to join that handshake window
+- Game moves travel over an encrypted WebRTC data channel between the two browsers after the handshake
+- **STUN** (public Google STUN in the client) helps with NAT discovery. TensorChess does not ship a TURN relay by default
+- The host tab must stay open. Closing it ends the room
+
+## Same-Wi-Fi LAN (`npm run lan`)
+
+- The Node relay on port `8787` sees WebSocket messages for the match protocol. Run it only on networks you trust
+- Join URLs come from `/lan-info`. Prefer the Wi-Fi address from [`NETWORK_PLAYBOOK.md`](NETWORK_PLAYBOOK.md)
+
+## Storage and analytics
+
+- Saved contests use browser storage via `persist/`. Nothing is uploaded to TensorChess servers by default
+- Language choice is stored in `localStorage`
+- The repo does not embed third-party analytics in the open-source host
+
+## Reporting issues
+
+If you find a security problem in this repository, open a private advisory on GitHub for `gitwork-oss/TensorChess` or contact the maintainers through the channel listed in [`SECURITY.md`](SECURITY.md).
+
+Do not commit API keys, tokens, or `.env` files. [`CONTRIBUTING.md`](CONTRIBUTING.md) lists what stays out of git.

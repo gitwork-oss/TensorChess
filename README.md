@@ -2,7 +2,7 @@
 
 A 3D chess game on the four triangular planes of a tetrahedron.
 
-Version: `0.8.invite`
+Version: `0.9.charter`
 
 Changelog: [`CHANGELOG.md`](CHANGELOG.md)
 
@@ -42,7 +42,12 @@ The original **Tendts — Cosmic Swimmer** track loops in the background at 114 
 
 Each champion uses their own device. On GitHub Pages, the host browser runs the room. The host shares an invite, the guest returns an answer, and the two browsers then talk over a WebRTC data channel. On the same Wi-Fi, one machine can still run `npm run lan`, which serves the app on port 8787 and opens a same-origin WebSocket relay. The host plays Olympian. The guest plays Hades. The host relay applies engine commands and broadcasts the new state. Leave the sanctuary closes the lobby overlay so the tetrahedron can be viewed, and Enter the sanctuary brings the lobby back.
 
-LAN host, join, and phone-reachability checks are in [`NETWORK_PLAYBOOK.md`](NETWORK_PLAYBOOK.md). Release steps are in [`SHIPPING_PLAYBOOK.md`](SHIPPING_PLAYBOOK.md).
+Playbooks:
+
+- [`LOCAL_DEV_PLAYBOOK.md`](LOCAL_DEV_PLAYBOOK.md): `dev` vs `lan` vs Pages-style preview
+- [`NETWORK_PLAYBOOK.md`](NETWORK_PLAYBOOK.md): host, join, Wi-Fi addresses, Pages invite handshake
+- [`TESTING_PLAYBOOK.md`](TESTING_PLAYBOOK.md): checks before a PR or release
+- [`SHIPPING_PLAYBOOK.md`](SHIPPING_PLAYBOOK.md): version, deploy, live-build confirmation
 
 Match storage lives in [`persist/`](persist/) behind a `MatchRepository` interface. Oracle contests are written through that adapter so they can be resumed later.
 
@@ -89,3 +94,9 @@ Then open the local Vite URL shown in the terminal.
 ## Contributing
 
 Read [`CONTRIBUTING.md`](CONTRIBUTING.md) for the project rules and how to open a pull request.
+
+## License
+
+Source code and documentation are licensed under the [MIT License](LICENSE).
+
+Background music and other bundled assets may have separate terms. See [`CONTENT_PLAYBOOK.md`](CONTENT_PLAYBOOK.md).

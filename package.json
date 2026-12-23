@@ -1,7 +1,8 @@
 {
   "name": "tensorchess",
   "private": true,
-  "version": "0.8.invite",
+  "version": "0.9.charter",
+  "license": "MIT",
   "type": "module",
   "description": "3D chess on a tetrahedron, with an extractable rules engine and Omegabet ranking.",
   "repository": {
