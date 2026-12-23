@@ -142,6 +142,12 @@
       </aside>
       <section id="lobby" class="overlay">
         <div class="overlay-card">
+          <div class="sanctuary-threshold">
+            <button id="leave-sanctuary" class="sanctuary-exit" type="button">
+              <span class="threshold-mark" aria-hidden="true"></span>
+              <span id="leave-sanctuary-label">Leave the sanctuary</span>
+            </button>
+          </div>
           <p class="eyebrow" id="lobby-eyebrow">Four faces. Four gods.</p>
           <h2>TensorChess</h2>
           <p id="lobby-blurb">Ares, Aphrodite, Athena, and Zeus hold the tetrahedron. Two champions contest the marble, raise temples, and turn the world.</p>
@@ -180,6 +186,9 @@
           <button id="handoff-ready" type="button">Approach the altar</button>
         </div>
       </section>
+      <button id="sanctuary-return" class="sanctuary-return" type="button" hidden>
+        Enter the sanctuary
+      </button>
       <div class="infinity-dock">
         <button id="infinity" class="infinity" type="button" aria-pressed="false" aria-label="Play Tendts Cosmic Swimmer">
           <canvas id="infinity-curve"></canvas>

@@ -35,6 +35,8 @@ export const COPY = {
     black: "Underworld champion",
     oracleTitle: "Which god should the oracle enthrone?",
     oracleCancel: "Return to the contest",
+    leaveSanctuary: "Leave the sanctuary",
+    enterSanctuary: "Enter the sanctuary",
   },
   handoff: {
     ready: "Approach the altar",

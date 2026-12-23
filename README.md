@@ -2,7 +2,7 @@
 
 A 3D chess game on the four triangular planes of a tetrahedron.
 
-Version: `0.5.oracle`
+Version: `0.6.sanctuary`
 
 Changelog: [`CHANGELOG.md`](CHANGELOG.md)
 
@@ -40,7 +40,7 @@ The original **Tendts — Cosmic Swimmer** track loops in the background at 114 
 
 ## Local 2 player
 
-Two people share one device. The lobby starts a named match, then a handoff screen appears after each full turn. Every action is stored in IndexedDB through a repository adapter, so a match can be resumed later.
+Two people share one device. The lobby starts a named match, then a handoff screen appears after each full turn. Leave the sanctuary closes the lobby overlay so the tetrahedron can be viewed, and Enter the sanctuary brings the lobby back. Every action is stored in IndexedDB through a repository adapter, so a match can be resumed later.
 
 Match storage lives in [`persist/`](persist/) behind a `MatchRepository` interface. The host session is the facade that applies engine commands and writes the memento after each move.
 

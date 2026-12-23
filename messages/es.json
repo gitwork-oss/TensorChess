@@ -45,7 +45,9 @@
       "white": "Campeón olímpico",
       "black": "Campeón del inframundo",
       "oracleTitle": "¿Qué dios debe entronizar el oráculo?",
-      "oracleCancel": "Volver a la contienda"
+      "oracleCancel": "Volver a la contienda",
+      "leaveSanctuary": "Salir del santuario",
+      "enterSanctuary": "Entrar en el santuario"
     },
     "handoff": {
       "ready": "Acercarse al altar"

@@ -45,7 +45,9 @@
       "white": "Champion olympien",
       "black": "Champion des Enfers",
       "oracleTitle": "Quel dieu l'oracle doit-il introniser ?",
-      "oracleCancel": "Revenir au tournoi"
+      "oracleCancel": "Revenir au tournoi",
+      "leaveSanctuary": "Quitter le sanctuaire",
+      "enterSanctuary": "Entrer dans le sanctuaire"
     },
     "handoff": {
       "ready": "Approcher l'autel"

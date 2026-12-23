@@ -45,7 +45,9 @@
       "white": "Czempion olimpijski",
       "black": "Czempion podziemi",
       "oracleTitle": "Którego boga ma osadzić wyrocznia?",
-      "oracleCancel": "Wróć do turnieju"
+      "oracleCancel": "Wróć do turnieju",
+      "leaveSanctuary": "Opuść święty okręg",
+      "enterSanctuary": "Wejdź do świętego okręgu"
     },
     "handoff": {
       "ready": "Podejdź do ołtarza"

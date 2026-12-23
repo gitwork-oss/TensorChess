@@ -45,7 +45,9 @@
       "white": "奥林匹斯冠军",
       "black": "冥界冠军",
       "oracleTitle": "神谕应当拥立哪一位神？",
-      "oracleCancel": "返回对局"
+      "oracleCancel": "返回对局",
+      "leaveSanctuary": "离开圣域",
+      "enterSanctuary": "进入圣域"
     },
     "handoff": {
       "ready": "走近祭坛"

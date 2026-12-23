@@ -2,6 +2,16 @@
 
 Versions use `0.MINOR.name`. The name marks the release theme.
 
+## 0.6.sanctuary — 2026-12-23
+
+Lobby overlay exit so the opening screen is no longer a closed modal.
+
+### Lobby
+
+- Leave the sanctuary dismisses the lobby overlay and reveals the tetrahedron
+- Enter the sanctuary restores the lobby, and Escape also leaves the precinct
+- Sanctuary copy is translated in all seven languages, including Greek temenos wording
+
 ## 0.5.oracle — 2026-12-23
 
 Oracle god simulations, seven-language host copy, and a dim seal watermark on the stage.

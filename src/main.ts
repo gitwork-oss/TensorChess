@@ -61,6 +61,7 @@ import {
   oracleFailOmen,
   oracleSeekingLabel,
 } from "./sim/index.ts";
+import { lobbyOverlayOpen, sanctuaryReturnVisible } from "./sanctuary.ts";
 import { loadStageSeal, paintStageBackdrop } from "./stageBackdrop.ts";
 import { THEME } from "./theme.ts";
 import {
@@ -101,6 +102,9 @@ const infinityEl = document.querySelector<HTMLButtonElement>("#infinity");
 const infinityCanvasEl = document.querySelector<HTMLCanvasElement>("#infinity-curve");
 const volumeEl = document.querySelector<HTMLInputElement>("#bgm-volume");
 const lobbyEl = document.querySelector<HTMLElement>("#lobby");
+const leaveSanctuaryEl = document.querySelector<HTMLButtonElement>("#leave-sanctuary");
+const leaveSanctuaryLabelEl = document.querySelector<HTMLElement>("#leave-sanctuary-label");
+const sanctuaryReturnEl = document.querySelector<HTMLButtonElement>("#sanctuary-return");
 const handoffEl = document.querySelector<HTMLElement>("#handoff");
 const startMatchEl = document.querySelector<HTMLButtonElement>("#start-match");
 const startSimEl = document.querySelector<HTMLButtonElement>("#start-sim");
@@ -153,6 +157,9 @@ if (
   !infinityCanvasEl ||
   !volumeEl ||
   !lobbyEl ||
+  !leaveSanctuaryEl ||
+  !leaveSanctuaryLabelEl ||
+  !sanctuaryReturnEl ||
   !handoffEl ||
   !startMatchEl ||
   !startSimEl ||
@@ -207,6 +214,9 @@ const infinity = infinityEl;
 const infinityCanvas = infinityCanvasEl;
 const volume = volumeEl;
 const lobby = lobbyEl;
+const leaveSanctuary = leaveSanctuaryEl;
+const leaveSanctuaryLabel = leaveSanctuaryLabelEl;
+const sanctuaryReturn = sanctuaryReturnEl;
 const handoff = handoffEl;
 const startMatch = startMatchEl;
 const startSim = startSimEl;
@@ -358,6 +368,7 @@ let godOmenTimer = 0;
 let oracleRecasts = 0;
 let oracleRecastTimer = 0;
 let oracleHandledMatchId: string | null = null;
+let sanctuaryOpen = true;
 
 const GOD_DOT_CLASS = ["ares", "aphrodite", "athena", "zeus"] as const;
 const ORACLE_RECAST_WAIT_MS = 4200;
@@ -403,6 +414,9 @@ function paintStaticCopy(previousLocale: AppLocale = currentLocale()): void {
   blackLabel.textContent = t("copy.lobby.black");
   startMatch.textContent = t("copy.lobby.start");
   startSim.textContent = t("copy.lobby.simulate");
+  leaveSanctuaryLabel.textContent = t("copy.lobby.leaveSanctuary");
+  leaveSanctuary.setAttribute("aria-label", t("copy.lobby.leaveSanctuary"));
+  sanctuaryReturn.textContent = t("copy.lobby.enterSanctuary");
   handoffEyebrow.textContent = t("handoff.eyebrow");
   volumeLabel.textContent = t("music.volume");
   infinityCredit.textContent = t("music.credit");
@@ -589,9 +603,11 @@ function renderHud(): void {
   const game = currentGame();
   const compact = isCompactViewport(window.innerWidth, window.innerHeight);
   hint.textContent = playHint(compact, isSimulation());
-  lobby.classList.toggle("hidden", snapshot.view !== "lobby");
+  const overlayOpen = lobbyOverlayOpen(snapshot.view, sanctuaryOpen);
+  lobby.classList.toggle("hidden", !overlayOpen);
   handoff.classList.toggle("hidden", snapshot.view !== "handoff");
   app.classList.toggle("is-lobby", snapshot.view === "lobby");
+  sanctuaryReturn.hidden = !sanctuaryReturnVisible(snapshot.view, sanctuaryOpen);
   app.classList.toggle("is-handoff", snapshot.view === "handoff");
   app.classList.toggle("is-play", snapshot.view === "play");
   hud.classList.toggle("is-open", hudOpen || !compact);
@@ -950,6 +966,39 @@ function renderOraclePicker(): void {
   }
 }
 
+function leaveSanctuaryPrecinct(): void {
+  if (snapshot.view !== "lobby") {
+    return;
+  }
+  sanctuaryOpen = false;
+  oraclePicker.hidden = true;
+  paint();
+}
+
+function enterSanctuary(): void {
+  sanctuaryOpen = true;
+  paint();
+}
+
+leaveSanctuary.addEventListener("click", () => {
+  leaveSanctuaryPrecinct();
+});
+sanctuaryReturn.addEventListener("click", () => {
+  enterSanctuary();
+});
+window.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") {
+    return;
+  }
+  if (snapshot.view !== "lobby" || !sanctuaryOpen) {
+    return;
+  }
+  if (!oraclePicker.hidden) {
+    oraclePicker.hidden = true;
+    return;
+  }
+  leaveSanctuaryPrecinct();
+});
 startMatch.addEventListener("click", () => {
   oraclePicker.hidden = true;
   resetOracleQuest();
@@ -985,6 +1034,7 @@ lobbyReturn.addEventListener("click", () => {
   simulationMatchId = null;
   resetOracleQuest();
   oraclePicker.hidden = true;
+  sanctuaryOpen = true;
   stopGodMove();
   void session?.leaveToLobby();
 });
