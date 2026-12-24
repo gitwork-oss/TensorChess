@@ -36,7 +36,7 @@ Integration-style security tests: `src/match/__tests__/lanSecurity.integration.t
 | Area | Also verify |
 | --- | --- |
 | `engine/`, `rank/`, `net/`, `persist/` | Focused tests in that package; no browser required unless the host adapter changed |
-| Lobby, HUD, sanctuary, oracle | Browser pass on `npm run dev`; sanctuary shows **Consult the oracle** above LAN, Host/Join asks for **Your name**, compact Consult scrolls the gods into view, phone top bar keeps language, How it works, and Ko-fi/GitHub on screen, lobby music stays tappable, landscape lobby shows Consult/Host/Join, tablet portrait uses the compact HUD and pinch copy, and after a match **Return to lobby** is visible without opening Match |
+| Lobby, HUD, sanctuary, oracle | Browser pass on `npm run dev`; sanctuary shows **Consult the oracle** above LAN, Host/Join asks for **Your name**, compact Consult scrolls the gods into view, phone top bar keeps How it works and Ko-fi/GitHub on screen, footer keeps language and **© Gitwork.dev** on screen, lobby music stays tappable, landscape lobby shows Consult/Host/Join, tablet portrait uses the compact HUD and pinch copy, and after a match **Return to lobby** is visible without opening Match |
 | Copy or locales | [`COPY_I18N_PLAYBOOK.md`](COPY_I18N_PLAYBOOK.md); `npm test` (catalog tests) |
 | LAN relay, join URL, addresses | [`NETWORK_PLAYBOOK.md`](NETWORK_PLAYBOOK.md); `npm run lan` and `/lan-info` |
 | LAN / WebRTC security parsers | `npm test` (`net/src/__tests__/gameState.test.ts`, `src/match/__tests__/lanSecurity.integration.test.ts`) |
@@ -73,8 +73,8 @@ Report that in the PR if CI ever shows the same failure.
 3. Start an oracle contest or resume a saved match if persistence changed
 4. On a phone-sized viewport, tap **Consult the oracle** and confirm the lobby scrolls the four gods into view
 5. On a phone-sized viewport, finish a contest and confirm **Return to lobby** is visible in the collapsed HUD, then tap it and confirm the sanctuary overlay returns
-6. On 360px and 390px widths, confirm language, How it works, Ko-fi, and GitHub stay on screen
-7. Open **How it works** from the top bar, confirm host is white, a move is two taps, Escape closes the dialog, then switch to Greek and confirm **Πώς λειτουργεί**
+6. On 360px and 390px widths, confirm How it works, Ko-fi, and GitHub stay on screen, and the footer keeps language plus **© Gitwork.dev**
+7. Open **How it works** from the top bar, confirm host is white, a move is two taps, Escape closes the dialog, then switch to Greek from the footer and confirm **Πώς λειτουργεί**
 8. On a compact lobby, confirm the music dock can play, pause, and change volume
 9. On a phone landscape viewport, confirm **Consult the oracle**, Host, and Join are visible without hunting
 10. On a tablet portrait viewport, confirm the play HUD is a bottom sheet and the hint mentions tap and pinch

@@ -102,6 +102,7 @@ import {
   setHowItWorksOpen,
   type HowItWorksNodes,
 } from "./howItWorks.ts";
+import { paintGitworkCopyright } from "./footer.ts";
 
 bootLocale(localStorage);
 bootAmbience();
@@ -179,6 +180,8 @@ const savedMatchesEl = document.querySelector<HTMLDivElement>("#saved-matches");
 const lobbyReturnEl = document.querySelector<HTMLButtonElement>("#lobby-return");
 const simToggleEl = document.querySelector<HTMLButtonElement>("#sim-toggle");
 const languageSwitcherEl = document.querySelector<HTMLElement>("#language-switcher");
+const gitworkCopyrightEl = document.querySelector<HTMLAnchorElement>("#gitwork-copyright");
+const siteFooterEl = document.querySelector<HTMLElement>(".site-footer");
 const howLinkEl = document.querySelector<HTMLButtonElement>("#how-link");
 const howIconEl = document.querySelector<HTMLButtonElement>("#how-icon");
 const howRootEl = document.querySelector<HTMLElement>("#how-it-works");
@@ -292,6 +295,8 @@ if (
   !lobbyReturnEl ||
   !simToggleEl ||
   !languageSwitcherEl ||
+  !gitworkCopyrightEl ||
+  !siteFooterEl ||
   !howLinkEl ||
   !howIconEl ||
   !howRootEl ||
@@ -407,6 +412,8 @@ const savedMatches = savedMatchesEl;
 const lobbyReturn = lobbyReturnEl;
 const simToggle = simToggleEl;
 const languageSwitcher = languageSwitcherEl;
+const gitworkCopyright = gitworkCopyrightEl;
+const siteFooter = siteFooterEl;
 const howLink = howLinkEl;
 const howIcon = howIconEl;
 const howRoot = howRootEl;
@@ -679,6 +686,7 @@ function paintStaticCopy(previousLocale: AppLocale = currentLocale()): void {
   githubLink.setAttribute("aria-label", t("meta.github"));
   githubLink.title = t("meta.githubTitle");
   languageSwitcher.setAttribute("aria-label", t("language.label"));
+  paintGitworkCopyright(gitworkCopyright, t("footer.copyright"), t("footer.copyrightTitle"));
   paintHowItWorks(howNodes, howItWorksCopyFrom((key) => t(key)));
   lobbyEyebrow.textContent = t("lobby.eyebrow");
   lobbyBlurb.textContent = t("lobby.blurb");
@@ -759,6 +767,7 @@ function renderLanguageSwitcher(): void {
     });
     languageSwitcher.append(button);
   }
+  syncFooterDock();
 }
 
 function renderSavedMatches(): void {
@@ -809,10 +818,19 @@ function renderSavedMatches(): void {
   }
 }
 
+function syncFooterDock(): void {
+  const height = siteFooter.getBoundingClientRect().height;
+  if (!Number.isFinite(height) || height <= 0) {
+    throw new Error("footer height must be a positive finite number");
+  }
+  document.documentElement.style.setProperty("--footer-h", `${Math.round(height)}px`);
+}
+
 function syncHudDock(): void {
   const compact = isCompactViewport(window.innerWidth, window.innerHeight);
   const dock = compact && snapshot.view === "play" ? hud.getBoundingClientRect().height : 0;
   document.documentElement.style.setProperty("--hud-dock", `${Math.round(dock)}px`);
+  syncFooterDock();
 }
 
 function renderTemples(game: GameState): void {
@@ -1099,6 +1117,7 @@ function resize(): void {
     hudOpen = !compact;
     camera.position.setLength(cameraDistanceForViewport(width, height));
     paint();
+    syncFooterDock();
     return;
   }
   syncHudDock();

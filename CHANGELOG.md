@@ -2,6 +2,22 @@
 
 Versions use `0.MINOR.name`. The name marks the release theme.
 
+## 0.17.footer — 2026-12-24
+
+Language selection moves to a Gitwork-style footer, with a copyright link to Gitwork.dev.
+
+### Footer
+
+- Language buttons leave the top bar and sit in the footer, matching Gitwork
+- The footer shows **© Gitwork.dev**, linking to [gitwork.dev](https://gitwork.dev)
+- Compact screens keep How it works, Ko-fi, and GitHub in a single top-bar row
+- Short landscape puts copyright and language on one footer row so the lobby and HUD stay tappable
+- Footer copyright copy is in English, French, Spanish, Chinese, Russian, Polish, and Greek
+
+### Docs
+
+- Footer language and Gitwork.dev copyright checks in [`TESTING_PLAYBOOK.md`](TESTING_PLAYBOOK.md)
+
 ## 0.16.guide — 2026-12-24
 
 The top bar opens a How it works dialog that explains host color, two-tap moves, and the three turn phases.

@@ -207,5 +207,9 @@
     "modesTitle": "DOS ENTRADAS",
     "oracleBody": "Consulta el oráculo para ver al Oráculo contra la Sombra. Elige un dios si quieres que el oráculo busque esa cara.",
     "lanBody": "Hospeda un torneo LAN para jugar blancas. Únete para jugar negras. En esta página, el anfitrión mantiene la pestaña abierta e intercambia una invitación."
+  },
+  "footer": {
+    "copyright": "© Gitwork.dev",
+    "copyrightTitle": "Gitwork.dev"
   }
 }

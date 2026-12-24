@@ -207,5 +207,9 @@
     "modesTitle": "TWO WAYS IN",
     "oracleBody": "Consult the oracle to watch Oracle against Shade. Pick a god if you want the oracle to seek that face.",
     "lanBody": "Host a LAN contest to play white. Join to play black. On this page, the host keeps the tab open and swaps an invite."
+  },
+  "footer": {
+    "copyright": "© Gitwork.dev",
+    "copyrightTitle": "Gitwork.dev"
   }
 }

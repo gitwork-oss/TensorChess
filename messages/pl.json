@@ -207,5 +207,9 @@
     "modesTitle": "DWA WEJŚCIA",
     "oracleBody": "Zapytaj wyrocznię, aby oglądać Wyrocznię przeciw Cieniowi. Wybierz boga, jeśli chcesz, aby wyrocznia szukała tej ściany.",
     "lanBody": "Załóż turniej LAN, aby grać białymi. Dołącz, aby grać czarnymi. Na tej stronie gospodarz trzyma kartę otwartą i wymienia zaproszenie."
+  },
+  "footer": {
+    "copyright": "© Gitwork.dev",
+    "copyrightTitle": "Gitwork.dev"
   }
 }

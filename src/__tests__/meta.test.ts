@@ -17,6 +17,16 @@ describe("document meta", () => {
     expect(html).toContain("How it works");
   });
 
+  it("puts language and the Gitwork.dev copyright in the footer", () => {
+    expect(html).toContain('class="site-footer"');
+    expect(html).toContain('id="language-switcher"');
+    expect(html).toContain('id="gitwork-copyright"');
+    expect(html).toContain("https://gitwork.dev");
+    expect(html).toContain("© Gitwork.dev");
+    expect(html.indexOf('id="language-switcher"')).toBeGreaterThan(html.indexOf('class="site-footer"'));
+    expect(html.indexOf('id="language-switcher"')).toBeGreaterThan(html.indexOf("</header>"));
+  });
+
   it("uses the seal as favicon and Open Graph image", () => {
     expect(html).toContain('rel="icon" href="/favicon.ico"');
     expect(html).toContain('rel="apple-touch-icon" href="/apple-touch-icon.png"');

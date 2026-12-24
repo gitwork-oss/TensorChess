@@ -207,5 +207,9 @@
     "modesTitle": "两种进入方式",
     "oracleBody": "请教神谕，观看神谕对阵影子。若要神谕追寻某一面，先选择那位神。",
     "lanBody": "主办 LAN 对局即执白。加入即执黑。在此页面上，主办方需保持标签页打开并交换邀请。"
+  },
+  "footer": {
+    "copyright": "© Gitwork.dev",
+    "copyrightTitle": "Gitwork.dev"
   }
 }

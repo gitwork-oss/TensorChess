@@ -207,5 +207,9 @@
     "modesTitle": "DEUX ENTRÉES",
     "oracleBody": "Consultez l'oracle pour voir l'Oracle contre l'Ombre. Choisissez un dieu si vous voulez que l'oracle cherche cette face.",
     "lanBody": "Hébergez un tournoi LAN pour jouer les blancs. Rejoignez pour jouer les noirs. Sur cette page, l'hôte garde l'onglet ouvert et échange une invitation."
+  },
+  "footer": {
+    "copyright": "© Gitwork.dev",
+    "copyrightTitle": "Gitwork.dev"
   }
 }
