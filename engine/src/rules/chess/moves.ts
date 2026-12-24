@@ -86,7 +86,11 @@ function slide(
   return moves;
 }
 
-function graphDistanceCells(
+export function depthAt(seen: Map<string, number>, key: string): number {
+  return seen.get(key) ?? 0;
+}
+
+export function graphDistanceCells(
   topology: Topology,
   start: CellId,
   distanceTarget: number,
@@ -99,7 +103,7 @@ function graphDistanceCells(
     if (!current) {
       break;
     }
-    const depth = seen.get(cellKey(current)) ?? 0;
+    const depth = depthAt(seen, cellKey(current));
     if (depth >= distanceTarget) {
       continue;
     }

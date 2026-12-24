@@ -10,6 +10,10 @@ import {
   type Topology,
 } from "./tetrahedron.ts";
 
+export function permuteKey(map: Map<string, string>, key: string): string {
+  return map.get(key) ?? key;
+}
+
 export function twistPermutation(
   vertex: number,
   direction: 1 | -1,
@@ -56,7 +60,7 @@ export function applyTwist(
     ownership[cell.id] = null;
   }
   for (const [from, owner] of Object.entries(state.ownership)) {
-    const to = permutation.get(from) ?? from;
+    const to = permuteKey(permutation, from);
     ownership[to] = owner;
   }
 
@@ -64,7 +68,7 @@ export function applyTwist(
     ...state,
     ownership,
     pieces: state.pieces.map((piece) => {
-      const nextKey = permutation.get(cellKey(piece.cell)) ?? cellKey(piece.cell);
+      const nextKey = permuteKey(permutation, cellKey(piece.cell));
       const next = topology.byKey.get(nextKey);
       if (!next) {
         throw new Error(`Twist landed on unknown cell ${nextKey}`);

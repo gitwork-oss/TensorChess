@@ -23,6 +23,11 @@ describe("Omegabet catalog", () => {
     expect(omegabetAt(52).name).toBe("Omne");
     expect(omegabetAt(52).index).toBeGreaterThan(omegabetAt(1).index);
   });
+
+  it("rejects unknown Omegabet indices", () => {
+    expect(() => omegabetAt(0)).toThrow(/Unknown Omegabet/);
+    expect(() => omegabetAt(99)).toThrow(/Unknown Omegabet/);
+  });
 });
 
 describe("player ranking", () => {
@@ -39,5 +44,22 @@ describe("player ranking", () => {
     expect(ranked[0]?.id).toBe("high");
     expect(ranked[0]?.place).toBe(1);
     expect(ranked[0]?.omega).toBeGreaterThan(ranked[1]?.omega ?? 0);
+  });
+
+  it("breaks ties on equal omega by higher power", () => {
+    const ranked = rankPlayers([
+      signals("left", 50),
+      { ...signals("right", 50), respect: 90 },
+    ]);
+    expect(ranked[0]?.id).toBe("right");
+    expect(ranked[0]?.place).toBe(1);
+    expect(ranked[1]?.place).toBe(2);
+  });
+
+  it("keeps stable order when omega and power match", () => {
+    const ranked = rankPlayers([signals("first", 40), signals("second", 40)]);
+    expect(ranked).toHaveLength(2);
+    expect(ranked[0]?.place).toBe(1);
+    expect(ranked[1]?.place).toBe(2);
   });
 });

@@ -132,6 +132,10 @@ function parseSeats(value: unknown): Record<PlayerId, string> {
   };
 }
 
+export function historyCommandErrorMessage(error: unknown): string {
+  return error instanceof Error ? error.message : "invalid command";
+}
+
 function parseHistory(value: unknown): Command[] {
   if (!Array.isArray(value)) {
     throw new Error("history must be an array");
@@ -140,8 +144,7 @@ function parseHistory(value: unknown): Command[] {
     try {
       return parseCommand(entry);
     } catch (error) {
-      const message = error instanceof Error ? error.message : "invalid command";
-      throw new Error(`history[${index}]: ${message}`);
+      throw new Error(`history[${index}]: ${historyCommandErrorMessage(error)}`);
     }
   });
 }

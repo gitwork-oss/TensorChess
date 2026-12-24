@@ -14,5 +14,6 @@ describe("MemoryMatchRepository", () => {
 
     await repo.remove("a");
     expect(await repo.load("a")).toBeNull();
+    expect(await repo.load("missing")).toBeNull();
   });
 });

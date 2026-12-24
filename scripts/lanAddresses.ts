@@ -32,9 +32,14 @@ export function defaultRouteIPv4(timeoutMs = 400): Promise<string | null> {
   });
 }
 
-export function collectLanAddresses(port: number): LanAddress[] {
+type InterfaceReader = () => ReturnType<typeof networkInterfaces>;
+
+export function collectLanAddresses(
+  port: number,
+  readInterfaces: InterfaceReader = networkInterfaces,
+): LanAddress[] {
   const entries: LanAddress[] = [];
-  const nets = networkInterfaces();
+  const nets = readInterfaces();
   for (const [iface, records] of Object.entries(nets)) {
     if (!records) {
       continue;
@@ -53,7 +58,11 @@ export function collectLanAddresses(port: number): LanAddress[] {
   return entries;
 }
 
-export async function advertisedLanUrls(port: number): Promise<string[]> {
-  const preferred = await defaultRouteIPv4();
-  return lanJoinUrls(collectLanAddresses(port), preferred, port);
+export async function advertisedLanUrls(
+  port: number,
+  preferredRoute: (timeoutMs?: number) => Promise<string | null> = defaultRouteIPv4,
+  collect: (port: number) => LanAddress[] = (value) => collectLanAddresses(value),
+): Promise<string[]> {
+  const preferred = await preferredRoute();
+  return lanJoinUrls(collect(port), preferred, port);
 }

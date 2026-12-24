@@ -1,0 +1,69 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { createGame } from "../../../engine/src/index.ts";
+import { MemoryMatchRepository } from "../../../persist/src/index.ts";
+import { LocalMatchSession } from "../../match/session.ts";
+import type { LocalMatch } from "../../match/types.ts";
+import { GreedyScorePolicy } from "../policy.ts";
+import { SimulationRunner } from "../runner.ts";
+
+describe("SimulationRunner", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  async function simulationSession() {
+    const repo = new MemoryMatchRepository<LocalMatch>();
+    const session = new LocalMatchSession(repo);
+    await session.startSimulation();
+    return session;
+  }
+
+  it("steps through simulation turns on a timer", async () => {
+    vi.useFakeTimers();
+    const session = await simulationSession();
+    const runner = new SimulationRunner(session, new GreedyScorePolicy(), 20);
+    runner.start();
+    expect(runner.running).toBe(true);
+    await vi.advanceTimersByTimeAsync(25);
+    expect(session.snapshot().match?.history.length).toBeGreaterThan(0);
+    runner.pause();
+    expect(runner.isPaused).toBe(true);
+    expect(runner.running).toBe(false);
+    const history = session.snapshot().match?.history.length ?? 0;
+    await vi.advanceTimersByTimeAsync(100);
+    expect(session.snapshot().match?.history.length).toBe(history);
+    runner.resume();
+    await vi.advanceTimersByTimeAsync(25);
+    expect(session.snapshot().match?.history.length).toBeGreaterThan(history);
+    runner.stop();
+    expect(runner.running).toBe(false);
+  });
+
+  it("stops when the match has ended", async () => {
+    vi.useFakeTimers();
+    const repo = new MemoryMatchRepository<LocalMatch>();
+    const session = new LocalMatchSession(repo);
+    await session.startSimulation();
+    const match = session.snapshot().match;
+    if (!match) {
+      throw new Error("missing match");
+    }
+    await repo.save({
+      ...match,
+      state: { ...createGame(), phase: "ended", winner: "draw" },
+    });
+    await session.resume(match.id);
+    const runner = new SimulationRunner(session, new GreedyScorePolicy(), 10);
+    runner.start();
+    await vi.advanceTimersByTimeAsync(20);
+    expect(runner.running).toBe(false);
+  });
+
+  it("allows policy swaps and ignores resume when inactive", () => {
+    const session = new LocalMatchSession(new MemoryMatchRepository());
+    const runner = new SimulationRunner(session, new GreedyScorePolicy());
+    runner.setPolicy(new GreedyScorePolicy());
+    runner.resume();
+    expect(runner.running).toBe(false);
+  });
+});

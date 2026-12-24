@@ -122,6 +122,10 @@ function unique(values: string[]): string[] {
   return [...new Set(values)];
 }
 
+export function bucketList(map: Map<string, string[]>, key: string): string[] {
+  return map.get(key) ?? [];
+}
+
 export function createTopology(divisions = FACE_DIVISIONS): Topology {
   const cells = buildCells(divisions);
   const byKey = new Map(cells.map((cell) => [cell.id, cell]));
@@ -131,13 +135,13 @@ export function createTopology(divisions = FACE_DIVISIONS): Topology {
   for (const cell of cells) {
     const [a, b, c] = cell.corners;
     for (const edge of [edgeKey(a, b), edgeKey(b, c), edgeKey(c, a)]) {
-      const list = edgeMap.get(edge) ?? [];
+      const list = bucketList(edgeMap, edge);
       list.push(cell.id);
       edgeMap.set(edge, list);
     }
     for (const corner of cell.corners) {
       const key = `${corner.x.toFixed(6)},${corner.y.toFixed(6)},${corner.z.toFixed(6)}`;
-      const list = vertexMap.get(key) ?? [];
+      const list = bucketList(vertexMap, key);
       list.push(cell.id);
       vertexMap.set(key, list);
     }
@@ -150,7 +154,7 @@ export function createTopology(divisions = FACE_DIVISIONS): Topology {
     const edgeNeighbors: string[] = [];
     const [a, b, c] = cell.corners;
     for (const edge of [edgeKey(a, b), edgeKey(b, c), edgeKey(c, a)]) {
-      for (const other of edgeMap.get(edge) ?? []) {
+      for (const other of bucketList(edgeMap, edge)) {
         if (other !== cell.id) {
           edgeNeighbors.push(other);
         }
@@ -161,7 +165,7 @@ export function createTopology(divisions = FACE_DIVISIONS): Topology {
     const touching: string[] = [];
     for (const corner of cell.corners) {
       const key = `${corner.x.toFixed(6)},${corner.y.toFixed(6)},${corner.z.toFixed(6)}`;
-      for (const other of vertexMap.get(key) ?? []) {
+      for (const other of bucketList(vertexMap, key)) {
         if (other !== cell.id) {
           touching.push(other);
         }

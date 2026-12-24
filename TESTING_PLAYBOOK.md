@@ -13,6 +13,24 @@ npm run build
 
 Pages CI runs the same two commands on pushes to `main`.
 
+## Coverage
+
+We aim for **100% line coverage** on extractable packages and on host logic we can run in Vitest. The Three.js boot shell is excluded from the gate until browser e2e exists.
+
+```bash
+npm run test:coverage:core   # engine, rank, net, persist at 100%
+npm run test:coverage        # full gate (~95% lines on included host logic)
+```
+
+`happy-dom` supplies `window` and DOM APIs for host tests. `fake-indexeddb` backs IndexedDB persistence tests.
+
+Coverage excludes (see `vitest.config.ts`):
+
+- `src/main.ts`, `src/board.ts`, `src/pieces.ts`, `src/godMoves.ts`, `src/ambience.ts`
+- Type-only modules and the `COPY` catalog in `engine/src/copy/index.ts`
+
+Integration-style security tests: `src/match/__tests__/lanSecurity.integration.test.ts`.
+
 ## Match the change to extra checks
 
 | Area | Also verify |
@@ -34,6 +52,7 @@ Tests live under:
 - `net/src/**/__tests__`
 - `persist/src/**/__tests__`
 - `src/**/__tests__`
+- `scripts/**/__tests__`
 
 LAN session and invite coverage includes `src/match/__tests__/`.
 

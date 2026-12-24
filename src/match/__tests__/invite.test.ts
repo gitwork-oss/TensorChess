@@ -38,4 +38,11 @@ describe("LAN invites", () => {
   it("ignores malformed hash encoding", () => {
     expect(inviteFromLocationHash("#lan=%E0%A4%A")).toBeNull();
   });
+
+  it("rejects invalid invite encoding input", () => {
+    expect(() => encodeLanInvite({ ...offer, kind: "answer" as never })).toThrow(/kind/i);
+    expect(() => inviteLink("", offer.sdp)).toThrow(/page URL/i);
+    expect(inviteFromLocationHash("#lan=")).toBeNull();
+    expect(inviteFromLocationHash("")).toBeNull();
+  });
 });

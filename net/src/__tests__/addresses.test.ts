@@ -24,4 +24,13 @@ describe("LAN join addresses", () => {
     expect(ordered[0]?.iface).toBe("en0");
     expect(ordered[0]?.address).toBe("192.168.1.165");
   });
+
+  it("scores 172.16-172.31 private addresses like other LAN ranges", () => {
+    const classB: LanAddress[] = [
+      { iface: "en1", address: "172.20.0.5", url: "http://172.20.0.5:8787" },
+      { iface: "en1", address: "8.8.8.8", url: "http://8.8.8.8:8787" },
+    ];
+    const ordered = orderLanAddresses(classB, null);
+    expect(ordered[0]?.address).toBe("172.20.0.5");
+  });
 });

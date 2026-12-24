@@ -2,6 +2,25 @@
 
 Versions use `0.MINOR.name`. The name marks the release theme.
 
+## 0.12.coverage — 2026-12-24
+
+Test coverage gates, 233 Vitest cases, and 100% core package coverage.
+
+### Testing
+
+- [`npm run test:coverage:core`](package.json) enforces 100% on `engine/`, `rank/`, `net/`, and `persist/`
+- [`npm run test:coverage`](package.json) gates included host logic at ~95% lines (`happy-dom`, `fake-indexeddb`, `@vitest/coverage-v8`)
+- [`vitest.core.config.ts`](vitest.core.config.ts), [`vitest.engine.config.ts`](vitest.engine.config.ts); security and match integration tests under `src/match/__tests__/`
+
+### Small production seams
+
+- Testable helpers in engine topology/chess paths; injectable LAN address readers in [`scripts/lanAddresses.ts`](scripts/lanAddresses.ts)
+- [`net/src/protocol.ts`](net/src/protocol.ts) exports `historyCommandErrorMessage` for history parse errors
+
+### Docs
+
+- Coverage policy in [`TESTING_PLAYBOOK.md`](TESTING_PLAYBOOK.md)
+
 ## 0.11.harden — 2026-12-24
 
 LAN and WebRTC protocol hardening plus security integration tests.

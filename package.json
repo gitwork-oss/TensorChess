@@ -1,7 +1,7 @@
 {
   "name": "tensorchess",
   "private": true,
-  "version": "0.11.harden",
+  "version": "0.12.coverage",
   "license": "MIT",
   "type": "module",
   "description": "3D chess on a tetrahedron, with an extractable rules engine and Omegabet ranking.",
@@ -15,11 +15,17 @@
     "lan": "vite --config vite.lan.config.ts",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:coverage:core": "vitest run --config vitest.core.config.ts --coverage",
+    "test:coverage:engine": "vitest run --config vitest.engine.config.ts --coverage"
   },
   "devDependencies": {
     "@types/three": "^0.188.0",
     "@types/ws": "^8.18.2",
+    "@vitest/coverage-v8": "^4.1.12",
+    "fake-indexeddb": "^6.2.9",
+    "happy-dom": "^20.0.11",
     "typescript": "~7.1.2",
     "vite": "^8.4.5",
     "vitest": "^4.1.12"
