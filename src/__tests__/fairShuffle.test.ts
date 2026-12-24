@@ -94,13 +94,19 @@ describe("unbiased index", () => {
 
 describe("bag shuffle", () => {
   it("deals a permutation of the catalog before any repeat", async () => {
-    const firstCycle = await sequenceFromSeeds(SERVER_SEED, CLIENT_SEED, PLAYLIST_IDS, 10);
-    expect(firstCycle).toHaveLength(10);
-    expect(new Set(firstCycle).size).toBe(10);
+    const catalogSize = PLAYLIST_IDS.length;
+    const firstCycle = await sequenceFromSeeds(SERVER_SEED, CLIENT_SEED, PLAYLIST_IDS, catalogSize);
+    expect(firstCycle).toHaveLength(catalogSize);
+    expect(new Set(firstCycle).size).toBe(catalogSize);
     expect([...firstCycle].sort()).toEqual([...PLAYLIST_IDS].sort());
-    const secondCycle = await sequenceFromSeeds(SERVER_SEED, CLIENT_SEED, PLAYLIST_IDS, 20);
-    expect(secondCycle.slice(0, 10)).toEqual(firstCycle);
-    expect(new Set(secondCycle.slice(10)).size).toBe(10);
+    const secondCycle = await sequenceFromSeeds(
+      SERVER_SEED,
+      CLIENT_SEED,
+      PLAYLIST_IDS,
+      catalogSize * 2,
+    );
+    expect(secondCycle.slice(0, catalogSize)).toEqual(firstCycle);
+    expect(new Set(secondCycle.slice(catalogSize)).size).toBe(catalogSize);
   });
 
   it("rebuilds the same order from the same seeds", async () => {

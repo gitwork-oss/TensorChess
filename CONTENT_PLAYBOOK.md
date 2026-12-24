@@ -8,9 +8,9 @@ TensorChess source and documentation are under the [MIT License](LICENSE) unless
 
 ## Background music
 
-The lobby plays a 10-track Creative Commons playlist of ancestral and ritual rhythms. Files live under [`public/audio/`](public/audio/). Catalog metadata lives in [`src/playlist.ts`](src/playlist.ts). Credits live in [`public/audio/CREDITS.md`](public/audio/CREDITS.md). The infinity dock shows the track that is playing.
+The lobby plays a 20-track Creative Commons playlist. The first ten tracks are ancestral and ritual rhythms. Ten more tracks match Cosmic Swimmer at 114 BPM. Files live under [`public/audio/`](public/audio/). Catalog metadata lives in [`src/playlist.ts`](src/playlist.ts). Credits live in [`public/audio/CREDITS.md`](public/audio/CREDITS.md). The infinity dock shows the track that is playing.
 
-The next track comes from the hash shuffle in [`src/fairShuffle.ts`](src/fairShuffle.ts). Each browser commits to a seed, then draws without replacement until the bag of 10 is empty.
+The next track comes from the hash shuffle in [`src/fairShuffle.ts`](src/fairShuffle.ts). Each browser commits to a seed, then draws without replacement until the bag of 20 is empty.
 
 **Tendts · Cosmic Swimmer** is not in the playlist. That commercial recording stays out until written redistribution permission is filed. See [`COPYRIGHT_PLAYBOOK.md`](COPYRIGHT_PLAYBOOK.md).
 

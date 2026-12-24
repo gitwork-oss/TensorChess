@@ -2,6 +2,21 @@
 
 Versions use `0.MINOR.name`. The name marks the release theme.
 
+## 0.22.tempo — 2026-12-24
+
+The lobby playlist grows to 20 Creative Commons tracks. Ten new tracks match Cosmic Swimmer at 114 BPM. Cosmic Swimmer stays out until written redistribution permission is filed.
+
+### Music
+
+- Eight more Kevin MacLeod tracks from incompetech ship at 114 BPM: Level Up, Night in Venice, Expeditionary, Devastation and Revenge, Street Party, New Friendly, Adventure Meme, and Umbrella Pants
+- Sitario by Drake Stafford and Cyberia by JMHBM ship from Free Music Archive under CC BY 4.0
+- The hash shuffle bag now plays each of the 20 tracks before any repeat
+- Dock credit follows the current artist and title
+
+### Docs
+
+- [`COPYRIGHT_PLAYBOOK.md`](COPYRIGHT_PLAYBOOK.md) and [`public/audio/CREDITS.md`](public/audio/CREDITS.md) record the new sources and credits
+
 ## 0.21.playlist — 2026-12-24
 
 The lobby plays a 10-track Creative Commons playlist. Each finished track advances by a committed hash shuffle. Cosmic Swimmer stays out until written redistribution permission is filed.

@@ -27,7 +27,7 @@ Do not restore [`public/audio/tendts-cosmic-swimmer.mp3`](public/audio/tendts-co
 
 ## Current lobby music
 
-The lobby playlist uses Kevin MacLeod tracks from [incompetech](https://incompetech.com/music/royalty-free/). Those files are licensed under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/).
+The lobby playlist uses Kevin MacLeod tracks from [incompetech](https://incompetech.com/music/royalty-free/) and two 114 BPM tracks from [Free Music Archive](https://freemusicarchive.org/): Sitario by Drake Stafford and Cyberia by JMHBM. Those files are licensed under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 CC BY 4.0 lets you share and adapt the tracks if you:
 
@@ -35,7 +35,7 @@ CC BY 4.0 lets you share and adapt the tracks if you:
 - link the license
 - say if you changed the file
 
-The shipped MP3s are unmodified copies of the official incompetech files. Catalog metadata lives in [`src/playlist.ts`](src/playlist.ts). The dock credit follows the track that is playing.
+The shipped MP3s are unmodified copies of the official source files. Catalog metadata lives in [`src/playlist.ts`](src/playlist.ts). The dock credit follows the track that is playing.
 
 ## Adding a track
 
