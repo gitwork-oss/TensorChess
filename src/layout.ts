@@ -27,3 +27,7 @@ export function cameraDistanceForViewport(width: number, height: number): number
   }
   return height > width ? COMPACT_PORTRAIT_CAMERA_DISTANCE : COMPACT_LANDSCAPE_CAMERA_DISTANCE;
 }
+
+export function isMatchEndedPlay(view: string, phase: string | null | undefined): boolean {
+  return view === "play" && phase === "ended";
+}

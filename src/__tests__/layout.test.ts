@@ -5,6 +5,7 @@ import {
   DESKTOP_CAMERA_DISTANCE,
   cameraDistanceForViewport,
   isCompactViewport,
+  isMatchEndedPlay,
   playHint,
 } from "../layout.ts";
 
@@ -33,6 +34,19 @@ describe("play hints", () => {
     expect(playHint(false, false)).toMatch(/Click a piece/);
     expect(playHint(false, false)).toMatch(/Scroll to zoom/);
     expect(playHint(false, true)).toMatch(/Scroll to zoom/);
+  });
+});
+
+describe("ended match play", () => {
+  it("is true only while a contest is on the board and finished", () => {
+    expect(isMatchEndedPlay("play", "ended")).toBe(true);
+    expect(isMatchEndedPlay("play", "chess")).toBe(false);
+    expect(isMatchEndedPlay("play", "buy")).toBe(false);
+    expect(isMatchEndedPlay("play", "twist")).toBe(false);
+    expect(isMatchEndedPlay("lobby", "ended")).toBe(false);
+    expect(isMatchEndedPlay("waiting", "ended")).toBe(false);
+    expect(isMatchEndedPlay("play", null)).toBe(false);
+    expect(isMatchEndedPlay("play", undefined)).toBe(false);
   });
 });
 

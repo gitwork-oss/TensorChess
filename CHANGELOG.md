@@ -2,6 +2,20 @@
 
 Versions use `0.MINOR.name`. The name marks the release theme.
 
+## 0.13.return — 2026-12-24
+
+After a contest ends, Return to lobby stays visible on compact screens.
+
+### HUD
+
+- Compact collapsed HUD shows a primary **Return to lobby** button when the match is over
+- Expanding the HUD keeps that button above match details
+- Desktop ended contests use the same primary styling
+
+### Docs
+
+- Post-match compact HUD check in [`TESTING_PLAYBOOK.md`](TESTING_PLAYBOOK.md)
+
 ## 0.12.coverage — 2026-12-24
 
 Test coverage gates, 233 Vitest cases, and 100% core package coverage.

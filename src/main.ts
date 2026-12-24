@@ -46,6 +46,7 @@ import { bootAmbience, mountAmbience, refreshAmbienceCopy } from "./ambience.ts"
 import {
   cameraDistanceForViewport,
   isCompactViewport,
+  isMatchEndedPlay,
   playHint,
 } from "./layout.ts";
 import {
@@ -780,6 +781,7 @@ function renderHud(): void {
   app.classList.toggle("is-lobby", snapshot.view === "lobby" || snapshot.view === "waiting");
   sanctuaryReturn.hidden = !sanctuaryReturnVisible(snapshot.view, sanctuaryOpen);
   app.classList.toggle("is-play", snapshot.view === "play");
+  app.classList.toggle("is-match-ended", isMatchEndedPlay(snapshot.view, game?.phase));
   hud.classList.toggle("is-open", hudOpen || !compact);
   hudToggle.hidden = !compact;
   hudToggle.setAttribute("aria-expanded", hudOpen || !compact ? "true" : "false");
