@@ -6,7 +6,9 @@ import {
   cameraDistanceForViewport,
   isCompactViewport,
   isMatchEndedPlay,
+  ORACLE_GODS_SCROLL,
   playHint,
+  scrollOracleGodsIntoView,
 } from "../layout.ts";
 
 describe("compact viewport", () => {
@@ -47,6 +49,37 @@ describe("ended match play", () => {
     expect(isMatchEndedPlay("waiting", "ended")).toBe(false);
     expect(isMatchEndedPlay("play", null)).toBe(false);
     expect(isMatchEndedPlay("play", undefined)).toBe(false);
+  });
+});
+
+describe("oracle picker scroll", () => {
+  it("scrolls the gods into view on compact screens", () => {
+    const calls: ScrollIntoViewOptions[] = [];
+    scrollOracleGodsIntoView(
+      {
+        scrollIntoView(options) {
+          if (!options) {
+            throw new Error("oracle scroll requires options");
+          }
+          calls.push(options);
+        },
+      },
+      true,
+    );
+    expect(calls).toEqual([ORACLE_GODS_SCROLL]);
+  });
+
+  it("leaves desktop lobby scroll unchanged", () => {
+    let called = false;
+    scrollOracleGodsIntoView(
+      {
+        scrollIntoView() {
+          called = true;
+        },
+      },
+      false,
+    );
+    expect(called).toBe(false);
   });
 });
 

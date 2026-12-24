@@ -48,6 +48,7 @@ import {
   isCompactViewport,
   isMatchEndedPlay,
   playHint,
+  scrollOracleGodsIntoView,
 } from "./layout.ts";
 import {
   FACE_GODS,
@@ -1397,6 +1398,10 @@ lanGuestCancel.addEventListener("click", () => {
 });
 startSim.addEventListener("click", () => {
   oraclePicker.hidden = false;
+  const compact = isCompactViewport(window.innerWidth, window.innerHeight);
+  window.requestAnimationFrame(() => {
+    scrollOracleGodsIntoView(oracleGods, compact);
+  });
 });
 oracleCancel.addEventListener("click", () => {
   oraclePicker.hidden = true;

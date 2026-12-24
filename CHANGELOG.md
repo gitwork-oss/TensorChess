@@ -2,6 +2,19 @@
 
 Versions use `0.MINOR.name`. The name marks the release theme.
 
+## 0.14.seek — 2026-12-24
+
+On compact screens, Consult the oracle scrolls the four gods into view.
+
+### Lobby
+
+- Compact lobby autoscrolls to Ares, Aphrodite, Athena, and Zeus after **Consult the oracle**
+- Desktop lobby scroll stays unchanged
+
+### Docs
+
+- Compact oracle scroll check in [`TESTING_PLAYBOOK.md`](TESTING_PLAYBOOK.md)
+
 ## 0.13.return — 2026-12-24
 
 After a contest ends, Return to lobby stays visible on compact screens.

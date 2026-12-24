@@ -31,3 +31,18 @@ export function cameraDistanceForViewport(width: number, height: number): number
 export function isMatchEndedPlay(view: string, phase: string | null | undefined): boolean {
   return view === "play" && phase === "ended";
 }
+
+export const ORACLE_GODS_SCROLL: ScrollIntoViewOptions = {
+  behavior: "smooth",
+  block: "start",
+};
+
+export function scrollOracleGodsIntoView(
+  target: { scrollIntoView(options?: ScrollIntoViewOptions): void },
+  compact: boolean,
+): void {
+  if (!compact) {
+    return;
+  }
+  target.scrollIntoView(ORACLE_GODS_SCROLL);
+}

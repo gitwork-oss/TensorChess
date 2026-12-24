@@ -539,6 +539,7 @@ body,
   flex-direction: column;
   gap: 10px;
   margin: 0 0 14px;
+  scroll-margin-top: 52px;
 }
 
 .oracle-picker[hidden] {
