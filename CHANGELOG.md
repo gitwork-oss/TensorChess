@@ -2,6 +2,16 @@
 
 Versions use `0.MINOR.name`. The name marks the release theme.
 
+## 0.20.shade — 2026-12-24
+
+VS CPU and Consult the oracle keep the darker shade while their pickers stay open.
+
+### Lobby
+
+- Clicking **VS CPU** leaves that button on the darker shade until the seat picker closes
+- **Consult the oracle** uses the same selected shade while the god picker is open
+- Cancel, Escape, and starting a contest restore the rest fill
+
 ## 0.19.watch — 2026-12-24
 
 VS CPU is a watchable contest. Pieces slide, the camera follows the play, and after a turn the stage tilts so the next army is in view.

@@ -51,6 +51,7 @@ import {
 import { LanMatchSession } from "./match/lanSession.ts";
 import { bootAmbience, mountAmbience, refreshAmbienceCopy } from "./ambience.ts";
 import { bindButtonPress } from "./buttonPress.ts";
+import { syncLobbyChoiceButton } from "./lobbyChoice.ts";
 import {
   cameraDistanceForViewport,
   isCompactViewport,
@@ -1123,6 +1124,8 @@ function renderHud(): void {
   lanWaiting.hidden = !waitingLan;
   startSim.hidden = waitingLan;
   startCpu.hidden = waitingLan;
+  syncLobbyChoiceButton(startSim, !oraclePicker.hidden);
+  syncLobbyChoiceButton(startCpu, !cpuPicker.hidden);
   lanEntry.hidden = lanSetupIntent !== "idle";
   lanSetup.hidden = lanSetupIntent === "idle";
   lanSetupConfirm.textContent =
@@ -1531,6 +1534,7 @@ function renderOraclePicker(): void {
       oracleRecasts = 0;
       oracleHandledMatchId = null;
       clearOracleRecast();
+      paint();
       void session?.startSimulation(god.face);
     });
     oracleGods.append(button);
@@ -1594,6 +1598,12 @@ window.addEventListener("keydown", (event) => {
   }
   if (!oraclePicker.hidden) {
     oraclePicker.hidden = true;
+    paint();
+    return;
+  }
+  if (!cpuPicker.hidden) {
+    cpuPicker.hidden = true;
+    paint();
     return;
   }
   leaveSanctuaryPrecinct();
@@ -1835,6 +1845,7 @@ startSim.addEventListener("click", () => {
 });
 oracleCancel.addEventListener("click", () => {
   oraclePicker.hidden = true;
+  paint();
 });
 startCpu.addEventListener("click", () => {
   lanSetupIntent = "idle";
@@ -1844,13 +1855,16 @@ startCpu.addEventListener("click", () => {
 });
 cpuCancel.addEventListener("click", () => {
   cpuPicker.hidden = true;
+  paint();
 });
 cpuWhite.addEventListener("click", () => {
   cpuPicker.hidden = true;
+  paint();
   void session?.startCpu("white");
 });
 cpuBlack.addEventListener("click", () => {
   cpuPicker.hidden = true;
+  paint();
   void session?.startCpu("black");
 });
 simToggle.addEventListener("click", () => {

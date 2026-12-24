@@ -389,6 +389,7 @@ body,
 .actions button.is-pressed,
 .hud-lobby.is-pressed,
 .overlay-card button.is-pressed,
+.overlay-card button.is-selected,
 .saved-match button.is-pressed,
 .sanctuary-return.is-pressed,
 .sanctuary-exit.is-pressed {
