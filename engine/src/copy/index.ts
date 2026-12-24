@@ -35,7 +35,7 @@ export const COPY = {
     lanJoinConfirm: "Join contest",
     lanSetupBack: "Back",
     oracleTitle: "Which god should the oracle enthrone?",
-    oracleCancel: "Return to the contest",
+    oracleCancel: "Cancel",
     leaveSanctuary: "Leave the sanctuary",
     enterSanctuary: "Enter the sanctuary",
     hostLan: "Host a LAN contest",

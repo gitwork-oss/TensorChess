@@ -2,6 +2,31 @@
 
 Versions use `0.MINOR.name`. The name marks the release theme.
 
+## 0.16.guide — 2026-12-24
+
+The top bar opens a How it works dialog that explains host color, two-tap moves, and the three turn phases.
+
+### Guide
+
+- Desktop **How it works** sits in the top bar next to Ko-fi and GitHub
+- Compact screens use an info icon so language, How it works, and Ko-fi/GitHub stay on screen
+- The dialog covers host takes white, two taps to move, chess then tribute then Atlas, LIFE favor, and oracle versus LAN
+- Escape, Close, and the backdrop dismiss the dialog
+- How it works copy is in English, French, Spanish, Chinese, Russian, Polish, and Greek
+
+### Lobby and layout
+
+- Desktop Consult is full width, with Host and Join side by side like the compact lobby
+- Tablet portrait uses the compact HUD and pinch copy
+- Compact language, How it works, Ko-fi, and GitHub stay tappable, including 44px targets
+- Lobby music stays tappable above the sanctuary overlay
+- Landscape lobby keeps Consult, Host, and Join visible
+- Oracle cancel is **Cancel**, and reduced motion skips smooth god scroll and music-ball motion
+
+### Docs
+
+- How it works, compact header, and desktop lobby alignment checks in [`TESTING_PLAYBOOK.md`](TESTING_PLAYBOOK.md)
+
 ## 0.15.lobby — 2026-12-24
 
 The sanctuary puts Consult the oracle first and asks for a LAN name only when hosting or joining.

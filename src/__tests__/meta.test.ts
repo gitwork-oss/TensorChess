@@ -10,6 +10,13 @@ describe("document meta", () => {
     expect(html).toContain("https://github.com/gitwork-oss/TensorChess");
   });
 
+  it("opens How it works from the top bar", () => {
+    expect(html).toContain('id="how-link"');
+    expect(html).toContain('id="how-icon"');
+    expect(html).toContain('id="how-it-works"');
+    expect(html).toContain("How it works");
+  });
+
   it("uses the seal as favicon and Open Graph image", () => {
     expect(html).toContain('rel="icon" href="/favicon.ico"');
     expect(html).toContain('rel="apple-touch-icon" href="/apple-touch-icon.png"');

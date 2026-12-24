@@ -95,6 +95,13 @@ import {
   t,
   type AppLocale,
 } from "./i18n/index.ts";
+import {
+  howItWorksCopyFrom,
+  isHowItWorksOpen,
+  paintHowItWorks,
+  setHowItWorksOpen,
+  type HowItWorksNodes,
+} from "./howItWorks.ts";
 
 bootLocale(localStorage);
 bootAmbience();
@@ -172,6 +179,34 @@ const savedMatchesEl = document.querySelector<HTMLDivElement>("#saved-matches");
 const lobbyReturnEl = document.querySelector<HTMLButtonElement>("#lobby-return");
 const simToggleEl = document.querySelector<HTMLButtonElement>("#sim-toggle");
 const languageSwitcherEl = document.querySelector<HTMLElement>("#language-switcher");
+const howLinkEl = document.querySelector<HTMLButtonElement>("#how-link");
+const howIconEl = document.querySelector<HTMLButtonElement>("#how-icon");
+const howRootEl = document.querySelector<HTMLElement>("#how-it-works");
+const howCloseEl = document.querySelector<HTMLButtonElement>("#how-close");
+const howCardEl = document.querySelector<HTMLElement>("#how-it-works .how-card");
+const howKickerEl = document.querySelector<HTMLElement>("#how-kicker");
+const howTitleEl = document.querySelector<HTMLElement>("#how-title");
+const howLedeEl = document.querySelector<HTMLElement>("#how-lede");
+const howLaw1KickerEl = document.querySelector<HTMLElement>("#how-law1-kicker");
+const howLaw1LeadEl = document.querySelector<HTMLElement>("#how-law1-lead");
+const howLaw1BodyEl = document.querySelector<HTMLElement>("#how-law1-body");
+const howLaw2KickerEl = document.querySelector<HTMLElement>("#how-law2-kicker");
+const howLaw2LeadEl = document.querySelector<HTMLElement>("#how-law2-lead");
+const howLaw2BodyEl = document.querySelector<HTMLElement>("#how-law2-body");
+const howLaw3KickerEl = document.querySelector<HTMLElement>("#how-law3-kicker");
+const howLaw3LeadEl = document.querySelector<HTMLElement>("#how-law3-lead");
+const howLaw3BodyEl = document.querySelector<HTMLElement>("#how-law3-body");
+const howPlayTitleEl = document.querySelector<HTMLElement>("#how-play-title");
+const howPlayBodyEl = document.querySelector<HTMLElement>("#how-play-body");
+const howTurnTitleEl = document.querySelector<HTMLElement>("#how-turn-title");
+const howTurnChessEl = document.querySelector<HTMLElement>("#how-turn-chess");
+const howTurnBuyEl = document.querySelector<HTMLElement>("#how-turn-buy");
+const howTurnTwistEl = document.querySelector<HTMLElement>("#how-turn-twist");
+const howWinTitleEl = document.querySelector<HTMLElement>("#how-win-title");
+const howWinBodyEl = document.querySelector<HTMLElement>("#how-win-body");
+const howModesTitleEl = document.querySelector<HTMLElement>("#how-modes-title");
+const howOracleBodyEl = document.querySelector<HTMLElement>("#how-oracle-body");
+const howLanBodyEl = document.querySelector<HTMLElement>("#how-lan-body");
 const kofiLinkEl = document.querySelector<HTMLAnchorElement>("#kofi-link");
 const githubLinkEl = document.querySelector<HTMLAnchorElement>("#github-link");
 const lobbyEyebrowEl = document.querySelector<HTMLElement>("#lobby-eyebrow");
@@ -257,6 +292,34 @@ if (
   !lobbyReturnEl ||
   !simToggleEl ||
   !languageSwitcherEl ||
+  !howLinkEl ||
+  !howIconEl ||
+  !howRootEl ||
+  !howCloseEl ||
+  !howCardEl ||
+  !howKickerEl ||
+  !howTitleEl ||
+  !howLedeEl ||
+  !howLaw1KickerEl ||
+  !howLaw1LeadEl ||
+  !howLaw1BodyEl ||
+  !howLaw2KickerEl ||
+  !howLaw2LeadEl ||
+  !howLaw2BodyEl ||
+  !howLaw3KickerEl ||
+  !howLaw3LeadEl ||
+  !howLaw3BodyEl ||
+  !howPlayTitleEl ||
+  !howPlayBodyEl ||
+  !howTurnTitleEl ||
+  !howTurnChessEl ||
+  !howTurnBuyEl ||
+  !howTurnTwistEl ||
+  !howWinTitleEl ||
+  !howWinBodyEl ||
+  !howModesTitleEl ||
+  !howOracleBodyEl ||
+  !howLanBodyEl ||
   !kofiLinkEl ||
   !githubLinkEl ||
   !lobbyEyebrowEl ||
@@ -344,6 +407,33 @@ const savedMatches = savedMatchesEl;
 const lobbyReturn = lobbyReturnEl;
 const simToggle = simToggleEl;
 const languageSwitcher = languageSwitcherEl;
+const howLink = howLinkEl;
+const howIcon = howIconEl;
+const howRoot = howRootEl;
+const howClose = howCloseEl;
+const howCard = howCardEl;
+const howNodes: HowItWorksNodes = {
+  root: howRoot,
+  openers: [howLink, howIcon],
+  closer: howClose,
+  kicker: howKickerEl,
+  title: howTitleEl,
+  lede: howLedeEl,
+  lawKickers: [howLaw1KickerEl, howLaw2KickerEl, howLaw3KickerEl],
+  lawLeads: [howLaw1LeadEl, howLaw2LeadEl, howLaw3LeadEl],
+  lawBodies: [howLaw1BodyEl, howLaw2BodyEl, howLaw3BodyEl],
+  playTitle: howPlayTitleEl,
+  playBody: howPlayBodyEl,
+  turnTitle: howTurnTitleEl,
+  turnChess: howTurnChessEl,
+  turnBuy: howTurnBuyEl,
+  turnTwist: howTurnTwistEl,
+  winTitle: howWinTitleEl,
+  winBody: howWinBodyEl,
+  modesTitle: howModesTitleEl,
+  oracleBody: howOracleBodyEl,
+  lanBody: howLanBodyEl,
+};
 const kofiLink = kofiLinkEl;
 const githubLink = githubLinkEl;
 const lobbyEyebrow = lobbyEyebrowEl;
@@ -502,6 +592,20 @@ function isSimulation(): boolean {
   return snapshot.match?.mode === "simulation";
 }
 
+function coarsePointer(): boolean {
+  if (typeof window.matchMedia !== "function") {
+    throw new Error("matchMedia is required");
+  }
+  return window.matchMedia("(pointer: coarse)").matches;
+}
+
+function prefersReducedMotion(): boolean {
+  if (typeof window.matchMedia !== "function") {
+    throw new Error("matchMedia is required");
+  }
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
 function canAct(): boolean {
   return canControlSeat({
     view: snapshot.view,
@@ -575,6 +679,7 @@ function paintStaticCopy(previousLocale: AppLocale = currentLocale()): void {
   githubLink.setAttribute("aria-label", t("meta.github"));
   githubLink.title = t("meta.githubTitle");
   languageSwitcher.setAttribute("aria-label", t("language.label"));
+  paintHowItWorks(howNodes, howItWorksCopyFrom((key) => t(key)));
   lobbyEyebrow.textContent = t("lobby.eyebrow");
   lobbyBlurb.textContent = t("lobby.blurb");
   lobbySaved.textContent = t("lobby.saved");
@@ -795,7 +900,7 @@ function maybePlayGodMove(): void {
 function renderHud(): void {
   const game = currentGame();
   const compact = isCompactViewport(window.innerWidth, window.innerHeight);
-  hint.textContent = playHint(compact, isSimulation());
+  hint.textContent = playHint(compact, isSimulation(), coarsePointer());
   const overlayOpen = lobbyOverlayOpen(snapshot.view, sanctuaryOpen);
   lobby.classList.toggle("hidden", !overlayOpen);
   app.classList.toggle("is-lobby", snapshot.view === "lobby" || snapshot.view === "waiting");
@@ -1216,8 +1321,35 @@ leaveSanctuary.addEventListener("click", () => {
 sanctuaryReturn.addEventListener("click", () => {
   enterSanctuary();
 });
+function openHowItWorks(): void {
+  setHowItWorksOpen(howRoot, true);
+  howCard.focus();
+}
+
+function closeHowItWorks(): void {
+  setHowItWorksOpen(howRoot, false);
+}
+
+howLink.addEventListener("click", () => {
+  openHowItWorks();
+});
+howIcon.addEventListener("click", () => {
+  openHowItWorks();
+});
+howClose.addEventListener("click", () => {
+  closeHowItWorks();
+});
+howRoot.addEventListener("click", (event) => {
+  if (event.target === howRoot) {
+    closeHowItWorks();
+  }
+});
 window.addEventListener("keydown", (event) => {
   if (event.key !== "Escape") {
+    return;
+  }
+  if (isHowItWorksOpen(howRoot)) {
+    closeHowItWorks();
     return;
   }
   if (snapshot.view !== "lobby" || !sanctuaryOpen) {
@@ -1460,7 +1592,7 @@ startSim.addEventListener("click", () => {
   paint();
   const compact = isCompactViewport(window.innerWidth, window.innerHeight);
   window.requestAnimationFrame(() => {
-    scrollOracleGodsIntoView(oracleGods, compact);
+    scrollOracleGodsIntoView(oracleGods, compact, prefersReducedMotion());
   });
 });
 oracleCancel.addEventListener("click", () => {

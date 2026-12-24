@@ -216,16 +216,24 @@ export function mountAmbience(
     ctx.globalAlpha = 1;
   }
 
+  function reduceMotion(): boolean {
+    if (typeof window.matchMedia !== "function") {
+      throw new Error("matchMedia is required");
+    }
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
   function paint(): void {
     ctx.clearRect(0, 0, WIDTH, HEIGHT);
     const time = audio.currentTime;
-    const pulse = playing ? beatPulse(time) : 0;
+    const motion = !reduceMotion();
+    const pulse = playing && motion ? beatPulse(time) : 0;
     const rhythm = pulse;
-    const breath = playing ? 1 + 0.035 * rhythm : 1;
+    const breath = playing && motion ? 1 + 0.035 * rhythm : 1;
     const scale = 52 * breath;
     drawCurve(scale);
 
-    if (playing) {
+    if (playing && motion) {
       const theta = infinityThetaAt(time);
       button.dataset.theta = theta.toFixed(3);
       button.dataset.beat = pulse.toFixed(3);
@@ -264,6 +272,21 @@ export function mountAmbience(
       );
       ctx.fill();
       ctx.shadowBlur = 0;
+    } else if (playing) {
+      trail.length = 0;
+      button.dataset.theta = "0";
+      button.dataset.beat = "0";
+      const point = infinityPoint(0);
+      ctx.fillStyle = "#2dd4bf";
+      ctx.beginPath();
+      ctx.arc(
+        WIDTH / 2 + point.x * scale,
+        HEIGHT / 2 - point.y * scale * 1.7,
+        3.8,
+        0,
+        Math.PI * 2,
+      );
+      ctx.fill();
     } else {
       trail.length = 0;
       button.dataset.theta = "0";

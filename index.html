@@ -92,6 +92,14 @@
         <h1>TensorChess</h1>
         <div class="topbar-end">
         <nav id="language-switcher" class="language-switcher" aria-label="Language"></nav>
+        <button id="how-link" class="how-link" type="button">How it works</button>
+        <button id="how-icon" class="icon-btn how-icon" type="button" aria-label="How it works" title="How it works">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 11v6"></path>
+            <circle cx="12" cy="8" r="0.8" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </button>
         <a
           id="kofi-link"
           class="icon-btn"
@@ -122,7 +130,7 @@
         </a>
         </div>
       </header>
-      <p id="omen" class="omen" hidden></p>
+      <p id="omen" class="omen" hidden aria-live="polite"></p>
       <aside class="hud" id="hud">
         <div class="hud-bar">
           <p id="phase">Contest of Ares: move or capture</p>
@@ -212,7 +220,7 @@
               <button id="lan-copy-answer" type="button">Copy answer</button>
               <button id="lan-guest-cancel" type="button">Cancel LAN contest</button>
             </div>
-            <p id="lan-note" class="lan-note" hidden></p>
+            <p id="lan-note" class="lan-note" hidden aria-live="polite"></p>
           </div>
           <div id="lan-waiting" class="lan-waiting" hidden>
             <p id="lan-room"></p>
@@ -245,6 +253,44 @@
       <button id="sanctuary-return" class="sanctuary-return" type="button" hidden>
         Enter the sanctuary
       </button>
+      <section id="how-it-works" class="how-overlay" hidden>
+        <div class="how-card" role="dialog" aria-modal="true" aria-labelledby="how-title" tabindex="-1">
+          <button id="how-close" class="how-close" type="button" aria-label="Close" title="Close">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18"></path>
+            </svg>
+          </button>
+          <p class="how-kicker" id="how-kicker">HOW THE CONTEST WORKS</p>
+          <h2 id="how-title">Four faces. Two champions.</h2>
+          <p id="how-lede">TensorChess is chess on a tetrahedron. Tap a piece, then a legal cell. Raise temples, turn a vertex, and chase divine favor.</p>
+          <div class="how-law">
+            <p class="how-law-kicker" id="how-law1-kicker">THE HOST TAKES WHITE</p>
+            <p class="how-law-lead" id="how-law1-lead">Ivory moves first.</p>
+            <p class="how-law-body" id="how-law1-body">The champion who opens a LAN contest plays the ivory army. The guest plays the dark army.</p>
+          </div>
+          <div class="how-law">
+            <p class="how-law-kicker" id="how-law2-kicker">TAP, THEN LAND</p>
+            <p class="how-law-lead" id="how-law2-lead">A move is two taps.</p>
+            <p class="how-law-body" id="how-law2-body">Tap one of your pieces. Legal cells glow blue. Tap a blue cell to move or capture.</p>
+          </div>
+          <div class="how-law">
+            <p class="how-law-kicker" id="how-law3-kicker">THREE BEATS A TURN</p>
+            <p class="how-law-lead" id="how-law3-lead">Chess, tribute, then Atlas.</p>
+            <p class="how-law-body" id="how-law3-body">After the contest, you may consecrate the landing cell. Then you may turn one vertex.</p>
+          </div>
+          <p class="how-section" id="how-play-title">READ THE BOARD</p>
+          <p id="how-play-body">Ares, Aphrodite, Athena, and Zeus hold the four faces. Drag to rotate. Pinch or scroll to zoom.</p>
+          <p class="how-section" id="how-turn-title">THE THREE PHASES</p>
+          <p id="how-turn-chess">Chess: move or capture on the triangle graph, including across shared edges.</p>
+          <p id="how-turn-buy">Temple tribute: buy the cell you landed on, or skip.</p>
+          <p id="how-turn-twist">Atlas turn: rotate a vertex, or hold the world.</p>
+          <p class="how-section" id="how-win-title">DIVINE FAVOR</p>
+          <p id="how-win-body">The HUD favor bars are the LIFE score. After the turn limit, the higher score takes the laurels.</p>
+          <p class="how-section" id="how-modes-title">TWO WAYS IN</p>
+          <p id="how-oracle-body">Consult the oracle to watch Oracle against Shade. Pick a god if you want the oracle to seek that face.</p>
+          <p id="how-lan-body">Host a LAN contest to play white. Join to play black. On this page, the host keeps the tab open and swaps an invite.</p>
+        </div>
+      </section>
       <div class="infinity-dock">
         <button id="infinity" class="infinity" type="button" aria-pressed="false" aria-label="Play Tendts Cosmic Swimmer">
           <canvas id="infinity-curve"></canvas>

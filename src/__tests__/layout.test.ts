@@ -7,6 +7,7 @@ import {
   isCompactViewport,
   isMatchEndedPlay,
   ORACLE_GODS_SCROLL,
+  ORACLE_GODS_SCROLL_REDUCED,
   playHint,
   scrollOracleGodsIntoView,
 } from "../layout.ts";
@@ -17,6 +18,14 @@ describe("compact viewport", () => {
     expect(isCompactViewport(844, 390)).toBe(true);
     expect(isCompactViewport(1280, 800)).toBe(false);
     expect(isCompactViewport(756, 470)).toBe(true);
+  });
+
+  it("treats tablet portrait as compact and keeps tablet landscape on desktop chrome", () => {
+    expect(isCompactViewport(768, 1024)).toBe(true);
+    expect(isCompactViewport(820, 1180)).toBe(true);
+    expect(isCompactViewport(1024, 1366)).toBe(true);
+    expect(isCompactViewport(1024, 768)).toBe(false);
+    expect(isCompactViewport(1180, 820)).toBe(false);
   });
 
   it("rejects invalid viewport sizes", () => {
@@ -36,6 +45,12 @@ describe("play hints", () => {
     expect(playHint(false, false)).toMatch(/Click a piece/);
     expect(playHint(false, false)).toMatch(/Scroll to zoom/);
     expect(playHint(false, true)).toMatch(/Scroll to zoom/);
+  });
+
+  it("uses tap and pinch copy on coarse pointers even when the viewport is wide", () => {
+    expect(playHint(false, false, true)).toMatch(/Tap a piece/);
+    expect(playHint(false, false, true)).toMatch(/Pinch to zoom/);
+    expect(playHint(false, true, true)).toMatch(/Pinch to zoom/);
   });
 });
 
@@ -69,6 +84,23 @@ describe("oracle picker scroll", () => {
     expect(calls).toEqual([ORACLE_GODS_SCROLL]);
   });
 
+  it("skips smooth scrolling when reduced motion is requested", () => {
+    const calls: ScrollIntoViewOptions[] = [];
+    scrollOracleGodsIntoView(
+      {
+        scrollIntoView(options) {
+          if (!options) {
+            throw new Error("oracle scroll requires options");
+          }
+          calls.push(options);
+        },
+      },
+      true,
+      true,
+    );
+    expect(calls).toEqual([ORACLE_GODS_SCROLL_REDUCED]);
+  });
+
   it("leaves desktop lobby scroll unchanged", () => {
     let called = false;
     scrollOracleGodsIntoView(
@@ -86,8 +118,10 @@ describe("oracle picker scroll", () => {
 describe("camera distance", () => {
   it("pulls the tetrahedron back on compact portrait screens", () => {
     expect(cameraDistanceForViewport(390, 844)).toBe(COMPACT_PORTRAIT_CAMERA_DISTANCE);
+    expect(cameraDistanceForViewport(768, 1024)).toBe(COMPACT_PORTRAIT_CAMERA_DISTANCE);
     expect(cameraDistanceForViewport(844, 390)).toBe(COMPACT_LANDSCAPE_CAMERA_DISTANCE);
     expect(cameraDistanceForViewport(1280, 800)).toBe(DESKTOP_CAMERA_DISTANCE);
+    expect(cameraDistanceForViewport(1024, 768)).toBe(DESKTOP_CAMERA_DISTANCE);
     expect(DESKTOP_CAMERA_DISTANCE).toBeLessThan(COMPACT_LANDSCAPE_CAMERA_DISTANCE);
   });
 });
