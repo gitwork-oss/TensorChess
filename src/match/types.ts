@@ -1,6 +1,6 @@
 import type { Command, GameState, PlayerId } from "../../engine/src/index.ts";
 
-export type MatchMode = "simulation" | "lan";
+export type MatchMode = "simulation" | "lan" | "cpu";
 export type SessionView = "lobby" | "play" | "waiting";
 
 export type LanPresence = {
@@ -21,6 +21,7 @@ export type LocalMatch = {
   createdAt: number;
   updatedAt: number;
   preferredFace?: number;
+  humanSeat?: PlayerId;
 };
 
 export type SessionSnapshot = {

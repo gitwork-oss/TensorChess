@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { apply, createGame, legalCommands } from "../../../engine/src/index.ts";
+import {
+  apply,
+  createGame,
+  legalCommands,
+  legalMovesFor,
+} from "../../../engine/src/index.ts";
+import { ContestPolicy, contestScore } from "../contestPolicy.ts";
 import { GodFavorPolicy, GreedyScorePolicy, godFavorScore } from "../policy.ts";
 
 function playUntilFaceChoice(face: number) {
@@ -69,5 +75,49 @@ describe("GodFavorPolicy", () => {
 
   it("rejects an unknown preferred face", () => {
     expect(() => new GodFavorPolicy(4)).toThrow(/unknown tetrahedron face/);
+  });
+});
+
+describe("ContestPolicy", () => {
+  it("chooses a legal opening command", () => {
+    const state = createGame();
+    const commands = legalCommands(state);
+    const choice = new ContestPolicy(() => 0).choose(state, commands);
+    expect(commands).toContainEqual(choice);
+    expect(() => apply(state, choice)).not.toThrow();
+  });
+
+  it("scores a LIFE lead above an even material position", () => {
+    const even = createGame();
+    const ahead = structuredClone(even);
+    ahead.scores.white += 2;
+    expect(contestScore(ahead, "white")).toBeGreaterThan(contestScore(even, "white"));
+  });
+
+  it("takes an available hanging capture", () => {
+    const state = createGame();
+    const pawn = state.pieces.find((piece) => piece.owner === "white" && piece.kind === "pawn");
+    if (!pawn) {
+      throw new Error("missing white pawn");
+    }
+    const dest = legalMovesFor(state, pawn)[0];
+    if (!dest) {
+      throw new Error("missing pawn landing");
+    }
+    const victim = state.pieces.find((piece) => piece.owner === "black" && piece.kind === "pawn");
+    if (!victim) {
+      throw new Error("missing black pawn");
+    }
+    victim.cell = dest;
+    const commands = legalCommands(state);
+    const choice = new ContestPolicy(() => 0).choose(state, commands);
+    expect(choice.type).toBe("MovePiece");
+    if (choice.type !== "MovePiece") {
+      throw new Error("expected a capture");
+    }
+    const taken = state.pieces.find(
+      (piece) => piece.cell.face === choice.to.face && piece.cell.index === choice.to.index,
+    );
+    expect(taken?.owner).toBe("black");
   });
 });

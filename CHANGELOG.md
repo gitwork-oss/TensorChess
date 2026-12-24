@@ -2,6 +2,28 @@
 
 Versions use `0.MINOR.name`. The name marks the release theme.
 
+## 0.18.cpu — 2026-12-24
+
+The lobby adds VS CPU beside Consult the oracle. The player picks Olympian or Hades, then faces a contest policy that scores LIFE first. Held buttons take a darker shade.
+
+### Play
+
+- **VS CPU** sits to the right of **Consult the oracle**
+- The seat picker asks which army to lead, then starts a local contest against the computer
+- The human acts only on the chosen seat; the computer plays the other seat
+- CPU contests save and resume on this device
+- How it works and all seven catalogs mention VS CPU
+
+### Buttons
+
+- A held button takes a darker shade
+- Press state clears on release, slide-off, cancel, or window blur
+
+### Docs
+
+- README lists exact tetrahedron counts, placement and ownership ceilings, and notes that more faces or finer divisions drive those ceilings toward infinity
+- Lobby checks in [`TESTING_PLAYBOOK.md`](TESTING_PLAYBOOK.md) include VS CPU
+
 ## 0.17.footer — 2026-12-24
 
 Language selection moves to a Gitwork-style footer, with a copyright link to Gitwork.dev.

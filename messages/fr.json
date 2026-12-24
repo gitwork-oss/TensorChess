@@ -38,6 +38,10 @@
     "lobby": {
       "title": "TensorChess",
       "simulate": "Consulter l'oracle",
+      "vsCpu": "Contre l'IA",
+      "cpuTitle": "Quelle armée allez-vous mener ?",
+      "cpuWhite": "Jouer Olympien",
+      "cpuBlack": "Jouer Hadès",
       "resume": "Reprendre",
       "remove": "Supprimer",
       "empty": "Aucun tournoi enregistré",
@@ -159,6 +163,7 @@
   "saved": {
     "line": "{white} contre {black} · {mode}{god} · {phase} · {stamp}",
     "oracle": "oracle",
+    "cpu": "contre l'IA",
     "contest": "tournoi",
     "seeking": " · {label}",
     "phase": {
@@ -189,7 +194,7 @@
     "lede": "TensorChess est un jeu d'échecs sur un tétraèdre. Touchez une pièce, puis une case légale. Élevez des temples, tournez un sommet et poursuivez la faveur divine.",
     "law1Kicker": "L'HÔTE PREND LES BLANCS",
     "law1Lead": "L'ivoire joue en premier.",
-    "law1Body": "Le champion qui ouvre un tournoi LAN joue l'armée d'ivoire et commence sur Ares. L'invité joue l'armée sombre et commence sur Aphrodite. Consulter l'oracle place l'Oracle en blanc et l'Ombre en noir.",
+    "law1Body": "Le champion qui ouvre un tournoi LAN joue l'armée d'ivoire et commence sur Ares. L'invité joue l'armée sombre et commence sur Aphrodite. Contre l'IA, vous choisissez l'armée. Consulter l'oracle place l'Oracle en blanc et l'Ombre en noir.",
     "law2Kicker": "TOUCHER, PUIS POSER",
     "law2Lead": "Un coup demande deux touches.",
     "law2Body": "Touchez une de vos pièces. Les cases légales brillent en bleu. Touchez une case bleue pour avancer ou prendre. Glissez pour tourner le tétraèdre. Un glissement n'est pas une touche.",
@@ -204,8 +209,9 @@
     "turnTwist": "Tour d'Atlas : tourner un sommet, ou laisser le monde en place.",
     "winTitle": "FAVEUR DIVINE",
     "winBody": "Les barres de faveur du HUD sont le score LIFE. Après la limite de tours, le score le plus haut prend les lauriers.",
-    "modesTitle": "DEUX ENTRÉES",
+    "modesTitle": "ENTRÉES",
     "oracleBody": "Consultez l'oracle pour voir l'Oracle contre l'Ombre. Choisissez un dieu si vous voulez que l'oracle cherche cette face.",
+    "cpuBody": "Contre l'IA, vous jouez Olympien ou Hadès contre l'ordinateur.",
     "lanBody": "Hébergez un tournoi LAN pour jouer les blancs. Rejoignez pour jouer les noirs. Sur cette page, l'hôte garde l'onglet ouvert et échange une invitation."
   },
   "footer": {

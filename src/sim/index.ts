@@ -1,3 +1,4 @@
+export { ContestPolicy, contestScore } from "./contestPolicy.ts";
 export { GodFavorPolicy, GreedyScorePolicy } from "./policy.ts";
 export type { CommandPolicy } from "./policy.ts";
 export {

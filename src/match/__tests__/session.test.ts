@@ -82,6 +82,43 @@ describe("LocalMatchSession", () => {
     });
     await session.refreshLobby();
     expect(session.snapshot().saved).toHaveLength(0);
-    await expect(session.resume("old-local")).rejects.toThrow(/oracle contests/);
+    await expect(session.resume("old-local")).rejects.toThrow(/oracle and VS CPU contests/);
+  });
+
+  it("starts a VS CPU contest for either human seat", async () => {
+    const repo = new MemoryMatchRepository<LocalMatch>();
+    const white = new LocalMatchSession(repo);
+    await white.startCpu("white");
+    expect(white.snapshot().match?.mode).toBe("cpu");
+    expect(white.snapshot().match?.humanSeat).toBe("white");
+    expect(white.snapshot().match?.seats).toEqual({ white: "Olympian", black: "Hades" });
+
+    const black = new LocalMatchSession(repo);
+    await black.startCpu("black");
+    expect(black.snapshot().match?.humanSeat).toBe("black");
+    expect(black.snapshot().saved.some((entry) => entry.mode === "cpu")).toBe(true);
+  });
+
+  it("rejects a human command on the CPU seat and resumes a CPU save", async () => {
+    const repo = new MemoryMatchRepository<LocalMatch>();
+    const session = new LocalMatchSession(repo);
+    await session.startCpu("white");
+    await finishWhiteTurn(session);
+    expect(session.snapshot().match?.state.current).toBe("black");
+    await expect(session.dispatch({ type: "SkipChess" }, "white")).rejects.toThrow(
+      /not this seat's turn/,
+    );
+    const id = session.snapshot().match?.id ?? "";
+    const resumed = new LocalMatchSession(repo);
+    await resumed.resume(id);
+    expect(resumed.snapshot().match?.mode).toBe("cpu");
+    expect(resumed.snapshot().match?.humanSeat).toBe("white");
+    expect(resumed.snapshot().view).toBe("play");
+  });
+
+  it("rejects an unknown VS CPU seat", async () => {
+    const repo = new MemoryMatchRepository<LocalMatch>();
+    const session = new LocalMatchSession(repo);
+    await expect(session.startCpu("gold" as "white")).rejects.toThrow(/unknown player seat/);
   });
 });

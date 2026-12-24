@@ -25,13 +25,17 @@ export function canControlSeat(input: {
   view: string;
   simulation: boolean;
   lanSeat: PlayerId | null;
+  humanSeat?: PlayerId | null;
   current: PlayerId | null;
 }): boolean {
   if (input.view !== "play" || input.simulation || !input.current) {
     return false;
   }
-  if (input.lanSeat === null) {
-    return true;
+  if (input.lanSeat !== null) {
+    return input.lanSeat === input.current;
   }
-  return input.lanSeat === input.current;
+  if (input.humanSeat !== undefined && input.humanSeat !== null) {
+    return input.humanSeat === input.current;
+  }
+  return true;
 }

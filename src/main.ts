@@ -25,6 +25,7 @@ import {
   type CellId,
   type Command,
   type GameState,
+  type PlayerId,
 } from "../engine/src/index.ts";
 import {
   BrowserLanTransport,
@@ -48,6 +49,7 @@ import {
 } from "./lanSetup.ts";
 import { LanMatchSession } from "./match/lanSession.ts";
 import { bootAmbience, mountAmbience, refreshAmbienceCopy } from "./ambience.ts";
+import { bindButtonPress } from "./buttonPress.ts";
 import {
   cameraDistanceForViewport,
   isCompactViewport,
@@ -72,6 +74,7 @@ import {
   syncPieces,
 } from "./board.ts";
 import {
+  ContestPolicy,
   GodFavorPolicy,
   GreedyScorePolicy,
   SimulationRunner,
@@ -135,6 +138,7 @@ const leaveSanctuaryEl = document.querySelector<HTMLButtonElement>("#leave-sanct
 const leaveSanctuaryLabelEl = document.querySelector<HTMLElement>("#leave-sanctuary-label");
 const sanctuaryReturnEl = document.querySelector<HTMLButtonElement>("#sanctuary-return");
 const startSimEl = document.querySelector<HTMLButtonElement>("#start-sim");
+const startCpuEl = document.querySelector<HTMLButtonElement>("#start-cpu");
 const hostLanEl = document.querySelector<HTMLButtonElement>("#host-lan");
 const joinLanEl = document.querySelector<HTMLButtonElement>("#join-lan");
 const lanEntryEl = document.querySelector<HTMLElement>("#lan-entry");
@@ -176,6 +180,11 @@ const oraclePickerEl = document.querySelector<HTMLDivElement>("#oracle-picker");
 const oracleTitleEl = document.querySelector<HTMLParagraphElement>("#oracle-title");
 const oracleGodsEl = document.querySelector<HTMLDivElement>("#oracle-gods");
 const oracleCancelEl = document.querySelector<HTMLButtonElement>("#oracle-cancel");
+const cpuPickerEl = document.querySelector<HTMLDivElement>("#cpu-picker");
+const cpuTitleEl = document.querySelector<HTMLParagraphElement>("#cpu-title");
+const cpuWhiteEl = document.querySelector<HTMLButtonElement>("#cpu-white");
+const cpuBlackEl = document.querySelector<HTMLButtonElement>("#cpu-black");
+const cpuCancelEl = document.querySelector<HTMLButtonElement>("#cpu-cancel");
 const savedMatchesEl = document.querySelector<HTMLDivElement>("#saved-matches");
 const lobbyReturnEl = document.querySelector<HTMLButtonElement>("#lobby-return");
 const simToggleEl = document.querySelector<HTMLButtonElement>("#sim-toggle");
@@ -209,6 +218,7 @@ const howWinTitleEl = document.querySelector<HTMLElement>("#how-win-title");
 const howWinBodyEl = document.querySelector<HTMLElement>("#how-win-body");
 const howModesTitleEl = document.querySelector<HTMLElement>("#how-modes-title");
 const howOracleBodyEl = document.querySelector<HTMLElement>("#how-oracle-body");
+const howCpuBodyEl = document.querySelector<HTMLElement>("#how-cpu-body");
 const howLanBodyEl = document.querySelector<HTMLElement>("#how-lan-body");
 const kofiLinkEl = document.querySelector<HTMLAnchorElement>("#kofi-link");
 const githubLinkEl = document.querySelector<HTMLAnchorElement>("#github-link");
@@ -250,6 +260,7 @@ if (
   !leaveSanctuaryLabelEl ||
   !sanctuaryReturnEl ||
   !startSimEl ||
+  !startCpuEl ||
   !hostLanEl ||
   !joinLanEl ||
   !lanEntryEl ||
@@ -291,6 +302,11 @@ if (
   !oracleTitleEl ||
   !oracleGodsEl ||
   !oracleCancelEl ||
+  !cpuPickerEl ||
+  !cpuTitleEl ||
+  !cpuWhiteEl ||
+  !cpuBlackEl ||
+  !cpuCancelEl ||
   !savedMatchesEl ||
   !lobbyReturnEl ||
   !simToggleEl ||
@@ -324,6 +340,7 @@ if (
   !howWinBodyEl ||
   !howModesTitleEl ||
   !howOracleBodyEl ||
+  !howCpuBodyEl ||
   !howLanBodyEl ||
   !kofiLinkEl ||
   !githubLinkEl ||
@@ -367,6 +384,7 @@ const leaveSanctuary = leaveSanctuaryEl;
 const leaveSanctuaryLabel = leaveSanctuaryLabelEl;
 const sanctuaryReturn = sanctuaryReturnEl;
 const startSim = startSimEl;
+const startCpu = startCpuEl;
 const hostLan = hostLanEl;
 const joinLan = joinLanEl;
 const lanEntry = lanEntryEl;
@@ -408,6 +426,11 @@ const oraclePicker = oraclePickerEl;
 const oracleTitle = oracleTitleEl;
 const oracleGods = oracleGodsEl;
 const oracleCancel = oracleCancelEl;
+const cpuPicker = cpuPickerEl;
+const cpuTitle = cpuTitleEl;
+const cpuWhite = cpuWhiteEl;
+const cpuBlack = cpuBlackEl;
+const cpuCancel = cpuCancelEl;
 const savedMatches = savedMatchesEl;
 const lobbyReturn = lobbyReturnEl;
 const simToggle = simToggleEl;
@@ -439,6 +462,7 @@ const howNodes: HowItWorksNodes = {
   winBody: howWinBodyEl,
   modesTitle: howModesTitleEl,
   oracleBody: howOracleBodyEl,
+  cpuBody: howCpuBodyEl,
   lanBody: howLanBodyEl,
 };
 const kofiLink = kofiLinkEl;
@@ -599,6 +623,21 @@ function isSimulation(): boolean {
   return snapshot.match?.mode === "simulation";
 }
 
+function cpuHumanSeat(): PlayerId | null {
+  const match = snapshot.match;
+  if (!match || match.mode !== "cpu") {
+    return null;
+  }
+  if (match.humanSeat !== "white" && match.humanSeat !== "black") {
+    throw new Error("VS CPU match is missing the human seat");
+  }
+  return match.humanSeat;
+}
+
+function controlSeat(): PlayerId | null {
+  return snapshot.lan?.seat ?? cpuHumanSeat();
+}
+
 function coarsePointer(): boolean {
   if (typeof window.matchMedia !== "function") {
     throw new Error("matchMedia is required");
@@ -618,6 +657,7 @@ function canAct(): boolean {
     view: snapshot.view,
     simulation: isSimulation(),
     lanSeat: snapshot.lan?.seat ?? null,
+    humanSeat: cpuHumanSeat(),
     current: snapshot.match?.state.current ?? null,
   });
 }
@@ -692,6 +732,11 @@ function paintStaticCopy(previousLocale: AppLocale = currentLocale()): void {
   lobbyBlurb.textContent = t("lobby.blurb");
   lobbySaved.textContent = t("lobby.saved");
   startSim.textContent = t("copy.lobby.simulate");
+  startCpu.textContent = t("copy.lobby.vsCpu");
+  cpuTitle.textContent = t("copy.lobby.cpuTitle");
+  cpuWhite.textContent = t("copy.lobby.cpuWhite");
+  cpuBlack.textContent = t("copy.lobby.cpuBlack");
+  cpuCancel.textContent = t("copy.lobby.oracleCancel");
   hostLan.textContent = t("copy.lobby.hostLan");
   joinLan.textContent = t("copy.lobby.joinLan");
   lanNameLabel.textContent = t("copy.lobby.yourName");
@@ -784,7 +829,12 @@ function renderSavedMatches(): void {
     row.className = "saved-match";
     const label = document.createElement("p");
     const stamp = new Date(match.updatedAt).toLocaleString(htmlLang(currentLocale()));
-    const mode = match.mode === "simulation" ? t("saved.oracle") : t("saved.contest");
+    const mode =
+      match.mode === "simulation"
+        ? t("saved.oracle")
+        : match.mode === "cpu"
+          ? t("saved.cpu")
+          : t("saved.contest");
     const godLabel =
       match.mode === "simulation" && match.preferredFace !== undefined
         ? t("saved.seeking", { label: oracleSeekingLabel(match.preferredFace) })
@@ -861,7 +911,7 @@ function renderFavor(game: GameState | null): void {
   const current = game?.current ?? null;
   favorWhiteRow.classList.toggle("is-current", current === "white");
   favorBlackRow.classList.toggle("is-current", current === "black");
-  const lanSeat = snapshot.lan?.seat ?? null;
+  const lanSeat = controlSeat();
   favorWhiteRow.classList.toggle("is-waiting", lanSeat !== null && current === "white" && lanSeat !== "white");
   favorBlackRow.classList.toggle("is-waiting", lanSeat !== null && current === "black" && lanSeat !== "black");
 }
@@ -934,6 +984,7 @@ function renderHud(): void {
   lanPanel.hidden = waitingLan;
   lanWaiting.hidden = !waitingLan;
   startSim.hidden = waitingLan;
+  startCpu.hidden = waitingLan;
   lanEntry.hidden = lanSetupIntent !== "idle";
   lanSetup.hidden = lanSetupIntent === "idle";
   lanSetupConfirm.textContent =
@@ -1004,7 +1055,7 @@ function renderHud(): void {
         })
       : turnStatusLine({
           current: game.current,
-          lanSeat: snapshot.lan?.seat ?? null,
+          lanSeat: controlSeat(),
           copy: {
             toMove: t("copy.hud.toMove", { seat: seatName(game) }),
             yourTurn: t("copy.hud.yourTurn", { seat: seatName(game) }),
@@ -1192,6 +1243,7 @@ function tick(): void {
 }
 
 mountAmbience(infinity, infinityCanvas, volume);
+bindButtonPress(document);
 paintStaticCopy();
 renderLanguageSwitcher();
 renderOraclePicker();
@@ -1272,16 +1324,23 @@ function handleOracleEnding(match: NonNullable<SessionSnapshot["match"]>): void 
 
 function syncSimulation(): void {
   const match = snapshot.match;
-  if (!runner || !match || match.mode !== "simulation" || snapshot.view !== "play") {
+  const automated = match?.mode === "simulation" || match?.mode === "cpu";
+  if (!runner || !match || !automated || snapshot.view !== "play") {
     runner?.stop();
     simulationMatchId = null;
     clearOracleRecast();
     return;
   }
-  applySimulationPolicy(match);
+  if (match.mode === "cpu") {
+    runner.setPolicy(new ContestPolicy());
+  } else {
+    applySimulationPolicy(match);
+  }
   if (match.state.phase === "ended") {
     runner.stop();
-    handleOracleEnding(match);
+    if (match.mode === "simulation") {
+      handleOracleEnding(match);
+    }
     return;
   }
   if (simulationMatchId !== match.id) {
@@ -1326,6 +1385,7 @@ function leaveSanctuaryPrecinct(): void {
   }
   sanctuaryOpen = false;
   oraclePicker.hidden = true;
+  cpuPicker.hidden = true;
   paint();
 }
 
@@ -1607,6 +1667,7 @@ lanGuestCancel.addEventListener("click", () => {
 });
 startSim.addEventListener("click", () => {
   lanSetupIntent = "idle";
+  cpuPicker.hidden = true;
   oraclePicker.hidden = false;
   paint();
   const compact = isCompactViewport(window.innerWidth, window.innerHeight);
@@ -1616,6 +1677,23 @@ startSim.addEventListener("click", () => {
 });
 oracleCancel.addEventListener("click", () => {
   oraclePicker.hidden = true;
+});
+startCpu.addEventListener("click", () => {
+  lanSetupIntent = "idle";
+  oraclePicker.hidden = true;
+  cpuPicker.hidden = false;
+  paint();
+});
+cpuCancel.addEventListener("click", () => {
+  cpuPicker.hidden = true;
+});
+cpuWhite.addEventListener("click", () => {
+  cpuPicker.hidden = true;
+  void session?.startCpu("white");
+});
+cpuBlack.addEventListener("click", () => {
+  cpuPicker.hidden = true;
+  void session?.startCpu("black");
 });
 simToggle.addEventListener("click", () => {
   if (!runner) {
@@ -1635,6 +1713,7 @@ lobbyReturn.addEventListener("click", () => {
   simulationMatchId = null;
   resetOracleQuest();
   oraclePicker.hidden = true;
+  cpuPicker.hidden = true;
   lanSetupIntent = "idle";
   sanctuaryOpen = true;
   stopGodMove();

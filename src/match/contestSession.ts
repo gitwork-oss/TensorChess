@@ -1,4 +1,4 @@
-import type { Command } from "../../engine/src/index.ts";
+import type { Command, PlayerId } from "../../engine/src/index.ts";
 import { LanMatchSession } from "./lanSession.ts";
 import { LocalMatchSession } from "./session.ts";
 import type { SessionSnapshot } from "./types.ts";
@@ -57,6 +57,12 @@ export class ContestSession {
     await this.local.startSimulation(preferredFace);
   }
 
+  async startCpu(humanSeat: PlayerId): Promise<void> {
+    await this.leaveLanIfNeeded();
+    this.mode = "local";
+    await this.local.startCpu(humanSeat);
+  }
+
   async resume(id: string): Promise<void> {
     await this.leaveLanIfNeeded();
     this.mode = "local";
@@ -89,6 +95,14 @@ export class ContestSession {
   async dispatch(command: Command): Promise<void> {
     if (this.mode === "lan") {
       await this.lan.dispatch(command);
+      return;
+    }
+    const match = this.local.snapshot().match;
+    if (match?.mode === "cpu") {
+      if (match.humanSeat !== "white" && match.humanSeat !== "black") {
+        throw new Error("VS CPU match is missing the human seat");
+      }
+      await this.local.dispatch(command, match.humanSeat);
       return;
     }
     await this.local.dispatch(command);

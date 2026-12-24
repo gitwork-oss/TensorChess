@@ -18,6 +18,7 @@ export type HowItWorksNodes = {
   winBody: HTMLElement;
   modesTitle: HTMLElement;
   oracleBody: HTMLElement;
+  cpuBody: HTMLElement;
   lanBody: HTMLElement;
 };
 
@@ -46,6 +47,7 @@ export type HowItWorksCopy = {
   winBody: string;
   modesTitle: string;
   oracleBody: string;
+  cpuBody: string;
   lanBody: string;
 };
 
@@ -108,6 +110,7 @@ export function paintHowItWorks(nodes: HowItWorksNodes, copy: HowItWorksCopy): v
   nodes.winBody.textContent = copy.winBody;
   nodes.modesTitle.textContent = copy.modesTitle;
   nodes.oracleBody.textContent = copy.oracleBody;
+  nodes.cpuBody.textContent = copy.cpuBody;
   nodes.lanBody.textContent = copy.lanBody;
 }
 
@@ -139,6 +142,7 @@ export function howItWorksCopyFrom(
     winBody: read("how.winBody"),
     modesTitle: read("how.modesTitle"),
     oracleBody: read("how.oracleBody"),
+    cpuBody: read("how.cpuBody"),
     lanBody: read("how.lanBody"),
   };
 }

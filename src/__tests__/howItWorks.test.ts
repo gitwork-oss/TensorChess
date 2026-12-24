@@ -35,6 +35,7 @@ function nodes(): HowItWorksNodes {
     winBody: element("p"),
     modesTitle: element("p"),
     oracleBody: element("p"),
+    cpuBody: element("p"),
     lanBody: element("p"),
   };
 }
@@ -58,6 +59,7 @@ describe("how it works", () => {
     expect(ui.title.textContent).toBe(catalogFor("en").how.title);
     expect(ui.lawLeads[0]?.textContent).toMatch(/Ivory/);
     expect(ui.lawBodies[1]?.textContent).toMatch(/blue/i);
+    expect(ui.cpuBody.textContent).toMatch(/computer/i);
     expect(ui.lanBody.textContent).toMatch(/white/i);
     expect(ui.openers[0]?.textContent).toBe("How it works");
     expect(ui.closer.getAttribute("aria-label")).toBe("Close");

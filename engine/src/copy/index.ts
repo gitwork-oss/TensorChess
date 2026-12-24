@@ -27,6 +27,10 @@ export const COPY = {
   lobby: {
     title: "TensorChess",
     simulate: "Consult the oracle",
+    vsCpu: "VS CPU",
+    cpuTitle: "Which army will you lead?",
+    cpuWhite: "Play as Olympian",
+    cpuBlack: "Play as Hades",
     resume: "Resume",
     remove: "Delete",
     empty: "No contests saved yet",

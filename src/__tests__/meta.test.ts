@@ -10,6 +10,13 @@ describe("document meta", () => {
     expect(html).toContain("https://github.com/gitwork-oss/TensorChess");
   });
 
+  it("places VS CPU beside Consult the oracle", () => {
+    expect(html).toContain('id="start-sim"');
+    expect(html).toContain('id="start-cpu"');
+    expect(html.indexOf('id="start-cpu"')).toBeGreaterThan(html.indexOf('id="start-sim"'));
+    expect(html).toContain('id="cpu-picker"');
+  });
+
   it("opens How it works from the top bar", () => {
     expect(html).toContain('id="how-link"');
     expect(html).toContain('id="how-icon"');

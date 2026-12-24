@@ -44,6 +44,27 @@ describe("turnCopy", () => {
     ).toBe(true);
   });
 
+  it("lets the human act only on their VS CPU seat", () => {
+    expect(
+      canControlSeat({
+        view: "play",
+        simulation: false,
+        lanSeat: null,
+        humanSeat: "black",
+        current: "black",
+      }),
+    ).toBe(true);
+    expect(
+      canControlSeat({
+        view: "play",
+        simulation: false,
+        lanSeat: null,
+        humanSeat: "black",
+        current: "white",
+      }),
+    ).toBe(false);
+  });
+
   it("formats local and LAN turn lines", () => {
     expect(
       turnStatusLine({ current: "black", lanSeat: null, copy }),

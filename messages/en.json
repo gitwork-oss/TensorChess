@@ -38,6 +38,10 @@
     "lobby": {
       "title": "TensorChess",
       "simulate": "Consult the oracle",
+      "vsCpu": "VS CPU",
+      "cpuTitle": "Which army will you lead?",
+      "cpuWhite": "Play as Olympian",
+      "cpuBlack": "Play as Hades",
       "resume": "Resume",
       "remove": "Delete",
       "empty": "No contests saved yet",
@@ -159,6 +163,7 @@
   "saved": {
     "line": "{white} vs {black} · {mode}{god} · {phase} · {stamp}",
     "oracle": "oracle",
+    "cpu": "vs cpu",
     "contest": "contest",
     "seeking": " · {label}",
     "phase": {
@@ -189,7 +194,7 @@
     "lede": "TensorChess is chess on a tetrahedron. Tap a piece, then a legal cell. Raise temples, turn a vertex, and chase divine favor.",
     "law1Kicker": "THE HOST TAKES WHITE",
     "law1Lead": "Ivory moves first.",
-    "law1Body": "The champion who opens a LAN contest plays the ivory army and starts on Ares. The guest plays the dark army and starts on Aphrodite. Consult the oracle seats Oracle as white and Shade as black.",
+    "law1Body": "The champion who opens a LAN contest plays the ivory army and starts on Ares. The guest plays the dark army and starts on Aphrodite. VS CPU lets you choose either army. Consult the oracle seats Oracle as white and Shade as black.",
     "law2Kicker": "TAP, THEN LAND",
     "law2Lead": "A move is two taps.",
     "law2Body": "Tap one of your pieces. Legal cells glow blue. Tap a blue cell to move or capture. Drag to rotate the tetrahedron. A drag is not a tap.",
@@ -204,8 +209,9 @@
     "turnTwist": "Atlas turn: rotate a vertex, or hold the world.",
     "winTitle": "DIVINE FAVOR",
     "winBody": "The HUD favor bars are the LIFE score. After the turn limit, the higher score takes the laurels.",
-    "modesTitle": "TWO WAYS IN",
+    "modesTitle": "WAYS IN",
     "oracleBody": "Consult the oracle to watch Oracle against Shade. Pick a god if you want the oracle to seek that face.",
+    "cpuBody": "VS CPU lets you play Olympian or Hades against the computer.",
     "lanBody": "Host a LAN contest to play white. Join to play black. On this page, the host keeps the tab open and swaps an invite."
   },
   "footer": {

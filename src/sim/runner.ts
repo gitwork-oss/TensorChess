@@ -69,13 +69,26 @@ export class SimulationRunner {
     }
     const snapshot = this.session.snapshot();
     const match = snapshot.match;
-    if (!match || match.mode !== "simulation" || match.state.phase === "ended") {
+    if (
+      !match ||
+      (match.mode !== "simulation" && match.mode !== "cpu") ||
+      match.state.phase === "ended"
+    ) {
       this.stop();
       return;
     }
     if (snapshot.view !== "play") {
       this.schedule();
       return;
+    }
+    if (match.mode === "cpu") {
+      if (match.humanSeat !== "white" && match.humanSeat !== "black") {
+        throw new Error("VS CPU match is missing the human seat");
+      }
+      if (match.state.current === match.humanSeat) {
+        this.schedule();
+        return;
+      }
     }
 
     const commands = legalCommands(match.state);

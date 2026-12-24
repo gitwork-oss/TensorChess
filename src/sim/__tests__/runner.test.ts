@@ -3,6 +3,7 @@ import { createGame } from "../../../engine/src/index.ts";
 import { MemoryMatchRepository } from "../../../persist/src/index.ts";
 import { LocalMatchSession } from "../../match/session.ts";
 import type { LocalMatch } from "../../match/types.ts";
+import { ContestPolicy } from "../contestPolicy.ts";
 import { GreedyScorePolicy } from "../policy.ts";
 import { SimulationRunner } from "../runner.ts";
 
@@ -65,5 +66,30 @@ describe("SimulationRunner", () => {
     runner.setPolicy(new GreedyScorePolicy());
     runner.resume();
     expect(runner.running).toBe(false);
+  });
+
+  it("does not dispatch on the human turn in a VS CPU contest", async () => {
+    vi.useFakeTimers();
+    const repo = new MemoryMatchRepository<LocalMatch>();
+    const session = new LocalMatchSession(repo);
+    await session.startCpu("white");
+    const runner = new SimulationRunner(session, new ContestPolicy(() => 0), 20);
+    runner.start();
+    await vi.advanceTimersByTimeAsync(80);
+    expect(session.snapshot().match?.history.length).toBe(0);
+    expect(session.snapshot().match?.state.current).toBe("white");
+    runner.stop();
+  });
+
+  it("plays the CPU seat when the human chose black", async () => {
+    vi.useFakeTimers();
+    const repo = new MemoryMatchRepository<LocalMatch>();
+    const session = new LocalMatchSession(repo);
+    await session.startCpu("black");
+    const runner = new SimulationRunner(session, new ContestPolicy(() => 0), 20);
+    runner.start();
+    await vi.advanceTimersByTimeAsync(25);
+    expect(session.snapshot().match?.history.length).toBeGreaterThan(0);
+    runner.stop();
   });
 });

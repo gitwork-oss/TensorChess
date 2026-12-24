@@ -181,11 +181,20 @@
           </ul>
           <div class="lobby-actions" id="oracle-actions">
             <button id="start-sim" type="button">Consult the oracle</button>
+            <button id="start-cpu" type="button">VS CPU</button>
           </div>
           <div id="oracle-picker" class="oracle-picker" hidden>
             <p id="oracle-title"></p>
             <div id="oracle-gods" class="oracle-gods"></div>
             <button id="oracle-cancel" type="button"></button>
+          </div>
+          <div id="cpu-picker" class="oracle-picker" hidden>
+            <p id="cpu-title"></p>
+            <div class="lobby-actions" id="cpu-seats">
+              <button id="cpu-white" type="button">Play as Olympian</button>
+              <button id="cpu-black" type="button">Play as Hades</button>
+            </div>
+            <button id="cpu-cancel" type="button">Cancel</button>
           </div>
           <div class="lan-panel" id="lan-panel">
             <div class="lobby-actions" id="lan-entry">
@@ -285,8 +294,9 @@
           <p id="how-turn-twist">Atlas turn: rotate a vertex, or hold the world.</p>
           <p class="how-section" id="how-win-title">DIVINE FAVOR</p>
           <p id="how-win-body">The HUD favor bars are the LIFE score. After the turn limit, the higher score takes the laurels.</p>
-          <p class="how-section" id="how-modes-title">TWO WAYS IN</p>
+          <p class="how-section" id="how-modes-title">WAYS IN</p>
           <p id="how-oracle-body">Consult the oracle to watch Oracle against Shade. Pick a god if you want the oracle to seek that face.</p>
+          <p id="how-cpu-body">VS CPU lets you play Olympian or Hades against the computer.</p>
           <p id="how-lan-body">Host a LAN contest to play white. Join to play black. On this page, the host keeps the tab open and swaps an invite.</p>
         </div>
       </section>

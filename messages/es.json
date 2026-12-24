@@ -38,6 +38,10 @@
     "lobby": {
       "title": "TensorChess",
       "simulate": "Consultar al oráculo",
+      "vsCpu": "VS CPU",
+      "cpuTitle": "¿Qué ejército vas a liderar?",
+      "cpuWhite": "Jugar como Olímpico",
+      "cpuBlack": "Jugar como Hades",
       "resume": "Reanudar",
       "remove": "Borrar",
       "empty": "Aún no hay contiendas guardadas",
@@ -159,6 +163,7 @@
   "saved": {
     "line": "{white} contra {black} · {mode}{god} · {phase} · {stamp}",
     "oracle": "oráculo",
+    "cpu": "vs cpu",
     "contest": "contienda",
     "seeking": " · {label}",
     "phase": {
@@ -189,7 +194,7 @@
     "lede": "TensorChess es ajedrez sobre un tetraedro. Toca una pieza y luego una casilla legal. Alza templos, gira un vértice y busca el favor divino.",
     "law1Kicker": "EL ANFITRIÓN TOMA BLANCAS",
     "law1Lead": "El marfil mueve primero.",
-    "law1Body": "El campeón que abre un torneo LAN juega el ejército de marfil y empieza en Ares. El invitado juega el ejército oscuro y empieza en Aphrodite. Consultar el oráculo sienta al Oráculo de blancas y a la Sombra de negras.",
+    "law1Body": "El campeón que abre un torneo LAN juega el ejército de marfil y empieza en Ares. El invitado juega el ejército oscuro y empieza en Aphrodite. En VS CPU eliges cualquiera de los dos ejércitos. Consultar el oráculo sienta al Oráculo de blancas y a la Sombra de negras.",
     "law2Kicker": "TOCA, LUEGO ATERRIZA",
     "law2Lead": "Un movimiento son dos toques.",
     "law2Body": "Toca una de tus piezas. Las casillas legales brillan en azul. Toca una casilla azul para mover o capturar. Arrastra para girar el tetraedro. Un arrastre no es un toque.",
@@ -204,8 +209,9 @@
     "turnTwist": "Turno de Atlas: gira un vértice, o deja el mundo quieto.",
     "winTitle": "FAVOR DIVINO",
     "winBody": "Las barras de favor del HUD son la puntuación LIFE. Tras el límite de turnos, la puntuación más alta toma los laureles.",
-    "modesTitle": "DOS ENTRADAS",
+    "modesTitle": "ENTRADAS",
     "oracleBody": "Consulta el oráculo para ver al Oráculo contra la Sombra. Elige un dios si quieres que el oráculo busque esa cara.",
+    "cpuBody": "VS CPU te deja jugar como Olímpico o Hades contra el ordenador.",
     "lanBody": "Hospeda un torneo LAN para jugar blancas. Únete para jugar negras. En esta página, el anfitrión mantiene la pestaña abierta e intercambia una invitación."
   },
   "footer": {

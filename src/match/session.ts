@@ -1,6 +1,17 @@
-import { COPY, apply, createGame, type Command } from "../../engine/src/index.ts";
+import { COPY, apply, createGame, type Command, type PlayerId } from "../../engine/src/index.ts";
 import type { MatchRepository } from "../../persist/src/index.ts";
 import type { LocalMatch, SessionSnapshot, SessionView } from "./types.ts";
+
+function isSavedLocalMode(mode: LocalMatch["mode"]): boolean {
+  return mode === "simulation" || mode === "cpu";
+}
+
+function assertHumanSeat(seat: PlayerId): PlayerId {
+  if (seat === "white" || seat === "black") {
+    return seat;
+  }
+  throw new Error(`unknown player seat: ${seat}`);
+}
 
 type Listener = (snapshot: SessionSnapshot) => void;
 
@@ -34,7 +45,7 @@ export class LocalMatchSession {
   }
 
   async refreshLobby(): Promise<void> {
-    this.saved = (await this.repo.list()).filter((match) => match.mode === "simulation");
+    this.saved = (await this.repo.list()).filter((match) => isSavedLocalMode(match.mode));
     this.view = "lobby";
     this.emit();
   }
@@ -64,22 +75,48 @@ export class LocalMatchSession {
     await this.persist();
   }
 
+  async startCpu(humanSeat: PlayerId): Promise<void> {
+    const seat = assertHumanSeat(humanSeat);
+    const now = Date.now();
+    this.match = {
+      id: crypto.randomUUID(),
+      mode: "cpu",
+      humanSeat: seat,
+      seats: {
+        white: COPY.players.white,
+        black: COPY.players.black,
+      },
+      state: createGame(),
+      history: [],
+      createdAt: now,
+      updatedAt: now,
+    };
+    this.view = "play";
+    await this.persist();
+  }
+
   async resume(id: string): Promise<void> {
     const record = await this.repo.load(id);
     if (!record) {
       throw new Error("Saved match was not found");
     }
-    if (record.mode !== "simulation") {
-      throw new Error("Only oracle contests can be resumed on this device");
+    if (!isSavedLocalMode(record.mode)) {
+      throw new Error("Only oracle and VS CPU contests can be resumed on this device");
+    }
+    if (record.mode === "cpu" && record.humanSeat !== "white" && record.humanSeat !== "black") {
+      throw new Error("VS CPU save is missing the human seat");
     }
     this.match = record;
     this.view = "play";
     this.emit();
   }
 
-  async dispatch(command: Command): Promise<void> {
+  async dispatch(command: Command, seat?: PlayerId): Promise<void> {
     if (!this.match || this.view !== "play") {
       throw new Error("No active local match");
+    }
+    if (seat !== undefined && this.match.state.current !== seat) {
+      throw new Error("It is not this seat's turn");
     }
     const state = apply(this.match.state, command);
     this.match = {
@@ -113,7 +150,7 @@ export class LocalMatchSession {
       return;
     }
     await this.repo.save(this.match);
-    this.saved = (await this.repo.list()).filter((match) => match.mode === "simulation");
+    this.saved = (await this.repo.list()).filter((match) => isSavedLocalMode(match.mode));
     this.emit();
   }
 

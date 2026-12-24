@@ -38,6 +38,10 @@
     "lobby": {
       "title": "TensorChess",
       "simulate": "Zapytaj wyrocznię",
+      "vsCpu": "VS CPU",
+      "cpuTitle": "Którą armią poprowadzisz?",
+      "cpuWhite": "Graj Olimpijczykiem",
+      "cpuBlack": "Graj Hadesem",
       "resume": "Wznów",
       "remove": "Usuń",
       "empty": "Nie ma jeszcze zapisanych turniejów",
@@ -159,6 +163,7 @@
   "saved": {
     "line": "{white} kontra {black} · {mode}{god} · {phase} · {stamp}",
     "oracle": "wyrocznia",
+    "cpu": "vs cpu",
     "contest": "turniej",
     "seeking": " · {label}",
     "phase": {
@@ -189,7 +194,7 @@
     "lede": "TensorChess to szachy na czworościanie. Dotknij bierki, potem legalnego pola. Wznoś świątynie, obracaj wierzchołek i gon boską przychylność.",
     "law1Kicker": "GOSPODARZ BIERZE BIAŁE",
     "law1Lead": "Kość słoniowa rusza pierwsza.",
-    "law1Body": "Czempion, który otwiera turniej LAN, gra armią z kości słoniowej i zaczyna na Ares. Gość gra ciemną armią i zaczyna na Aphrodite. Wyrocznia sadza Wyrocznię białymi, a Cień czarnymi.",
+    "law1Body": "Czempion, który otwiera turniej LAN, gra armią z kości słoniowej i zaczyna na Ares. Gość gra ciemną armią i zaczyna na Aphrodite. W VS CPU wybierasz dowolną armię. Wyrocznia sadza Wyrocznię białymi, a Cień czarnymi.",
     "law2Kicker": "DOTKNIJ, POTEM STAN",
     "law2Lead": "Ruch to dwa dotknięcia.",
     "law2Body": "Dotknij swojej bierki. Legalne pola świecą na niebiesko. Dotknij niebieskiego pola, aby ruszyć albo zbić. Przeciągnij, aby obrócić czworościan. Przeciągnięcie to nie dotknięcie.",
@@ -204,8 +209,9 @@
     "turnTwist": "Tura Atlasa: obróć wierzchołek albo zostaw świat w spokoju.",
     "winTitle": "BOSKA PRZYCHYLNOŚĆ",
     "winBody": "Paski przychylności w HUD to wynik LIFE. Po limicie tur wyższy wynik bierze laury.",
-    "modesTitle": "DWA WEJŚCIA",
+    "modesTitle": "WEJŚCIA",
     "oracleBody": "Zapytaj wyrocznię, aby oglądać Wyrocznię przeciw Cieniowi. Wybierz boga, jeśli chcesz, aby wyrocznia szukała tej ściany.",
+    "cpuBody": "VS CPU pozwala grać Olimpijczykiem albo Hadesem przeciw komputerowi.",
     "lanBody": "Załóż turniej LAN, aby grać białymi. Dołącz, aby grać czarnymi. Na tej stronie gospodarz trzyma kartę otwartą i wymienia zaproszenie."
   },
   "footer": {

@@ -5,6 +5,7 @@ import {
   type RelayClientId,
   type ServerMessage,
 } from "../../../net/src/index.ts";
+import { legalMovesFor } from "../../../engine/src/index.ts";
 import { MemoryMatchRepository } from "../../../persist/src/index.ts";
 import { ContestSession } from "../contestSession.ts";
 import { LanMatchSession } from "../lanSession.ts";
@@ -154,6 +155,31 @@ describe("ContestSession", () => {
     await contest.leaveToLobby();
     await contest.deleteSaved(id);
     expect(contest.snapshot().saved.some((entry) => entry.id === id)).toBe(false);
+  });
+
+  it("starts a VS CPU contest and rejects a command on the computer seat", async () => {
+    const { contest } = build();
+    await contest.startCpu("white");
+    expect(contest.snapshot().match?.mode).toBe("cpu");
+    const match = contest.snapshot().match;
+    const pawn = match?.state.pieces.find(
+      (piece) => piece.owner === "white" && piece.kind === "pawn",
+    );
+    if (!match || !pawn) {
+      throw new Error("missing pawn");
+    }
+    const moves = legalMovesFor(match.state, pawn);
+    const dest = moves[0];
+    if (!dest) {
+      throw new Error("missing pawn landing");
+    }
+    await contest.dispatch({ type: "MovePiece", from: pawn.cell, to: dest });
+    if (contest.snapshot().match?.state.phase === "buy") {
+      await contest.dispatch({ type: "SkipBuy" });
+    }
+    await contest.dispatch({ type: "SkipTwist" });
+    expect(contest.snapshot().match?.state.current).toBe("black");
+    await expect(contest.dispatch({ type: "SkipChess" })).rejects.toThrow(/not this seat's turn/);
   });
 
   it("dispatches through LAN while in LAN mode and leaves LAN before simulation", async () => {
