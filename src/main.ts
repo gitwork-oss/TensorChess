@@ -41,6 +41,11 @@ import {
   type SessionSnapshot,
 } from "./match/index.ts";
 import { pagesJoinUrl, preferredLanJoinUrl, usesBrowserPeerRelay } from "./lanAccess.ts";
+import {
+  defaultLanChampionName,
+  resolveLanChampionName,
+  type LanSetupIntent,
+} from "./lanSetup.ts";
 import { LanMatchSession } from "./match/lanSession.ts";
 import { bootAmbience, mountAmbience, refreshAmbienceCopy } from "./ambience.ts";
 import {
@@ -124,6 +129,12 @@ const sanctuaryReturnEl = document.querySelector<HTMLButtonElement>("#sanctuary-
 const startSimEl = document.querySelector<HTMLButtonElement>("#start-sim");
 const hostLanEl = document.querySelector<HTMLButtonElement>("#host-lan");
 const joinLanEl = document.querySelector<HTMLButtonElement>("#join-lan");
+const lanEntryEl = document.querySelector<HTMLElement>("#lan-entry");
+const lanSetupEl = document.querySelector<HTMLElement>("#lan-setup");
+const lanNameEl = document.querySelector<HTMLInputElement>("#lan-name");
+const lanNameLabelEl = document.querySelector<HTMLElement>("#lan-name-label");
+const lanSetupConfirmEl = document.querySelector<HTMLButtonElement>("#lan-setup-confirm");
+const lanSetupCancelEl = document.querySelector<HTMLButtonElement>("#lan-setup-cancel");
 const roomCodeEl = document.querySelector<HTMLInputElement>("#room-code");
 const roomCodeLabelEl = document.querySelector<HTMLElement>("#room-code-label");
 const lanInviteLabelEl = document.querySelector<HTMLElement>("#lan-invite-label");
@@ -157,8 +168,6 @@ const oraclePickerEl = document.querySelector<HTMLDivElement>("#oracle-picker");
 const oracleTitleEl = document.querySelector<HTMLParagraphElement>("#oracle-title");
 const oracleGodsEl = document.querySelector<HTMLDivElement>("#oracle-gods");
 const oracleCancelEl = document.querySelector<HTMLButtonElement>("#oracle-cancel");
-const whiteNameEl = document.querySelector<HTMLInputElement>("#white-name");
-const blackNameEl = document.querySelector<HTMLInputElement>("#black-name");
 const savedMatchesEl = document.querySelector<HTMLDivElement>("#saved-matches");
 const lobbyReturnEl = document.querySelector<HTMLButtonElement>("#lobby-return");
 const simToggleEl = document.querySelector<HTMLButtonElement>("#sim-toggle");
@@ -168,8 +177,6 @@ const githubLinkEl = document.querySelector<HTMLAnchorElement>("#github-link");
 const lobbyEyebrowEl = document.querySelector<HTMLElement>("#lobby-eyebrow");
 const lobbyBlurbEl = document.querySelector<HTMLElement>("#lobby-blurb");
 const lobbySavedEl = document.querySelector<HTMLElement>("#lobby-saved");
-const whiteLabelEl = document.querySelector<HTMLElement>("#white-label");
-const blackLabelEl = document.querySelector<HTMLElement>("#black-label");
 const favorWhiteLabelEl = document.querySelector<HTMLElement>("#favor-white-label");
 const favorBlackLabelEl = document.querySelector<HTMLElement>("#favor-black-label");
 const volumeLabelEl = document.querySelector<HTMLElement>("#volume-label");
@@ -207,6 +214,12 @@ if (
   !startSimEl ||
   !hostLanEl ||
   !joinLanEl ||
+  !lanEntryEl ||
+  !lanSetupEl ||
+  !lanNameEl ||
+  !lanNameLabelEl ||
+  !lanSetupConfirmEl ||
+  !lanSetupCancelEl ||
   !roomCodeEl ||
   !roomCodeLabelEl ||
   !lanInviteLabelEl ||
@@ -240,8 +253,6 @@ if (
   !oracleTitleEl ||
   !oracleGodsEl ||
   !oracleCancelEl ||
-  !whiteNameEl ||
-  !blackNameEl ||
   !savedMatchesEl ||
   !lobbyReturnEl ||
   !simToggleEl ||
@@ -251,8 +262,6 @@ if (
   !lobbyEyebrowEl ||
   !lobbyBlurbEl ||
   !lobbySavedEl ||
-  !whiteLabelEl ||
-  !blackLabelEl ||
   !favorWhiteLabelEl ||
   !favorBlackLabelEl ||
   !volumeLabelEl ||
@@ -292,6 +301,12 @@ const sanctuaryReturn = sanctuaryReturnEl;
 const startSim = startSimEl;
 const hostLan = hostLanEl;
 const joinLan = joinLanEl;
+const lanEntry = lanEntryEl;
+const lanSetup = lanSetupEl;
+const lanName = lanNameEl;
+const lanNameLabel = lanNameLabelEl;
+const lanSetupConfirm = lanSetupConfirmEl;
+const lanSetupCancel = lanSetupCancelEl;
 const roomCode = roomCodeEl;
 const roomCodeLabel = roomCodeLabelEl;
 const lanInviteLabel = lanInviteLabelEl;
@@ -325,8 +340,6 @@ const oraclePicker = oraclePickerEl;
 const oracleTitle = oracleTitleEl;
 const oracleGods = oracleGodsEl;
 const oracleCancel = oracleCancelEl;
-const whiteName = whiteNameEl;
-const blackName = blackNameEl;
 const savedMatches = savedMatchesEl;
 const lobbyReturn = lobbyReturnEl;
 const simToggle = simToggleEl;
@@ -336,8 +349,6 @@ const githubLink = githubLinkEl;
 const lobbyEyebrow = lobbyEyebrowEl;
 const lobbyBlurb = lobbyBlurbEl;
 const lobbySaved = lobbySavedEl;
-const whiteLabel = whiteLabelEl;
-const blackLabel = blackLabelEl;
 const favorWhiteLabel = favorWhiteLabelEl;
 const favorBlackLabel = favorBlackLabelEl;
 const volumeLabel = volumeLabelEl;
@@ -482,6 +493,7 @@ let oracleRecasts = 0;
 let oracleRecastTimer = 0;
 let oracleHandledMatchId: string | null = null;
 let sanctuaryOpen = true;
+let lanSetupIntent: LanSetupIntent = "idle";
 
 const GOD_DOT_CLASS = ["ares", "aphrodite", "athena", "zeus"] as const;
 const ORACLE_RECAST_WAIT_MS = 4200;
@@ -566,11 +578,13 @@ function paintStaticCopy(previousLocale: AppLocale = currentLocale()): void {
   lobbyEyebrow.textContent = t("lobby.eyebrow");
   lobbyBlurb.textContent = t("lobby.blurb");
   lobbySaved.textContent = t("lobby.saved");
-  whiteLabel.textContent = t("copy.lobby.white");
-  blackLabel.textContent = t("copy.lobby.black");
   startSim.textContent = t("copy.lobby.simulate");
   hostLan.textContent = t("copy.lobby.hostLan");
   joinLan.textContent = t("copy.lobby.joinLan");
+  lanNameLabel.textContent = t("copy.lobby.yourName");
+  lanSetupCancel.textContent = t("copy.lobby.lanSetupBack");
+  lanSetupConfirm.textContent =
+    lanSetupIntent === "join" ? t("copy.lobby.lanJoinConfirm") : t("copy.lobby.lanOpen");
   roomCodeLabel.textContent = t("copy.lobby.roomCode");
   lanPasteInviteLabel.textContent = t("copy.lobby.lanPasteInvite");
   lanGuestAnswerHint.textContent = t("copy.lobby.lanGuestAnswerHint");
@@ -594,13 +608,18 @@ function paintStaticCopy(previousLocale: AppLocale = currentLocale()): void {
   infinityCredit.textContent = t("music.credit");
   favorWhiteLabel.textContent = t("copy.players.white");
   favorBlackLabel.textContent = t("copy.players.black");
-  const previousWhite = catalogFor(previousLocale).copy.players.white;
-  const previousBlack = catalogFor(previousLocale).copy.players.black;
-  if (whiteName.value === previousWhite || whiteName.value === COPY.players.white) {
-    whiteName.value = t("copy.players.white");
-  }
-  if (blackName.value === previousBlack || blackName.value === COPY.players.black) {
-    blackName.value = t("copy.players.black");
+  if (lanSetupIntent === "host" || lanSetupIntent === "join") {
+    const previousDefault = defaultLanChampionName(lanSetupIntent, {
+      white: catalogFor(previousLocale).copy.players.white,
+      black: catalogFor(previousLocale).copy.players.black,
+    });
+    const englishDefault = defaultLanChampionName(lanSetupIntent, COPY.players);
+    if (lanName.value === previousDefault || lanName.value === englishDefault) {
+      lanName.value = defaultLanChampionName(lanSetupIntent, {
+        white: t("copy.players.white"),
+        black: t("copy.players.black"),
+      });
+    }
   }
 }
 
@@ -792,8 +811,13 @@ function renderHud(): void {
   lanPanel.hidden = waitingLan;
   lanWaiting.hidden = !waitingLan;
   startSim.hidden = waitingLan;
-  roomCode.parentElement?.toggleAttribute("hidden", browserPeerRelay);
-  lanInviteLabel.hidden = !browserPeerRelay;
+  lanEntry.hidden = lanSetupIntent !== "idle";
+  lanSetup.hidden = lanSetupIntent === "idle";
+  lanSetupConfirm.textContent =
+    lanSetupIntent === "join" ? t("copy.lobby.lanJoinConfirm") : t("copy.lobby.lanOpen");
+  const joinSetup = lanSetupIntent === "join";
+  roomCode.parentElement?.toggleAttribute("hidden", !joinSetup || browserPeerRelay);
+  lanInviteLabel.hidden = !joinSetup || !browserPeerRelay;
   lanGuestHandshake.hidden = guestAnswer.length === 0;
   lanGuestAnswer.value = guestAnswer;
   if (waitingLan && snapshot.lan) {
@@ -1264,6 +1288,7 @@ async function runLanAction(action: () => Promise<void>): Promise<void> {
   lanBusy = true;
   hostLan.disabled = true;
   joinLan.disabled = true;
+  lanSetupConfirm.disabled = true;
   try {
     await action();
   } catch (error) {
@@ -1274,6 +1299,7 @@ async function runLanAction(action: () => Promise<void>): Promise<void> {
     lanBusy = false;
     hostLan.disabled = false;
     joinLan.disabled = false;
+    lanSetupConfirm.disabled = false;
   }
 }
 
@@ -1285,45 +1311,74 @@ async function requireSession(): Promise<ContestSession> {
   return session;
 }
 
-hostLan.addEventListener("click", () => {
+function closeLanSetup(): void {
+  lanSetupIntent = "idle";
+  paint();
+}
+
+function openLanSetup(intent: Exclude<LanSetupIntent, "idle">): void {
   oraclePicker.hidden = true;
   resetOracleQuest();
-  void runLanAction(async () => {
-    const active = await requireSession();
-    const urls = await prepareLan();
-    hostInvite = "";
-    guestAnswer = "";
-    lanAnswer.value = "";
-    if (browserPeerRelay) {
-      if (!pagesLan) {
-        throw new Error(COPY.lobby.sessionFailed);
-      }
-      await pagesLan.prepareHost();
-    }
-    await active.hostLan(whiteName.value, urls);
-    if (browserPeerRelay) {
-      if (!pagesLan) {
-        throw new Error(COPY.lobby.sessionFailed);
-      }
-      const code = active.snapshot().lan?.roomCode;
-      if (!code) {
-        throw new Error(COPY.lobby.sessionFailed);
-      }
-      try {
-        hostInvite = await pagesLan.beginHostOffer(code);
-      } catch (error) {
-        await active.leaveToLobby();
-        throw handshakeError(error);
-      }
-      paint();
-    }
+  lanSetupIntent = intent;
+  lanName.value = defaultLanChampionName(intent, {
+    white: t("copy.players.white"),
+    black: t("copy.players.black"),
   });
+  lanNote.hidden = true;
+  paint();
+}
+
+hostLan.addEventListener("click", () => {
+  openLanSetup("host");
 });
 joinLan.addEventListener("click", () => {
-  oraclePicker.hidden = true;
-  resetOracleQuest();
+  openLanSetup("join");
+});
+lanSetupCancel.addEventListener("click", () => {
+  closeLanSetup();
+});
+lanSetupConfirm.addEventListener("click", () => {
+  if (lanSetupIntent !== "host" && lanSetupIntent !== "join") {
+    throw new Error("LAN setup confirm requires a host or join intent");
+  }
+  const intent = lanSetupIntent;
+  const champion = resolveLanChampionName(lanName.value, intent, {
+    white: t("copy.players.white"),
+    black: t("copy.players.black"),
+  });
   void runLanAction(async () => {
     const active = await requireSession();
+    if (intent === "host") {
+      const urls = await prepareLan();
+      hostInvite = "";
+      guestAnswer = "";
+      lanAnswer.value = "";
+      if (browserPeerRelay) {
+        if (!pagesLan) {
+          throw new Error(COPY.lobby.sessionFailed);
+        }
+        await pagesLan.prepareHost();
+      }
+      await active.hostLan(champion, urls);
+      lanSetupIntent = "idle";
+      if (browserPeerRelay) {
+        if (!pagesLan) {
+          throw new Error(COPY.lobby.sessionFailed);
+        }
+        const code = active.snapshot().lan?.roomCode;
+        if (!code) {
+          throw new Error(COPY.lobby.sessionFailed);
+        }
+        try {
+          hostInvite = await pagesLan.beginHostOffer(code);
+        } catch (error) {
+          await active.leaveToLobby();
+          throw handshakeError(error);
+        }
+        paint();
+      }
+      return;
+    }
     await prepareLan();
     if (browserPeerRelay) {
       if (!pagesLan) {
@@ -1336,14 +1391,16 @@ joinLan.addEventListener("click", () => {
       try {
         const prepared = await pagesLan.prepareGuest(invite);
         guestAnswer = prepared.answer;
+        lanSetupIntent = "idle";
         paint();
-        await active.joinLan(prepared.code, blackName.value);
+        await active.joinLan(prepared.code, champion);
       } catch (error) {
         throw handshakeError(error);
       }
       return;
     }
-    await active.joinLan(roomCode.value, blackName.value);
+    await active.joinLan(roomCode.value, champion);
+    lanSetupIntent = "idle";
   });
 });
 lanAcceptAnswer.addEventListener("click", () => {
@@ -1388,6 +1445,7 @@ function cancelPagesHandshake(): void {
   hostInvite = "";
   guestAnswer = "";
   lanAnswer.value = "";
+  lanSetupIntent = "idle";
   void session?.leaveToLobby();
 }
 lanCancel.addEventListener("click", () => {
@@ -1397,7 +1455,9 @@ lanGuestCancel.addEventListener("click", () => {
   cancelPagesHandshake();
 });
 startSim.addEventListener("click", () => {
+  lanSetupIntent = "idle";
   oraclePicker.hidden = false;
+  paint();
   const compact = isCompactViewport(window.innerWidth, window.innerHeight);
   window.requestAnimationFrame(() => {
     scrollOracleGodsIntoView(oracleGods, compact);
@@ -1424,6 +1484,7 @@ lobbyReturn.addEventListener("click", () => {
   simulationMatchId = null;
   resetOracleQuest();
   oraclePicker.hidden = true;
+  lanSetupIntent = "idle";
   sanctuaryOpen = true;
   stopGodMove();
   hostInvite = "";

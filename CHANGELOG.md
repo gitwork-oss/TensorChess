@@ -2,6 +2,20 @@
 
 Versions use `0.MINOR.name`. The name marks the release theme.
 
+## 0.15.lobby — 2026-12-24
+
+The sanctuary puts Consult the oracle first and asks for a LAN name only when hosting or joining.
+
+### Lobby
+
+- Removed the unused Olympian and Underworld champion fields from the main sanctuary
+- **Consult the oracle** sits above Host and Join on desktop and compact screens
+- Host and Join collect **Your name** only after those buttons are tapped
+
+### Docs
+
+- Sanctuary order and LAN name-step checks in [`TESTING_PLAYBOOK.md`](TESTING_PLAYBOOK.md)
+
 ## 0.14.seek — 2026-12-24
 
 On compact screens, Consult the oracle scrolls the four gods into view.

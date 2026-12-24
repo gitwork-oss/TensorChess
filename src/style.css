@@ -525,7 +525,10 @@ body,
 #lan-invite-label[hidden],
 #lan-guest-handshake[hidden],
 #lan-host-handshake[hidden],
-#lan-host-tab[hidden] {
+#lan-host-tab[hidden],
+#lan-entry[hidden],
+#lan-setup[hidden],
+#room-code-wrap[hidden] {
   display: none;
 }
 
@@ -770,6 +773,10 @@ body,
     grid-template-columns: 1fr 1fr;
   }
 
+  #oracle-actions {
+    grid-template-columns: 1fr;
+  }
+
   .favor-row {
     grid-template-columns: 84px 1fr 36px;
   }
@@ -817,18 +824,5 @@ body,
   #app.is-lobby .overlay-card {
     display: flex;
     flex-direction: column;
-  }
-
-  #app.is-lobby .sanctuary-threshold {
-    order: 0;
-  }
-
-  #app.is-lobby .lan-panel,
-  #app.is-lobby .lan-waiting {
-    order: 1;
-  }
-
-  #app.is-lobby .overlay-card > *:not(.sanctuary-threshold):not(.lan-panel):not(.lan-waiting) {
-    order: 2;
   }
 }

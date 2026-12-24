@@ -36,7 +36,7 @@ Integration-style security tests: `src/match/__tests__/lanSecurity.integration.t
 | Area | Also verify |
 | --- | --- |
 | `engine/`, `rank/`, `net/`, `persist/` | Focused tests in that package; no browser required unless the host adapter changed |
-| Lobby, HUD, sanctuary, oracle | Browser pass on `npm run dev`; on a compact viewport, **Consult the oracle** scrolls the gods into view, and after a match **Return to lobby** is visible without opening Match |
+| Lobby, HUD, sanctuary, oracle | Browser pass on `npm run dev`; sanctuary shows **Consult the oracle** above LAN, Host/Join asks for **Your name**, compact Consult scrolls the gods into view, and after a match **Return to lobby** is visible without opening Match |
 | Copy or locales | [`COPY_I18N_PLAYBOOK.md`](COPY_I18N_PLAYBOOK.md); `npm test` (catalog tests) |
 | LAN relay, join URL, addresses | [`NETWORK_PLAYBOOK.md`](NETWORK_PLAYBOOK.md); `npm run lan` and `/lan-info` |
 | LAN / WebRTC security parsers | `npm test` (`net/src/__tests__/gameState.test.ts`, `src/match/__tests__/lanSecurity.integration.test.ts`) |
@@ -69,10 +69,11 @@ Report that in the PR if CI ever shows the same failure.
 ## Browser smoke (manual)
 
 1. Leave or enter the sanctuary and confirm the overlay behavior
-2. Start an oracle contest or resume a saved match if persistence changed
-3. On a phone-sized viewport, tap **Consult the oracle** and confirm the lobby scrolls the four gods into view
-4. On a phone-sized viewport, finish a contest and confirm **Return to lobby** is visible in the collapsed HUD, then tap it and confirm the sanctuary overlay returns
-5. For multiplayer work, run the path documented in [`NETWORK_PLAYBOOK.md`](NETWORK_PLAYBOOK.md)
+2. Confirm the sanctuary shows **Consult the oracle** above Host/Join, with no Olympian/Underworld name fields until LAN setup
+3. Start an oracle contest or resume a saved match if persistence changed
+4. On a phone-sized viewport, tap **Consult the oracle** and confirm the lobby scrolls the four gods into view
+5. On a phone-sized viewport, finish a contest and confirm **Return to lobby** is visible in the collapsed HUD, then tap it and confirm the sanctuary overlay returns
+6. For multiplayer work, run the path documented in [`NETWORK_PLAYBOOK.md`](NETWORK_PLAYBOOK.md)
 
 ## Release
 

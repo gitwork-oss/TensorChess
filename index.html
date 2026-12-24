@@ -172,27 +172,37 @@
             <li><span class="god-dot athena"></span>Athena</li>
             <li><span class="god-dot zeus"></span>Zeus</li>
           </ul>
-          <label>
-            <span id="white-label">Olympian champion</span>
-            <input id="white-name" type="text" maxlength="24" value="Olympian" />
-          </label>
-          <label>
-            <span id="black-label">Underworld champion</span>
-            <input id="black-name" type="text" maxlength="24" value="Hades" />
-          </label>
+          <div class="lobby-actions" id="oracle-actions">
+            <button id="start-sim" type="button">Consult the oracle</button>
+          </div>
+          <div id="oracle-picker" class="oracle-picker" hidden>
+            <p id="oracle-title"></p>
+            <div id="oracle-gods" class="oracle-gods"></div>
+            <button id="oracle-cancel" type="button"></button>
+          </div>
           <div class="lan-panel" id="lan-panel">
-            <div class="lobby-actions">
+            <div class="lobby-actions" id="lan-entry">
               <button id="host-lan" type="button">Host a LAN contest</button>
               <button id="join-lan" type="button">Join a LAN contest</button>
             </div>
-            <label>
-              <span id="room-code-label">Room code</span>
-              <input id="room-code" type="text" maxlength="4" autocomplete="off" spellcheck="false" />
-            </label>
-            <label id="lan-invite-label" hidden>
-              <span id="lan-paste-invite-label">Paste invite</span>
-              <textarea id="lan-invite" rows="3" autocomplete="off" spellcheck="false"></textarea>
-            </label>
+            <div id="lan-setup" hidden>
+              <label>
+                <span id="lan-name-label">Your name</span>
+                <input id="lan-name" type="text" maxlength="24" value="Olympian" />
+              </label>
+              <label id="room-code-wrap">
+                <span id="room-code-label">Room code</span>
+                <input id="room-code" type="text" maxlength="4" autocomplete="off" spellcheck="false" />
+              </label>
+              <label id="lan-invite-label" hidden>
+                <span id="lan-paste-invite-label">Paste invite</span>
+                <textarea id="lan-invite" rows="3" autocomplete="off" spellcheck="false"></textarea>
+              </label>
+              <div class="lobby-actions">
+                <button id="lan-setup-confirm" type="button">Open contest</button>
+                <button id="lan-setup-cancel" type="button">Back</button>
+              </div>
+            </div>
             <div id="lan-guest-handshake" hidden>
               <p id="lan-guest-answer-hint">Send this answer back to the host.</p>
               <label>
@@ -227,14 +237,6 @@
             </div>
             <p id="lan-waiting-copy">Waiting for the underworld champion</p>
             <button id="lan-cancel" type="button">Cancel LAN contest</button>
-          </div>
-          <div class="lobby-actions">
-            <button id="start-sim" type="button">Consult the oracle</button>
-          </div>
-          <div id="oracle-picker" class="oracle-picker" hidden>
-            <p id="oracle-title"></p>
-            <div id="oracle-gods" class="oracle-gods"></div>
-            <button id="oracle-cancel" type="button"></button>
           </div>
           <h3 id="lobby-saved">Saved contests</h3>
           <div id="saved-matches" class="saved-matches"></div>
