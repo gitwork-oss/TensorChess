@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { createGame } from "../../../engine/src/index.ts";
 import {
+  MAX_LAN_MESSAGE_CHARS,
   decodeJson,
   encodeMessage,
   isRoomCode,
@@ -30,21 +32,39 @@ describe("LAN protocol", () => {
     );
     expect(() => parseServerMessage({ type: "created", seat: "black" })).toThrow(/created.seat/);
     expect(() => parseServerMessage({ type: "state", state: { current: "white", phase: "chess" } })).toThrow(
-      /history/,
+      /state\.(pieces|players|turn)/,
     );
+    expect(() =>
+      parseServerMessage({
+        type: "state",
+        state: { current: "black", phase: "chess" },
+        history: [],
+      }),
+    ).toThrow(/state\.(pieces|players|turn)/);
+    expect(() =>
+      parseServerMessage({
+        type: "state",
+        state: createGame(),
+      }),
+    ).toThrow(/history/);
   });
 
   it("round-trips a state broadcast with command history", () => {
+    const state = createGame();
     const parsed = parseServerMessage({
       type: "state",
-      state: { current: "black", phase: "chess" },
+      state,
       history: [{ type: "SkipTwist" }],
     });
     expect(parsed).toEqual({
       type: "state",
-      state: { current: "black", phase: "chess" },
+      state,
       history: [{ type: "SkipTwist" }],
     });
+  });
+
+  it("rejects oversized LAN payloads before parsing JSON", () => {
+    expect(() => decodeJson("x".repeat(MAX_LAN_MESSAGE_CHARS + 1))).toThrow(/too large/);
   });
 
   it("normalizes room codes and rejects ambiguous characters", () => {

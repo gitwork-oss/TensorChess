@@ -34,4 +34,8 @@ describe("LAN invites", () => {
       `https://gitwork-oss.github.io/TensorChess/#lan=${encoded}`,
     );
   });
+
+  it("ignores malformed hash encoding", () => {
+    expect(inviteFromLocationHash("#lan=%E0%A4%A")).toBeNull();
+  });
 });

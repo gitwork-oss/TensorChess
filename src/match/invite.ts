@@ -11,6 +11,7 @@ export type LanInvite = {
 };
 
 const HASH_PREFIX = "lan=";
+export const MAX_LAN_INVITE_CHARS = 65_536;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
@@ -69,6 +70,9 @@ export function decodeLanInvite(raw: string): LanInvite {
   if (compact.length === 0) {
     throw new Error("Invite is empty");
   }
+  if (compact.length > MAX_LAN_INVITE_CHARS) {
+    throw new Error("Invite is too large");
+  }
   let parsed: unknown;
   try {
     parsed = JSON.parse(fromBase64Url(compact)) as unknown;
@@ -112,7 +116,17 @@ export function inviteFromLocationHash(hash: string): string | null {
     return null;
   }
   const value = trimmed.slice(HASH_PREFIX.length).trim();
-  return value.length > 0 ? decodeURIComponent(value) : null;
+  if (value.length === 0) {
+    return null;
+  }
+  if (value.length > MAX_LAN_INVITE_CHARS) {
+    return null;
+  }
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return null;
+  }
 }
 
 export function inviteLink(pageUrl: string, invite: string): string {

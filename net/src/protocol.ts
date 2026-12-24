@@ -1,9 +1,14 @@
-import type { CellId, Command, GameState, PlayerId } from "../../engine/src/index.ts";
+import type { Command, GameState, PlayerId } from "../../engine/src/index.ts";
+import { parseCell } from "./cells.ts";
+import { parseGameState } from "./gameState.ts";
 
 export const LAN_SOCKET_PATH = "/lan";
 export const LAN_INFO_PATH = "/lan-info";
 export const ROOM_CODE_LENGTH = 4;
 export const ROOM_CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+export const MAX_LAN_MESSAGE_CHARS = 65_536;
+
+export { parseCell } from "./cells.ts";
 
 export type ClientMessage =
   | { type: "create"; name: string }
@@ -59,21 +64,6 @@ function readNumber(value: unknown, label: string): number {
     throw new Error(`${label} must be a finite number`);
   }
   return value;
-}
-
-function parseCell(value: unknown, label: string): CellId {
-  if (!isRecord(value)) {
-    throw new Error(`${label} must be a cell`);
-  }
-  const face = readNumber(value.face, `${label}.face`);
-  const index = readNumber(value.index, `${label}.index`);
-  if (!Number.isInteger(face) || face < 0 || face > 3) {
-    throw new Error(`${label}.face is out of range`);
-  }
-  if (!Number.isInteger(index) || index < 0 || index > 63) {
-    throw new Error(`${label}.index is out of range`);
-  }
-  return { face, index };
 }
 
 export function parseCommand(value: unknown): Command {
@@ -140,24 +130,6 @@ function parseSeats(value: unknown): Record<PlayerId, string> {
     white: readString(value.white, "seats.white"),
     black: readString(value.black, "seats.black"),
   };
-}
-
-function parseGameState(value: unknown): GameState {
-  if (!isRecord(value)) {
-    throw new Error("state must be an object");
-  }
-  if (value.current !== "white" && value.current !== "black") {
-    throw new Error("state.current is invalid");
-  }
-  if (
-    value.phase !== "chess" &&
-    value.phase !== "buy" &&
-    value.phase !== "twist" &&
-    value.phase !== "ended"
-  ) {
-    throw new Error("state.phase is invalid");
-  }
-  return value as GameState;
 }
 
 function parseHistory(value: unknown): Command[] {
@@ -234,6 +206,9 @@ export function encodeMessage(message: ClientMessage | ServerMessage): string {
 }
 
 export function decodeJson(text: string): unknown {
+  if (text.length > MAX_LAN_MESSAGE_CHARS) {
+    throw new Error("LAN message is too large");
+  }
   return JSON.parse(text) as unknown;
 }
 

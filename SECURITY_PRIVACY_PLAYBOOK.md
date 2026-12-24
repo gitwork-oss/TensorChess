@@ -25,6 +25,13 @@ TensorChess on GitHub Pages is a static client. There is no project-owned game s
 
 - The top bar may link to Ko-fi for voluntary tips. That opens a third-party site in a new tab. Ko-fi and PayPal process any payment. TensorChess does not handle money or track those visits
 
+## LAN and WebRTC hardening
+
+- LAN and data-channel JSON is capped at 65,536 characters before `JSON.parse`
+- Server `GameState` payloads must pass strict structural validation in `net/src/gameState.ts`
+- Room codes use `crypto.getRandomValues` in `net/src/relay.ts`
+- Pages invite blobs in the location hash are length-limited and ignore malformed `decodeURIComponent` input
+
 ## Reporting issues
 
 If you find a security problem in this repository, open a private advisory on GitHub for `gitwork-oss/TensorChess` or contact the maintainers through the channel listed in [`SECURITY.md`](SECURITY.md).

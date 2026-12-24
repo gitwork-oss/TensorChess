@@ -2,6 +2,28 @@
 
 Versions use `0.MINOR.name`. The name marks the release theme.
 
+## 0.11.harden — 2026-12-24
+
+LAN and WebRTC protocol hardening plus security integration tests.
+
+### Net
+
+- Strict [`net/src/gameState.ts`](net/src/gameState.ts) validation for broadcast state
+- [`net/src/cells.ts`](net/src/cells.ts) shared cell parsing; [`net/src/protocol.ts`](net/src/protocol.ts) caps JSON at 65,536 characters
+- Room codes use `crypto.getRandomValues` in [`net/src/relay.ts`](net/src/relay.ts)
+
+### Host
+
+- Pages invite blobs are size-limited; malformed `#lan=` hash encoding is ignored ([`src/match/invite.ts`](src/match/invite.ts))
+
+### Tests
+
+- [`net/src/__tests__/gameState.test.ts`](net/src/__tests__/gameState.test.ts), updated protocol tests, [`src/match/__tests__/lanSecurity.integration.test.ts`](src/match/__tests__/lanSecurity.integration.test.ts)
+
+### Docs
+
+- Threat model in [`NETWORK_PLAYBOOK.md`](NETWORK_PLAYBOOK.md); limits in [`SECURITY_PRIVACY_PLAYBOOK.md`](SECURITY_PRIVACY_PLAYBOOK.md) and [`TESTING_PLAYBOOK.md`](TESTING_PLAYBOOK.md)
+
 ## 0.10.gratitude — 2026-12-24
 
 Ko-fi support for voluntary tips.

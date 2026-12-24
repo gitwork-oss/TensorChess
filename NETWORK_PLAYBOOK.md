@@ -208,6 +208,21 @@ npm run lan
 - `src/match/hostRelayTransport.ts`: in-tab `LanRelay` for a Pages host
 - `src/match/pagesLan.ts`, `src/match/webrtcPeer.ts`, `src/match/invite.ts`: Pages invite handshake and data channel
 
+## Threat model (read before untrusted Wi-Fi)
+
+TensorChess LAN play is built for friends on a trusted network or a deliberate Pages invite between two champions. It is not a hardened multiplayer backend.
+
+| Risk | Pages (WebRTC) | `npm run lan` |
+| --- | --- | --- |
+| Join credential | The invite and answer blobs are join capabilities. Anyone with the blob can try to complete the handshake. The host must paste and accept the guest answer. | The four-character room code is short. The first guest on that code takes the seat. |
+| Authority | The host browser runs `LanRelay`. Guests only send commands; the relay applies engine rules and turn checks. | Same relay logic on the LAN WebSocket. There is no TLS on local `ws://`. |
+| Malformed wire data | Client and server messages are size-capped and parsed strictly. Invalid state shapes are rejected before they update the session. | Same parsers on the socket. |
+| Host dishonesty | A malicious host can always lie outside the protocol. Guests trust state broadcasts from the host path. | Same. |
+
+Do not run `npm run lan` on coffee-shop or conference Wi-Fi unless you accept neighbor join attempts. Prefer Pages invites shared privately if you need cross-network play without exposing a LAN relay.
+
+Protocol limits and parsers live in `net/src/protocol.ts`, `net/src/gameState.ts`, and `net/src/cells.ts`. Security-focused Vitest coverage lives in `net/src/__tests__/gameState.test.ts`, `net/src/__tests__/protocol.test.ts`, and `src/match/__tests__/lanSecurity.integration.test.ts`.
+
 ## Confirmed after the follow-up session
 
 - Two browser tabs on the host machine can host and join a `npm run lan` contest. The waiting room prints the Wi-Fi URL.

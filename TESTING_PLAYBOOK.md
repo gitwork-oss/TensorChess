@@ -21,6 +21,7 @@ Pages CI runs the same two commands on pushes to `main`.
 | Lobby, HUD, sanctuary, oracle | Browser pass on `npm run dev` |
 | Copy or locales | [`COPY_I18N_PLAYBOOK.md`](COPY_I18N_PLAYBOOK.md); `npm test` (catalog tests) |
 | LAN relay, join URL, addresses | [`NETWORK_PLAYBOOK.md`](NETWORK_PLAYBOOK.md); `npm run lan` and `/lan-info` |
+| LAN / WebRTC security parsers | `npm test` (`net/src/__tests__/gameState.test.ts`, `src/match/__tests__/lanSecurity.integration.test.ts`) |
 | Pages invite, WebRTC | [`NETWORK_PLAYBOOK.md`](NETWORK_PLAYBOOK.md) Pages section; Pages base preview from [`LOCAL_DEV_PLAYBOOK.md`](LOCAL_DEV_PLAYBOOK.md) |
 | Ship / version bump | [`SHIPPING_PLAYBOOK.md`](SHIPPING_PLAYBOOK.md) |
 

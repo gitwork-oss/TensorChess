@@ -42,9 +42,14 @@ function cleanName(value: string, fallback: string): string {
 }
 
 function randomCode(): string {
+  if (ROOM_CODE_ALPHABET.length === 0) {
+    throw new Error("room code alphabet is empty");
+  }
+  const bytes = new Uint8Array(ROOM_CODE_LENGTH);
+  crypto.getRandomValues(bytes);
   let code = "";
-  for (let index = 0; index < ROOM_CODE_LENGTH; index += 1) {
-    const pick = Math.floor(Math.random() * ROOM_CODE_ALPHABET.length);
+  for (const byte of bytes) {
+    const pick = byte % ROOM_CODE_ALPHABET.length;
     const char = ROOM_CODE_ALPHABET[pick];
     if (!char) {
       throw new Error("room code alphabet is empty");
