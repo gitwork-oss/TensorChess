@@ -69,23 +69,7 @@
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
-    <audio id="bgm" src="./audio/tendts-cosmic-swimmer.mp3" autoplay loop preload="auto" playsinline></audio>
-    <script>
-      (() => {
-        const audio = document.getElementById("bgm");
-        if (!(audio instanceof HTMLAudioElement)) {
-          return;
-        }
-        audio.volume = 0.15;
-        const kick = () => {
-          audio.play().catch(() => {});
-        };
-        kick();
-        audio.addEventListener("canplay", kick, { once: true });
-        window.addEventListener("load", kick);
-        window.addEventListener("pageshow", kick);
-      })();
-    </script>
+    <audio id="bgm" preload="auto" playsinline></audio>
     <div id="app" class="is-lobby">
       <canvas id="board"></canvas>
       <header class="topbar">
@@ -313,14 +297,15 @@
         <nav id="language-switcher" class="language-switcher" aria-label="Language"></nav>
       </footer>
       <div class="infinity-dock">
-        <button id="infinity" class="infinity" type="button" aria-pressed="false" aria-label="Play Tendts Cosmic Swimmer">
+        <button id="infinity" class="infinity" type="button" aria-pressed="false" aria-label="Play music">
           <canvas id="infinity-curve"></canvas>
-          <span class="infinity-credit" id="infinity-credit">Tendts · Cosmic Swimmer</span>
+          <span class="infinity-credit" id="infinity-credit"></span>
         </button>
         <label class="infinity-volume">
           <span id="volume-label">Volume</span>
           <input id="bgm-volume" type="range" min="0" max="1" step="0.01" value="0.42" />
         </label>
+        <span class="infinity-fairness" id="infinity-fairness"></span>
       </div>
     </div>
     <script type="module" src="/src/main.ts"></script>

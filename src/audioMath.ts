@@ -1,5 +1,4 @@
-export const COSMIC_SWIMMER_BPM = 114;
-/** One infinity lap every two bars of the original 114 BPM mix. */
+/** One infinity lap every two bars of the current track. */
 export const BEATS_PER_INFINITY_LOOP = 8;
 export const BEATS_PER_PULSE = 2;
 export const VOLUME_FLOOR = 0.05;
@@ -25,20 +24,28 @@ export function volumeFromControl(control: number): number {
   return VOLUME_FLOOR + (VOLUME_CEIL - VOLUME_FLOOR) * unit;
 }
 
-export function beatsAt(timeSec: number, bpm = COSMIC_SWIMMER_BPM): number {
+function assertBpm(bpm: number): void {
+  if (!(bpm > 0) || !Number.isFinite(bpm)) {
+    throw new Error(`invalid bpm: ${bpm}`);
+  }
+}
+
+export function beatsAt(timeSec: number, bpm: number): number {
+  assertBpm(bpm);
   return (Math.max(0, timeSec) * bpm) / 60;
 }
 
-export function infinityThetaAt(timeSec: number, bpm = COSMIC_SWIMMER_BPM): number {
+export function infinityThetaAt(timeSec: number, bpm: number): number {
   const loops = beatsAt(timeSec, bpm) / BEATS_PER_INFINITY_LOOP;
   return (loops - Math.floor(loops)) * Math.PI * 2;
 }
 
-export function beatPulse(timeSec: number, bpm = COSMIC_SWIMMER_BPM): number {
+export function beatPulse(timeSec: number, bpm: number): number {
   const phase = (beatsAt(timeSec, bpm) / BEATS_PER_PULSE) % 1;
   return Math.exp(-phase * 5);
 }
 
-export function barDurationSec(bpm = COSMIC_SWIMMER_BPM): number {
+export function barDurationSec(bpm: number): number {
+  assertBpm(bpm);
   return (BEATS_PER_INFINITY_LOOP * 60) / bpm;
 }

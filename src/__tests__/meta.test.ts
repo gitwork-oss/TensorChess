@@ -34,6 +34,12 @@ describe("document meta", () => {
     expect(html.indexOf('id="language-switcher"')).toBeGreaterThan(html.indexOf("</header>"));
   });
 
+  it("does not ship the Tendts recording", () => {
+    expect(html).not.toContain("tendts-cosmic-swimmer");
+    expect(html).not.toContain("Tendts");
+    expect(html).toContain('id="infinity-fairness"');
+  });
+
   it("uses the seal as favicon and Open Graph image", () => {
     expect(html).toContain('rel="icon" href="/favicon.ico"');
     expect(html).toContain('rel="apple-touch-icon" href="/apple-touch-icon.png"');

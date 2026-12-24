@@ -174,12 +174,13 @@
     }
   },
   "music": {
-    "play": "Play Tendts Cosmic Swimmer",
-    "stop": "Stop Tendts Cosmic Swimmer",
+    "play": "Play music",
+    "stop": "Stop music",
     "playTitle": "Click to play music",
     "stopTitle": "Click to stop music",
     "volume": "Volume",
-    "credit": "Tendts · Cosmic Swimmer"
+    "credit": "{title} · {artist}",
+    "fairness": "Fair shuffle {hash}"
   },
   "lead": {
     "white": "white",

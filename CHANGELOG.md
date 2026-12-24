@@ -2,6 +2,22 @@
 
 Versions use `0.MINOR.name`. The name marks the release theme.
 
+## 0.21.playlist — 2026-12-24
+
+The lobby plays a 10-track Creative Commons playlist. Each finished track advances by a committed hash shuffle. Cosmic Swimmer stays out until written redistribution permission is filed.
+
+### Music
+
+- The unlicensed Tendts recording is removed from the repo and Pages
+- Kevin MacLeod tracks from incompetech ship under CC BY 4.0, with dock credit and [`public/audio/CREDITS.md`](public/audio/CREDITS.md)
+- Infinity motion follows the current track BPM
+- Next song uses a SHA-256 seed commitment, HMAC rejection sampling, and a bag that plays each of the 10 tracks before any repeat
+- Music labels in all seven catalogs are generic play/stop plus `{title} · {artist}`
+
+### Docs
+
+- [`COPYRIGHT_PLAYBOOK.md`](COPYRIGHT_PLAYBOOK.md) records redistribution rules, Cosmic Swimmer, and CC BY credits
+
 ## 0.20.shade — 2026-12-24
 
 VS CPU and Consult the oracle keep the darker shade while their pickers stay open.

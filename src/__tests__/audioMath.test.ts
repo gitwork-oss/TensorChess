@@ -26,15 +26,21 @@ describe("sigmoid volume", () => {
 });
 
 describe("song tempo", () => {
-  it("locks one infinity loop to two 114 BPM bars", () => {
-    expect(barDurationSec()).toBeCloseTo(480 / 114);
-    expect(infinityThetaAt(0)).toBeCloseTo(0);
-    expect(infinityThetaAt(barDurationSec())).toBeCloseTo(0);
-    expect(infinityThetaAt(barDurationSec() / 2)).toBeCloseTo(Math.PI);
+  it("locks one infinity loop to two bars of the current BPM", () => {
+    expect(barDurationSec(114)).toBeCloseTo(480 / 114);
+    expect(barDurationSec(93)).toBeCloseTo(480 / 93);
+    expect(infinityThetaAt(0, 93)).toBeCloseTo(0);
+    expect(infinityThetaAt(barDurationSec(93), 93)).toBeCloseTo(0);
+    expect(infinityThetaAt(barDurationSec(93) / 2, 93)).toBeCloseTo(Math.PI);
   });
 
   it("peaks the beat pulse on the downbeat", () => {
-    expect(beatPulse(0)).toBeCloseTo(1);
-    expect(beatPulse(0.2)).toBeLessThan(beatPulse(0));
+    expect(beatPulse(0, 126)).toBeCloseTo(1);
+    expect(beatPulse(0.2, 126)).toBeLessThan(beatPulse(0, 126));
+  });
+
+  it("rejects a missing tempo", () => {
+    expect(() => barDurationSec(0)).toThrow(/invalid bpm/);
+    expect(() => infinityThetaAt(1, Number.NaN)).toThrow(/invalid bpm/);
   });
 });

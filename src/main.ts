@@ -122,7 +122,7 @@ import {
 import { paintGitworkCopyright } from "./footer.ts";
 
 bootLocale(localStorage);
-bootAmbience();
+void bootAmbience();
 
 const canvasEl = document.querySelector<HTMLCanvasElement>("#board");
 const appEl = document.querySelector<HTMLDivElement>("#app");
@@ -487,7 +487,6 @@ const lobbySaved = lobbySavedEl;
 const favorWhiteLabel = favorWhiteLabelEl;
 const favorBlackLabel = favorBlackLabelEl;
 const volumeLabel = volumeLabelEl;
-const infinityCredit = infinityCreditEl;
 const metaDescription = metaDescriptionEl;
 
 const LANGUAGE_SHORT: Record<AppLocale, string> = {
@@ -902,7 +901,7 @@ function paintStaticCopy(previousLocale: AppLocale = currentLocale()): void {
   leaveSanctuary.setAttribute("aria-label", t("copy.lobby.leaveSanctuary"));
   sanctuaryReturn.textContent = t("copy.lobby.enterSanctuary");
   volumeLabel.textContent = t("music.volume");
-  infinityCredit.textContent = t("music.credit");
+  refreshAmbienceCopy();
   favorWhiteLabel.textContent = t("copy.players.white");
   favorBlackLabel.textContent = t("copy.players.black");
   if (lanSetupIntent === "host" || lanSetupIntent === "join") {

@@ -2,7 +2,7 @@
 
 A 3D chess game on the four triangular planes of a tetrahedron.
 
-Version: `0.20.shade`
+Version: `0.21.playlist`
 
 Changelog: [`CHANGELOG.md`](CHANGELOG.md)
 
@@ -58,7 +58,7 @@ After the turn limit, the winner is the player with the higher LIFE score, shown
 
 ## Ambience
 
-The original **Tendts — Cosmic Swimmer** track loops in the background at 114 BPM. The infinity ball completes one lap every two bars and pulses on the half-note. Playback gain is mapped through a sigmoid and clamped below device volume. Click the infinity sign to stop the music.
+The lobby plays a 10-track Creative Commons playlist of ancestral and ritual rhythms by Kevin MacLeod. Each track uses its catalog BPM so the infinity ball completes one lap every two bars and pulses on the half-note. When a track ends, a hash shuffle picks the next song from the remaining bag. The dock shows the SHA-256 commitment for that shuffle. Playback gain is mapped through a sigmoid and clamped below device volume. Click the infinity sign to stop the music. Track rights live in [`COPYRIGHT_PLAYBOOK.md`](COPYRIGHT_PLAYBOOK.md).
 
 ## LAN 2 player
 
@@ -70,6 +70,7 @@ Playbooks:
 - [`NETWORK_PLAYBOOK.md`](NETWORK_PLAYBOOK.md): host, join, Wi-Fi addresses, Pages invite handshake
 - [`TESTING_PLAYBOOK.md`](TESTING_PLAYBOOK.md): checks before a PR or release
 - [`SHIPPING_PLAYBOOK.md`](SHIPPING_PLAYBOOK.md): version, deploy, live-build confirmation
+- [`COPYRIGHT_PLAYBOOK.md`](COPYRIGHT_PLAYBOOK.md): music rights, Cosmic Swimmer, and CC BY credits
 
 Match storage lives in [`persist/`](persist/) behind a `MatchRepository` interface. Oracle contests are written through that adapter so they can be resumed later.
 
@@ -121,4 +122,4 @@ Read [`CONTRIBUTING.md`](CONTRIBUTING.md) for the project rules and how to open 
 
 Source code and documentation are licensed under the [MIT License](LICENSE).
 
-Background music and other bundled assets may have separate terms. See [`CONTENT_PLAYBOOK.md`](CONTENT_PLAYBOOK.md).
+Background music and other bundled assets may have separate terms. See [`CONTENT_PLAYBOOK.md`](CONTENT_PLAYBOOK.md) and [`COPYRIGHT_PLAYBOOK.md`](COPYRIGHT_PLAYBOOK.md).

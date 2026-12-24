@@ -174,12 +174,13 @@
     }
   },
   "music": {
-    "play": "Odtwórz Tendts Cosmic Swimmer",
-    "stop": "Zatrzymaj Tendts Cosmic Swimmer",
+    "play": "Odtwórz muzykę",
+    "stop": "Zatrzymaj muzykę",
     "playTitle": "Kliknij, aby odtworzyć muzykę",
     "stopTitle": "Kliknij, aby zatrzymać muzykę",
     "volume": "Głośność",
-    "credit": "Tendts · Cosmic Swimmer"
+    "credit": "{title} · {artist}",
+    "fairness": "Uczciwe losowanie {hash}"
   },
   "lead": {
     "white": "białe",

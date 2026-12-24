@@ -8,17 +8,18 @@ TensorChess source and documentation are under the [MIT License](LICENSE) unless
 
 ## Background music
 
-The lobby loops **Tendts · Cosmic Swimmer** from:
+The lobby plays a 10-track Creative Commons playlist of ancestral and ritual rhythms. Files live under [`public/audio/`](public/audio/). Catalog metadata lives in [`src/playlist.ts`](src/playlist.ts). Credits live in [`public/audio/CREDITS.md`](public/audio/CREDITS.md). The infinity dock shows the track that is playing.
 
-- File: [`public/audio/tendts-cosmic-swimmer.mp3`](public/audio/tendts-cosmic-swimmer.mp3)
-- Credit in UI: `music.credit` in catalogs and the infinity control in [`index.html`](index.html)
+The next track comes from the hash shuffle in [`src/fairShuffle.ts`](src/fairShuffle.ts). Each browser commits to a seed, then draws without replacement until the bag of 10 is empty.
 
-The MIT license applies to the **code** that plays the file. It does **not** automatically grant rights to redistribute or remix the **recording**.
+**Tendts · Cosmic Swimmer** is not in the playlist. That commercial recording stays out until written redistribution permission is filed. See [`COPYRIGHT_PLAYBOOK.md`](COPYRIGHT_PLAYBOOK.md).
 
-Before you replace the track, ship a fork with different audio, or use the MP3 outside this project:
+The MIT license applies to the **code** that plays the files. It does **not** automatically grant rights to redistribute or remix a **recording**.
 
-1. Confirm you have permission from the rights holder
-2. Update credit strings in all seven catalogs if the artist or title changes
+Before you replace a track, ship a fork with different audio, or use a bundled MP3 outside this project:
+
+1. Confirm a license or written grant that allows redistribution
+2. Update credit strings in all seven catalogs if the artist or title pattern changes
 3. Note the change in `CHANGELOG.md` when the release ships
 
 Contributors should not commit third-party music without clear rights.
@@ -36,5 +37,6 @@ Saved contests live in browser storage through [`persist/`](persist/). No server
 
 ## Related
 
+- [`COPYRIGHT_PLAYBOOK.md`](COPYRIGHT_PLAYBOOK.md): redistribution, Cosmic Swimmer, and CC BY music
 - [`SECURITY_PRIVACY_PLAYBOOK.md`](SECURITY_PRIVACY_PLAYBOOK.md): WebRTC and clipboard invites
 - [`COPY_I18N_PLAYBOOK.md`](COPY_I18N_PLAYBOOK.md): credit and music labels in catalogs

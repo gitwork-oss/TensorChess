@@ -137,10 +137,11 @@ Engine and rank package versions stay independent unless those packages themselv
 - [`SHIPPING_PLAYBOOK.md`](SHIPPING_PLAYBOOK.md): version, commit, Pages deploy, and live-build confirmation
 - [`MAINTAINER_PLAYBOOK.md`](MAINTAINER_PLAYBOOK.md): remotes, protected `main`, and post-ship checks
 - [`CONTENT_PLAYBOOK.md`](CONTENT_PLAYBOOK.md): music and assets separate from the MIT license
+- [`COPYRIGHT_PLAYBOOK.md`](COPYRIGHT_PLAYBOOK.md): redistribution, Cosmic Swimmer, and CC BY credits
 - [`SECURITY_PRIVACY_PLAYBOOK.md`](SECURITY_PRIVACY_PLAYBOOK.md): WebRTC, LAN, and storage
 - [`SECURITY.md`](SECURITY.md): how to report vulnerabilities
 - [`AGENTS.md`](AGENTS.md): the same architecture and ship rules for coding agents
 
 ## License
 
-By contributing, you agree that your contributions are licensed under the [MIT License](LICENSE). Do not commit third-party assets you do not have rights to ship. See [`CONTENT_PLAYBOOK.md`](CONTENT_PLAYBOOK.md).
+By contributing, you agree that your contributions are licensed under the [MIT License](LICENSE). Do not commit third-party assets you do not have rights to ship. See [`CONTENT_PLAYBOOK.md`](CONTENT_PLAYBOOK.md) and [`COPYRIGHT_PLAYBOOK.md`](COPYRIGHT_PLAYBOOK.md).

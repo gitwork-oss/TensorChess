@@ -6,13 +6,23 @@ import {
   infinityThetaAt,
   volumeFromControl,
 } from "./audioMath.ts";
+import {
+  openFairShuffleSession,
+  saveFairShuffleSession,
+  takeNextTrack,
+  type FairShuffleState,
+} from "./fairShuffle.ts";
 import { infinityPoint } from "./infinityMath.ts";
 import { t } from "./i18n/index.ts";
+import { PLAYLIST_IDS, trackById, trackUrl, type PlaylistTrack } from "./playlist.ts";
 
 const WIDTH = 168;
 const HEIGHT = 96;
 const REGISTRY_KEY = "__tensorchessBgm";
 let refreshMountedCopy: (() => void) | null = null;
+let session: FairShuffleState | null = null;
+let currentTrack: PlaylistTrack | null = null;
+let bootPromise: Promise<void> | null = null;
 
 export function refreshAmbienceCopy(): void {
   refreshMountedCopy?.();
@@ -83,32 +93,78 @@ function readStoredVolume(): number {
   return Number.isFinite(parsed) ? clamp01(parsed) : DEFAULT_VOLUME_CONTROL;
 }
 
-function trackUrl(): string {
-  return `${import.meta.env.BASE_URL}audio/tendts-cosmic-swimmer.mp3`;
-}
-
 function existingTrack(): HTMLAudioElement {
   const found = document.querySelector<HTMLAudioElement>("#bgm");
   if (found) {
     return found;
   }
-  const audio = new Audio(trackUrl());
+  const audio = new Audio();
   audio.id = "bgm";
   document.body.append(audio);
   return audio;
 }
 
-export function bootAmbience(): void {
-  const audio = existingTrack();
-  audio.loop = true;
+function paintDockCopy(): void {
+  const credit = document.querySelector<HTMLElement>("#infinity-credit");
+  const fairness = document.querySelector<HTMLElement>("#infinity-fairness");
+  if (!currentTrack || !session) {
+    return;
+  }
+  if (credit) {
+    credit.textContent = t("music.credit", {
+      title: currentTrack.title,
+      artist: currentTrack.artist,
+    });
+  }
+  if (fairness) {
+    fairness.textContent = t("music.fairness", { hash: session.commitment });
+    fairness.title = session.commitment;
+  }
+}
+
+async function ensureSession(): Promise<FairShuffleState> {
+  if (session) {
+    return session;
+  }
+  session = await openFairShuffleSession(localStorage, PLAYLIST_IDS);
+  currentTrack = trackById(session.currentId);
+  return session;
+}
+
+function applyTrack(audio: HTMLAudioElement, track: PlaylistTrack): void {
+  const nextSrc = trackUrl(track, import.meta.env.BASE_URL);
+  if (!audio.src.endsWith(`/audio/${track.file}`)) {
+    audio.src = nextSrc;
+  }
+  audio.loop = false;
   audio.preload = "auto";
   audio.autoplay = true;
   audio.setAttribute("playsinline", "");
-  if (!audio.src) {
-    audio.src = trackUrl();
+}
+
+async function advanceTrack(audio: HTMLAudioElement): Promise<PlaylistTrack> {
+  const active = await ensureSession();
+  session = await takeNextTrack(active, PLAYLIST_IDS);
+  saveFairShuffleSession(localStorage, session);
+  currentTrack = trackById(session.currentId);
+  applyTrack(audio, currentTrack);
+  paintDockCopy();
+  return currentTrack;
+}
+
+export async function bootAmbience(): Promise<void> {
+  if (!bootPromise) {
+    bootPromise = (async () => {
+      const audio = existingTrack();
+      const active = await ensureSession();
+      currentTrack = trackById(active.currentId);
+      applyTrack(audio, currentTrack);
+      audio.volume = volumeFromControl(readStoredVolume());
+      paintDockCopy();
+      void audio.play().catch(() => {});
+    })();
   }
-  audio.volume = volumeFromControl(readStoredVolume());
-  void audio.play().catch(() => {});
+  await bootPromise;
 }
 
 export function mountAmbience(
@@ -123,15 +179,12 @@ export function mountAmbience(
   const ctx = context2d;
 
   const audio = existingTrack();
-  audio.loop = true;
+  audio.loop = false;
   audio.preload = "auto";
   audio.autoplay = true;
   audio.setAttribute("playsinline", "");
   audio.id = "bgm";
   audio.hidden = true;
-  if (!audio.getAttribute("src")) {
-    audio.src = trackUrl();
-  }
   register(audio);
 
   let outputGain = volumeFromControl(DEFAULT_VOLUME_CONTROL);
@@ -165,10 +218,18 @@ export function mountAmbience(
     button.setAttribute("aria-pressed", playing ? "true" : "false");
     button.setAttribute("aria-label", playing ? t("music.stop") : t("music.play"));
     button.title = playing ? t("music.stopTitle") : t("music.playTitle");
+    if (session) {
+      button.dataset.commitment = session.commitment;
+    }
+    if (currentTrack) {
+      button.dataset.track = currentTrack.id;
+      button.dataset.bpm = String(currentTrack.bpm);
+    }
   }
 
   async function start(): Promise<void> {
     halted = false;
+    await bootAmbience();
     audio.volume = outputGain;
     try {
       audio.muted = false;
@@ -227,14 +288,15 @@ export function mountAmbience(
     ctx.clearRect(0, 0, WIDTH, HEIGHT);
     const time = audio.currentTime;
     const motion = !reduceMotion();
-    const pulse = playing && motion ? beatPulse(time) : 0;
+    const bpm = currentTrack?.bpm;
+    const pulse = playing && motion && bpm ? beatPulse(time, bpm) : 0;
     const rhythm = pulse;
     const breath = playing && motion ? 1 + 0.035 * rhythm : 1;
     const scale = 52 * breath;
     drawCurve(scale);
 
-    if (playing && motion) {
-      const theta = infinityThetaAt(time);
+    if (playing && motion && bpm) {
+      const theta = infinityThetaAt(time, bpm);
       button.dataset.theta = theta.toFixed(3);
       button.dataset.beat = pulse.toFixed(3);
 
@@ -348,7 +410,20 @@ export function mountAmbience(
 
   refreshMountedCopy = () => {
     setPlaying(playing);
+    paintDockCopy();
   };
+
+  audio.addEventListener("ended", () => {
+    if (halted) {
+      return;
+    }
+    void advanceTrack(audio)
+      .then(() => start())
+      .catch((error: unknown) => {
+        console.error(error);
+        setPlaying(false);
+      });
+  });
 
   applyVolume(readStoredVolume());
   setPlaying(!audio.paused);
@@ -371,4 +446,18 @@ export function mountAmbience(
     stop,
     start,
   };
+}
+
+export function currentPlaylistTrack(): PlaylistTrack {
+  if (!currentTrack) {
+    throw new Error("playlist track is not ready");
+  }
+  return currentTrack;
+}
+
+export function currentFairShuffleCommitment(): string {
+  if (!session) {
+    throw new Error("fair shuffle session is not ready");
+  }
+  return session.commitment;
 }

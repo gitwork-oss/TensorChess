@@ -174,12 +174,13 @@
     }
   },
   "music": {
-    "play": "播放 Tendts Cosmic Swimmer",
-    "stop": "停止 Tendts Cosmic Swimmer",
+    "play": "播放音乐",
+    "stop": "停止音乐",
     "playTitle": "点击播放音乐",
     "stopTitle": "点击停止音乐",
     "volume": "音量",
-    "credit": "Tendts · Cosmic Swimmer"
+    "credit": "{title} · {artist}",
+    "fairness": "公平抽选 {hash}"
   },
   "lead": {
     "white": "白方",

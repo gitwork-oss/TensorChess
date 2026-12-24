@@ -39,4 +39,4 @@ Details stay in [`NETWORK_PLAYBOOK.md`](NETWORK_PLAYBOOK.md).
 
 ## License changes
 
-Code uses MIT ([`LICENSE`](LICENSE)). Asset and music rules live in [`CONTENT_PLAYBOOK.md`](CONTENT_PLAYBOOK.md). Do not commit secrets, `.env`, or `dist/`.
+Code uses MIT ([`LICENSE`](LICENSE)). Asset and music rules live in [`CONTENT_PLAYBOOK.md`](CONTENT_PLAYBOOK.md) and [`COPYRIGHT_PLAYBOOK.md`](COPYRIGHT_PLAYBOOK.md). Do not commit secrets, `.env`, or `dist/`.

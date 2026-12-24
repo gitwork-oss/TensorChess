@@ -174,12 +174,13 @@
     }
   },
   "music": {
-    "play": "Παίξε Tendts Cosmic Swimmer",
-    "stop": "Σταμάτα Tendts Cosmic Swimmer",
+    "play": "Παίξε μουσική",
+    "stop": "Σταμάτα τη μουσική",
     "playTitle": "Πάτα για αναπαραγωγή μουσικής",
     "stopTitle": "Πάτα για διακοπή μουσικής",
     "volume": "Ένταση",
-    "credit": "Tendts · Cosmic Swimmer"
+    "credit": "{title} · {artist}",
+    "fairness": "Δίκαιη επιλογή {hash}"
   },
   "lead": {
     "white": "λευκά",

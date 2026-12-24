@@ -174,12 +174,13 @@
     }
   },
   "music": {
-    "play": "Включить Tendts Cosmic Swimmer",
-    "stop": "Остановить Tendts Cosmic Swimmer",
+    "play": "Включить музыку",
+    "stop": "Остановить музыку",
     "playTitle": "Нажмите, чтобы включить музыку",
     "stopTitle": "Нажмите, чтобы остановить музыку",
     "volume": "Громкость",
-    "credit": "Tendts · Cosmic Swimmer"
+    "credit": "{title} · {artist}",
+    "fairness": "Честный выбор {hash}"
   },
   "lead": {
     "white": "белые",
