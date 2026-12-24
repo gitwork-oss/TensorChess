@@ -20,6 +20,7 @@ import {
 } from "../engine/src/index.ts";
 import { t } from "./i18n/index.ts";
 import { createPieceMesh, disposeObject } from "./pieces.ts";
+import { cellPose, type PiecePose } from "./pieceMotion.ts";
 import { FACE_ACCENTS, THEME } from "./theme.ts";
 
 export { FACE_DIVISIONS };
@@ -92,17 +93,6 @@ function createEdgeLines(): LineSegments {
   );
 }
 
-function faceNormal(corners: [{ x: number; y: number; z: number }, { x: number; y: number; z: number }, { x: number; y: number; z: number }]): Vector3 {
-  const a = new Vector3(corners[0].x, corners[0].y, corners[0].z);
-  const b = new Vector3(corners[1].x, corners[1].y, corners[1].z);
-  const c = new Vector3(corners[2].x, corners[2].y, corners[2].z);
-  const normal = b.sub(a).cross(c.sub(a)).normalize();
-  if (normal.dot(a) < 0) {
-    normal.negate();
-  }
-  return normal;
-}
-
 export function cellFromObject(object: { userData: { cell?: CellId }; parent: unknown } | null): CellId | null {
   let current = object;
   while (current) {
@@ -169,23 +159,65 @@ export function setBoardHighlights(
   }
 }
 
-export function syncPieces(group: Group, state: GameState): void {
+function meshForPiece(group: Group, pieceId: string): Group | null {
+  for (const child of group.children) {
+    if (child.userData.pieceId === pieceId) {
+      return child as Group;
+    }
+  }
+  return null;
+}
+
+export function applyPiecePose(mesh: Group, pose: PiecePose, cell: CellId): void {
+  const normal = new Vector3(pose.normal.x, pose.normal.y, pose.normal.z);
+  mesh.quaternion.copy(new Quaternion().setFromUnitVectors(UP, normal));
+  mesh.position.set(pose.position.x, pose.position.y, pose.position.z);
+  mesh.userData.cell = cell;
+}
+
+export function syncPieces(
+  group: Group,
+  state: GameState,
+  heldCaptures: GameState["pieces"] = [],
+): void {
+  const visible = [...state.pieces, ...heldCaptures];
+  const keep = new Set(visible.map((piece) => piece.id));
+
   for (const child of [...group.children]) {
-    group.remove(child);
-    disposeObject(child as Group);
+    const pieceId = child.userData.pieceId;
+    if (typeof pieceId !== "string" || !keep.has(pieceId)) {
+      group.remove(child);
+      disposeObject(child as Group);
+    }
   }
 
-  for (const piece of state.pieces) {
+  for (const piece of visible) {
     const cell = DEFAULT_TOPOLOGY.byKey.get(cellKey(piece.cell));
     if (!cell) {
-      continue;
+      throw new Error(`unknown cell ${cellKey(piece.cell)}`);
     }
-    const mesh = createPieceMesh(piece.kind, piece.owner);
-    const normal = faceNormal(cell.corners);
-    mesh.quaternion.copy(new Quaternion().setFromUnitVectors(UP, normal));
-    mesh.position.set(cell.center.x, cell.center.y, cell.center.z).addScaledVector(normal, 0.004);
-    mesh.userData.cell = piece.cell;
-    group.add(mesh);
+    let mesh = meshForPiece(group, piece.id);
+    if (!mesh) {
+      mesh = createPieceMesh(piece.kind, piece.owner);
+      mesh.userData.pieceId = piece.id;
+      group.add(mesh);
+    }
+    applyPiecePose(mesh, cellPose(piece.cell), piece.cell);
+  }
+}
+
+export function applyPresentationPoses(
+  group: Group,
+  poses: Map<string, PiecePose>,
+  cells: Map<string, CellId>,
+): void {
+  for (const [pieceId, pose] of poses) {
+    const mesh = meshForPiece(group, pieceId);
+    const cell = cells.get(pieceId);
+    if (!mesh || !cell) {
+      throw new Error(`missing mesh for piece ${pieceId}`);
+    }
+    applyPiecePose(mesh, pose, cell);
   }
 }
 

@@ -37,6 +37,7 @@ Integration-style security tests: `src/match/__tests__/lanSecurity.integration.t
 | --- | --- |
 | `engine/`, `rank/`, `net/`, `persist/` | Focused tests in that package; no browser required unless the host adapter changed |
 | Lobby, HUD, sanctuary, oracle | Browser pass on `npm run dev`; sanctuary shows **Consult the oracle** and **VS CPU** above LAN, Host/Join asks for **Your name**, compact Consult scrolls the gods into view, phone top bar keeps How it works and Ko-fi/GitHub on screen, footer keeps language and **© Gitwork.dev** on screen, lobby music stays tappable, landscape lobby shows Consult/VS CPU/Host/Join, tablet portrait uses the compact HUD and pinch copy, and after a match **Return to lobby** is visible without opening Match |
+| VS CPU presentation | Browser pass on VS CPU: a human move slides and the camera follows the destination face, a drag yields follow until the next play, after the turn the stage tilts so the next player is in view, the CPU waits then slides, and a far-face play stays visible. Repeat the watch check on a compact viewport |
 | Copy or locales | [`COPY_I18N_PLAYBOOK.md`](COPY_I18N_PLAYBOOK.md); `npm test` (catalog tests) |
 | LAN relay, join URL, addresses | [`NETWORK_PLAYBOOK.md`](NETWORK_PLAYBOOK.md); `npm run lan` and `/lan-info` |
 | LAN / WebRTC security parsers | `npm test` (`net/src/__tests__/gameState.test.ts`, `src/match/__tests__/lanSecurity.integration.test.ts`) |
@@ -79,6 +80,7 @@ Report that in the PR if CI ever shows the same failure.
 9. On a phone landscape viewport, confirm **Consult the oracle**, Host, and Join are visible without hunting
 10. On a tablet portrait viewport, confirm the play HUD is a bottom sheet and the hint mentions tap and pinch
 11. For multiplayer work, run the path documented in [`NETWORK_PLAYBOOK.md`](NETWORK_PLAYBOOK.md)
+12. Start **VS CPU**, play a human move, confirm the piece slides and the camera follows, finish the turn and confirm the stage tilts so the next player is in view, drag to orbit during a later follow and confirm the drag wins until the next play, then watch the CPU pause and slide. Confirm a play on a far face stays in view. Repeat on a compact viewport
 
 ## Release
 

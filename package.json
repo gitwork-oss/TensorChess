@@ -1,7 +1,7 @@
 {
   "name": "tensorchess",
   "private": true,
-  "version": "0.18.cpu",
+  "version": "0.19.watch",
   "license": "MIT",
   "type": "module",
   "description": "3D chess on a tetrahedron, with an extractable rules engine and Omegabet ranking.",

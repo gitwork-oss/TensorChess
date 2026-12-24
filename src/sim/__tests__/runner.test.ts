@@ -92,4 +92,41 @@ describe("SimulationRunner", () => {
     expect(session.snapshot().match?.history.length).toBeGreaterThan(0);
     runner.stop();
   });
+
+  it("waits while VS CPU presentation is busy", async () => {
+    vi.useFakeTimers();
+    const repo = new MemoryMatchRepository<LocalMatch>();
+    const session = new LocalMatchSession(repo);
+    await session.startCpu("black");
+    let idle = false;
+    const runner = new SimulationRunner(session, new ContestPolicy(() => 0), 20, {
+      isPresentationIdle: () => idle,
+      cpuThinkMs: 20,
+      pollMs: 10,
+    });
+    runner.start();
+    await vi.advanceTimersByTimeAsync(40);
+    expect(session.snapshot().match?.history.length).toBe(0);
+    idle = true;
+    await vi.advanceTimersByTimeAsync(25);
+    expect(session.snapshot().match?.history.length).toBeGreaterThan(0);
+    runner.stop();
+  });
+
+  it("uses the CPU think pause before a chess command", async () => {
+    vi.useFakeTimers();
+    const repo = new MemoryMatchRepository<LocalMatch>();
+    const session = new LocalMatchSession(repo);
+    await session.startCpu("black");
+    const runner = new SimulationRunner(session, new ContestPolicy(() => 0), 20, {
+      cpuThinkMs: 80,
+      pollMs: 10,
+    });
+    runner.start();
+    await vi.advanceTimersByTimeAsync(40);
+    expect(session.snapshot().match?.history.length).toBe(0);
+    await vi.advanceTimersByTimeAsync(50);
+    expect(session.snapshot().match?.history.length).toBeGreaterThan(0);
+    runner.stop();
+  });
 });

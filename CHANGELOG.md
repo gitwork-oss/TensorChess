@@ -2,6 +2,22 @@
 
 Versions use `0.MINOR.name`. The name marks the release theme.
 
+## 0.19.watch — 2026-12-24
+
+VS CPU is a watchable contest. Pieces slide, the camera follows the play, and after a turn the stage tilts so the next army is in view.
+
+### Play
+
+- A human or CPU move slides to its cell, and a capture stays until the mover arrives
+- The camera follows the destination face, and a drag yields follow until the next play
+- After a turn, the stage tilts to the face that holds most of the next player's pieces
+- The computer waits for the slide, then thinks, then plays
+- Reduced motion snaps the piece and the camera
+
+### Docs
+
+- VS CPU watch checks in [`TESTING_PLAYBOOK.md`](TESTING_PLAYBOOK.md)
+
 ## 0.18.cpu — 2026-12-24
 
 The lobby adds VS CPU beside Consult the oracle. The player picks Olympian or Hades, then faces a contest policy that scores LIFE first. Held buttons take a darker shade.

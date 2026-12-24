@@ -2,18 +2,32 @@ import { legalCommands } from "../../engine/src/index.ts";
 import type { LocalMatchSession } from "../match/session.ts";
 import type { CommandPolicy } from "./policy.ts";
 
+export type SimulationRunnerOptions = {
+  isPresentationIdle?: () => boolean;
+  cpuThinkMs?: number;
+  cpuBeatMs?: number;
+  pollMs?: number;
+};
+
 export class SimulationRunner {
   private readonly session: LocalMatchSession;
   private policy: CommandPolicy;
   private readonly delayMs: number;
+  private readonly options: SimulationRunnerOptions;
   private timer: number | null = null;
   private active = false;
   private paused = false;
 
-  constructor(session: LocalMatchSession, policy: CommandPolicy, delayMs = 450) {
+  constructor(
+    session: LocalMatchSession,
+    policy: CommandPolicy,
+    delayMs = 450,
+    options: SimulationRunnerOptions = {},
+  ) {
     this.session = session;
     this.policy = policy;
     this.delayMs = delayMs;
+    this.options = options;
   }
 
   get running(): boolean {
@@ -53,6 +67,34 @@ export class SimulationRunner {
     this.clear();
   }
 
+  private cpuPresentationIdle(): boolean {
+    if (!this.options.isPresentationIdle) {
+      return true;
+    }
+    return this.options.isPresentationIdle();
+  }
+
+  private nextDelayMs(): number {
+    const match = this.session.snapshot().match;
+    if (!match || match.mode !== "cpu") {
+      return this.delayMs;
+    }
+    const pollMs = this.options.pollMs ?? Math.min(this.delayMs, 50);
+    if (!this.cpuPresentationIdle()) {
+      return pollMs;
+    }
+    if (match.humanSeat !== "white" && match.humanSeat !== "black") {
+      throw new Error("VS CPU match is missing the human seat");
+    }
+    if (match.state.current === match.humanSeat) {
+      return pollMs;
+    }
+    if (match.state.phase === "chess") {
+      return this.options.cpuThinkMs ?? this.delayMs;
+    }
+    return this.options.cpuBeatMs ?? this.delayMs;
+  }
+
   private schedule(): void {
     this.clear();
     if (!this.active || this.paused) {
@@ -60,7 +102,7 @@ export class SimulationRunner {
     }
     this.timer = window.setTimeout(() => {
       void this.step();
-    }, this.delayMs);
+    }, this.nextDelayMs());
   }
 
   private async step(): Promise<void> {
@@ -86,6 +128,10 @@ export class SimulationRunner {
         throw new Error("VS CPU match is missing the human seat");
       }
       if (match.state.current === match.humanSeat) {
+        this.schedule();
+        return;
+      }
+      if (!this.cpuPresentationIdle()) {
         this.schedule();
         return;
       }

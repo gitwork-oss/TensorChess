@@ -12,6 +12,7 @@ import {
   Scene,
   SRGBColorSpace,
   Vector2,
+  Vector3,
   WebGLRenderer,
 } from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -67,12 +68,24 @@ import {
 } from "./olympus.ts";
 import { GodSignature } from "./godMoves.ts";
 import {
+  applyPresentationPoses,
   cellFromObject,
   createTetrahedralBoard,
   formatCell,
   setBoardHighlights,
   syncPieces,
 } from "./board.ts";
+import { easeCameraPosition, followCameraPosition } from "./pieceMotion.ts";
+import {
+  CPU_POLL_MS,
+  CPU_THINK_MS,
+  CameraFollowGate,
+  ORACLE_STEP_MS,
+  PLAY_BEAT_MS,
+  PlayPresenter,
+  playerViewFace,
+  presentationDuration,
+} from "./playPresentation.ts";
 import {
   ContestPolicy,
   GodFavorPolicy,
@@ -561,6 +574,9 @@ const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true;
 controls.minDistance = 1.2;
 controls.maxDistance = 6;
+controls.addEventListener("start", () => {
+  cameraFollow.yieldToUser();
+});
 
 scene.add(new AmbientLight(0xf4efe4, 0.78));
 scene.add(new HemisphereLight(0xf0d78c, 0x0b1020, 0.72));
@@ -615,6 +631,15 @@ let oracleRecastTimer = 0;
 let oracleHandledMatchId: string | null = null;
 let sanctuaryOpen = true;
 let lanSetupIntent: LanSetupIntent = "idle";
+const playPresenter = new PlayPresenter();
+const cameraFollow = new CameraFollowGate();
+let presentedMatchId: string | null = null;
+let presentedHistory = 0;
+let presentedState: GameState | null = null;
+let followFrom: Vector3 | null = null;
+let followFace: number | null = null;
+let followStartedAt = 0;
+let followDuration = 0;
 
 const GOD_DOT_CLASS = ["ares", "aphrodite", "athena", "zeus"] as const;
 const ORACLE_RECAST_WAIT_MS = 4200;
@@ -653,6 +678,9 @@ function prefersReducedMotion(): boolean {
 }
 
 function canAct(): boolean {
+  if (snapshot.match?.mode === "cpu" && playPresenter.busy) {
+    return false;
+  }
   return canControlSeat({
     view: snapshot.view,
     simulation: isSimulation(),
@@ -660,6 +688,116 @@ function canAct(): boolean {
     humanSeat: cpuHumanSeat(),
     current: snapshot.match?.state.current ?? null,
   });
+}
+
+function resetCpuPresentation(): void {
+  playPresenter.clear();
+  cameraFollow.yieldToUser();
+  followFrom = null;
+  followFace = null;
+  followStartedAt = 0;
+  followDuration = 0;
+}
+
+function beginCameraFollow(face: number | null, duration: number, reduced: boolean): void {
+  followFace = face;
+  followFrom = camera.position.clone();
+  followStartedAt = performance.now();
+  followDuration = duration;
+  cameraFollow.start(face);
+  if (reduced && face !== null) {
+    const desired = followCameraPosition(face, camera.position.length());
+    camera.position.set(desired.x, desired.y, desired.z);
+    cameraFollow.yieldToUser();
+  }
+}
+
+function syncCpuPresentation(): void {
+  const match = snapshot.match;
+  if (!match || match.mode !== "cpu" || snapshot.view !== "play") {
+    resetCpuPresentation();
+    presentedMatchId = match?.id ?? null;
+    presentedHistory = match?.history.length ?? 0;
+    presentedState = match?.state ?? null;
+    return;
+  }
+  if (presentedMatchId !== match.id) {
+    resetCpuPresentation();
+    presentedMatchId = match.id;
+    presentedHistory = match.history.length;
+    presentedState = match.state;
+    const reduced = prefersReducedMotion();
+    beginCameraFollow(
+      playerViewFace(match.state, match.state.current),
+      reduced ? 0 : PLAY_BEAT_MS,
+      reduced,
+    );
+    return;
+  }
+  if (presentedState && match.history.length === presentedHistory + 1) {
+    const command = match.history[match.history.length - 1];
+    if (!command) {
+      throw new Error("VS CPU history is missing the latest command");
+    }
+    const reduced = prefersReducedMotion();
+    const now = performance.now();
+    playPresenter.start(presentedState, match.state, command, now, reduced);
+    beginCameraFollow(
+      playPresenter.followTarget,
+      presentationDuration(command, reduced),
+      reduced,
+    );
+  } else if (match.history.length !== presentedHistory) {
+    resetCpuPresentation();
+  }
+  presentedHistory = match.history.length;
+  presentedState = match.state;
+}
+
+function presentationCells(sample: ReturnType<PlayPresenter["sample"]>): Map<string, CellId> {
+  const cellsByPiece = new Map<string, CellId>();
+  const game = currentGame();
+  if (!game) {
+    throw new Error("VS CPU presentation is missing the current game");
+  }
+  for (const piece of game.pieces) {
+    cellsByPiece.set(piece.id, piece.cell);
+  }
+  for (const captured of sample.heldCaptures) {
+    cellsByPiece.set(captured.id, captured.cell);
+  }
+  return cellsByPiece;
+}
+
+function applyCpuPresentation(now: number): void {
+  if (snapshot.match?.mode !== "cpu" || snapshot.view !== "play") {
+    return;
+  }
+  const game = currentGame();
+  if (game && playPresenter.busy) {
+    const sample = playPresenter.sample(now);
+    syncPieces(pieces, game, sample.heldCaptures);
+    applyPresentationPoses(pieces, sample.poses, presentationCells(sample));
+    if (sample.done) {
+      syncPieces(pieces, game);
+    }
+  }
+  if (!cameraFollow.active || followFace === null || !followFrom) {
+    return;
+  }
+  const radius = camera.position.length();
+  const from = followFrom.clone().setLength(radius);
+  const desired = followCameraPosition(followFace, radius);
+  const progress = followDuration === 0 ? 1 : (now - followStartedAt) / followDuration;
+  const eased = easeCameraPosition(
+    { x: from.x, y: from.y, z: from.z },
+    desired,
+    progress,
+  );
+  camera.position.set(eased.x, eased.y, eased.z);
+  if (progress >= 1) {
+    cameraFollow.yieldToUser();
+  }
 }
 
 function displayNotice(notice: string | null): string {
@@ -1131,10 +1269,20 @@ function renderHud(): void {
 }
 
 function paint(): void {
+  syncCpuPresentation();
   const game = currentGame();
   if (game) {
     setBoardHighlights(cells, selected, currentLegalTargets());
-    syncPieces(pieces, game);
+    if (snapshot.match?.mode === "cpu" && playPresenter.busy) {
+      const sample = playPresenter.sample(performance.now());
+      syncPieces(pieces, game, sample.heldCaptures);
+      applyPresentationPoses(pieces, sample.poses, presentationCells(sample));
+      if (sample.done) {
+        syncPieces(pieces, game);
+      }
+    } else {
+      syncPieces(pieces, game);
+    }
   }
   renderHud();
   maybePlayGodMove();
@@ -1236,7 +1384,17 @@ window.addEventListener("resize", resize);
 resize();
 
 function tick(): void {
-  signature.update(performance.now());
+  const now = performance.now();
+  signature.update(now);
+  try {
+    const presenting = playPresenter.busy;
+    applyCpuPresentation(now);
+    if (presenting && !playPresenter.busy) {
+      paint();
+    }
+  } catch (error) {
+    console.error(error);
+  }
   controls.update();
   renderer.render(scene, camera);
   requestAnimationFrame(tick);
@@ -1710,6 +1868,7 @@ simToggle.addEventListener("click", () => {
 lobbyReturn.addEventListener("click", () => {
   selected = null;
   runner?.stop();
+  resetCpuPresentation();
   simulationMatchId = null;
   resetOracleQuest();
   oraclePicker.hidden = true;
@@ -1730,7 +1889,12 @@ async function bootMatch(): Promise<void> {
   const lanTransport = pagesLan ?? new BrowserLanTransport(lanSocketUrl(window.location));
   const lan = new LanMatchSession(lanTransport);
   session = new ContestSession(local, lan);
-  runner = new SimulationRunner(local, new GreedyScorePolicy());
+  runner = new SimulationRunner(local, new GreedyScorePolicy(), ORACLE_STEP_MS, {
+    isPresentationIdle: () => !playPresenter.busy,
+    cpuThinkMs: CPU_THINK_MS,
+    cpuBeatMs: PLAY_BEAT_MS,
+    pollMs: CPU_POLL_MS,
+  });
   session.subscribe((next) => {
     snapshot = next;
     paint();
