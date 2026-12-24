@@ -2,13 +2,15 @@
 
 A 3D chess game on the four triangular planes of a tetrahedron.
 
-Version: `0.9.charter`
+Version: `0.10.gratitude`
 
 Changelog: [`CHANGELOG.md`](CHANGELOG.md)
 
 Public repo: [github.com/gitwork-oss/TensorChess](https://github.com/gitwork-oss/TensorChess)
 
 Play: [gitwork-oss.github.io/TensorChess](https://gitwork-oss.github.io/TensorChess/)
+
+Support: [ko-fi.com/darula_hpp](https://ko-fi.com/darula_hpp) (tips via Ko-fi and PayPal)
 
 The rules engine lives in [`engine/`](engine/) and has no Three.js or DOM imports. The Vite app is only a host adapter.
 

@@ -95,7 +95,9 @@
   "meta": {
     "description": "3D chess on a tetrahedron. Ares, Aphrodite, Athena, and Zeus hold the four faces.",
     "github": "Open source on GitHub",
-    "githubTitle": "Open source"
+    "githubTitle": "Open source",
+    "kofi": "Support on Ko-fi",
+    "kofiTitle": "Support on Ko-fi"
   },
   "lobby": {
     "eyebrow": "Four faces. Four gods.",

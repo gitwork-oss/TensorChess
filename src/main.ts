@@ -75,6 +75,7 @@ import {
 import { lobbyOverlayOpen, sanctuaryReturnVisible } from "./sanctuary.ts";
 import { loadStageSeal, paintStageBackdrop } from "./stageBackdrop.ts";
 import { THEME } from "./theme.ts";
+import { KOFI_SUPPORT_URL } from "./support.ts";
 import {
   LOCALES,
   bootLocale,
@@ -160,6 +161,7 @@ const savedMatchesEl = document.querySelector<HTMLDivElement>("#saved-matches");
 const lobbyReturnEl = document.querySelector<HTMLButtonElement>("#lobby-return");
 const simToggleEl = document.querySelector<HTMLButtonElement>("#sim-toggle");
 const languageSwitcherEl = document.querySelector<HTMLElement>("#language-switcher");
+const kofiLinkEl = document.querySelector<HTMLAnchorElement>("#kofi-link");
 const githubLinkEl = document.querySelector<HTMLAnchorElement>("#github-link");
 const lobbyEyebrowEl = document.querySelector<HTMLElement>("#lobby-eyebrow");
 const lobbyBlurbEl = document.querySelector<HTMLElement>("#lobby-blurb");
@@ -242,6 +244,7 @@ if (
   !lobbyReturnEl ||
   !simToggleEl ||
   !languageSwitcherEl ||
+  !kofiLinkEl ||
   !githubLinkEl ||
   !lobbyEyebrowEl ||
   !lobbyBlurbEl ||
@@ -326,6 +329,7 @@ const savedMatches = savedMatchesEl;
 const lobbyReturn = lobbyReturnEl;
 const simToggle = simToggleEl;
 const languageSwitcher = languageSwitcherEl;
+const kofiLink = kofiLinkEl;
 const githubLink = githubLinkEl;
 const lobbyEyebrow = lobbyEyebrowEl;
 const lobbyBlurb = lobbyBlurbEl;
@@ -551,6 +555,9 @@ function translatedOrder(house: "clyma" | "krona" | "exyna" | "cynta"): string {
 function paintStaticCopy(previousLocale: AppLocale = currentLocale()): void {
   document.title = t("copy.title");
   metaDescription.content = t("meta.description");
+  kofiLink.href = KOFI_SUPPORT_URL;
+  kofiLink.setAttribute("aria-label", t("meta.kofi"));
+  kofiLink.title = t("meta.kofiTitle");
   githubLink.setAttribute("aria-label", t("meta.github"));
   githubLink.title = t("meta.githubTitle");
   languageSwitcher.setAttribute("aria-label", t("language.label"));

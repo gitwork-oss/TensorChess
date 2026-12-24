@@ -95,7 +95,9 @@
   "meta": {
     "description": "Трёхмерные шахматы на тетраэдре. Ares, Aphrodite, Athena и Zeus держат четыре грани.",
     "github": "Открытый код на GitHub",
-    "githubTitle": "Открытый код"
+    "githubTitle": "Открытый код",
+    "kofi": "Поддержать на Ko-fi",
+    "kofiTitle": "Поддержать на Ko-fi"
   },
   "lobby": {
     "eyebrow": "Четыре грани. Четыре бога.",

@@ -95,7 +95,9 @@
   "meta": {
     "description": "Τρισδιάστατο σκάκι σε τετράεδρο. Ares, Aphrodite, Athena και Zeus κρατούν τις τέσσερις έδρες.",
     "github": "Ανοιχτός κώδικας στο GitHub",
-    "githubTitle": "Ανοιχτός κώδικας"
+    "githubTitle": "Ανοιχτός κώδικας",
+    "kofi": "Υποστήριξη στο Ko-fi",
+    "kofiTitle": "Υποστήριξη στο Ko-fi"
   },
   "lobby": {
     "eyebrow": "Τέσσερις έδρες. Τέσσερις θεοί.",

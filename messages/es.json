@@ -95,7 +95,9 @@
   "meta": {
     "description": "Ajedrez 3D sobre un tetraedro. Ares, Aphrodite, Athena y Zeus sostienen las cuatro caras.",
     "github": "Código abierto en GitHub",
-    "githubTitle": "Código abierto"
+    "githubTitle": "Código abierto",
+    "kofi": "Apoyar en Ko-fi",
+    "kofiTitle": "Apoyar en Ko-fi"
   },
   "lobby": {
     "eyebrow": "Cuatro caras. Cuatro dioses.",

@@ -95,7 +95,9 @@
   "meta": {
     "description": "Trójwymiarowe szachy na czworościanie. Ares, Aphrodite, Athena i Zeus trzymają cztery ściany.",
     "github": "Otwarty kod na GitHubie",
-    "githubTitle": "Otwarty kod"
+    "githubTitle": "Otwarty kod",
+    "kofi": "Wesprzyj na Ko-fi",
+    "kofiTitle": "Wesprzyj na Ko-fi"
   },
   "lobby": {
     "eyebrow": "Cztery ściany. Czterej bogowie.",

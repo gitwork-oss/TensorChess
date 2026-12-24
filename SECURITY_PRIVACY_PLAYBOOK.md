@@ -21,6 +21,10 @@ TensorChess on GitHub Pages is a static client. There is no project-owned game s
 - Language choice is stored in `localStorage`
 - The repo does not embed third-party analytics in the open-source host
 
+## Support links
+
+- The top bar may link to Ko-fi for voluntary tips. That opens a third-party site in a new tab. Ko-fi and PayPal process any payment. TensorChess does not handle money or track those visits
+
 ## Reporting issues
 
 If you find a security problem in this repository, open a private advisory on GitHub for `gitwork-oss/TensorChess` or contact the maintainers through the channel listed in [`SECURITY.md`](SECURITY.md).

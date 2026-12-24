@@ -2,6 +2,20 @@
 
 Versions use `0.MINOR.name`. The name marks the release theme.
 
+## 0.10.gratitude — 2026-12-24
+
+Ko-fi support for voluntary tips.
+
+### Support
+
+- [`.github/FUNDING.yml`](.github/FUNDING.yml) enables the GitHub Sponsor menu via Ko-fi
+- Top bar Ko-fi link beside GitHub; URL lives in [`src/support.ts`](src/support.ts) (slug must match `FUNDING.yml`)
+- README support line; [`SECURITY_PRIVACY_PLAYBOOK.md`](SECURITY_PRIVACY_PLAYBOOK.md) notes third-party tipping
+
+### Maintainer
+
+- Ko-fi page: `https://ko-fi.com/darula_hpp` (PayPal). Keep `KOFI_USERNAME` and `ko_fi` in sync
+
 ## 0.9.charter — 2026-12-23
 
 MIT license, contributor playbooks, and security reporting.

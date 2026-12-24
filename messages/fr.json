@@ -95,7 +95,9 @@
   "meta": {
     "description": "Échecs 3D sur un tétraèdre. Ares, Aphrodite, Athena et Zeus tiennent les quatre faces.",
     "github": "Code source sur GitHub",
-    "githubTitle": "Code source"
+    "githubTitle": "Code source",
+    "kofi": "Soutenir sur Ko-fi",
+    "kofiTitle": "Soutenir sur Ko-fi"
   },
   "lobby": {
     "eyebrow": "Quatre faces. Quatre dieux.",

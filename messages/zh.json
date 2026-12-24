@@ -95,7 +95,9 @@
   "meta": {
     "description": "四面体上的三维国际象棋。Ares、Aphrodite、Athena 与 Zeus 镇守四面。",
     "github": "在 GitHub 上查看开源",
-    "githubTitle": "开源"
+    "githubTitle": "开源",
+    "kofi": "在 Ko-fi 上支持",
+    "kofiTitle": "在 Ko-fi 上支持"
   },
   "lobby": {
     "eyebrow": "四面。四神。",
