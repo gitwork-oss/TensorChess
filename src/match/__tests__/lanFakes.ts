@@ -132,6 +132,13 @@ export class FakePeer implements PeerConnectionLike {
       type: description.type,
       sdp: description.sdp ?? "",
     };
+    if (description.type === "answer" && this.remotePeer) {
+      queueMicrotask(() => {
+        for (const hostChannel of this.remotePeer!.pendingHostChannels) {
+          hostChannel.open();
+        }
+      });
+    }
   }
 
   async setRemoteDescription(description: { type: string; sdp: string }): Promise<void> {

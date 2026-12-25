@@ -71,10 +71,12 @@ export class PeerChatPanel {
       unavailableDetail: this.showRetry ? t("chat.unavailableHint") : null,
     });
     this.syncRetry();
-    this.syncComposition();
+    const details = this.details();
     if (status === "open") {
-      this.details().classList.add("is-chat-ready");
+      details.classList.add("is-chat-ready");
       this.syncEmpty();
+    } else {
+      details.classList.remove("is-chat-ready");
     }
     this.syncComposition();
   }

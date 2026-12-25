@@ -27,13 +27,7 @@ describe("peer chat LAN integration", () => {
     hostSignal.deliver({ type: "peerSignal", payload: hello });
 
     const guestLines: string[] = [];
-    const hostSession = PeerChatSession.startLan({
-      role: "host",
-      signaling: hostSignal,
-      createPeer: hostFactory,
-      handlers: { onStatus: () => {}, onMessage: () => {} },
-    });
-    PeerChatSession.startLan({
+    const guestSession = PeerChatSession.startLan({
       role: "guest",
       signaling: guestSignal,
       createPeer: guestFactory,
@@ -44,6 +38,13 @@ describe("peer chat LAN integration", () => {
         },
       },
     });
+    const hostSession = PeerChatSession.startLan({
+      role: "host",
+      signaling: hostSignal,
+      createPeer: hostFactory,
+      handlers: { onStatus: () => {}, onMessage: () => {} },
+    });
+    void guestSession;
 
     for (let attempt = 0; attempt < 30 && guestLines.length === 0; attempt += 1) {
       await Promise.resolve();

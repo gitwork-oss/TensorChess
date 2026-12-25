@@ -49,6 +49,7 @@ import {
   type LanSetupIntent,
 } from "./lanSetup.ts";
 import { LanMatchSession } from "./match/lanSession.ts";
+import { peerChatLog, peerChatWarn } from "./match/peerChatDebug.ts";
 import { PeerChatSession } from "./match/peerChat.ts";
 import { PeerSignalingBridge } from "./match/peerSignaling.ts";
 import { PeerChatPanel } from "./peerChatPanel.ts";
@@ -1459,6 +1460,7 @@ function beginPeerChatSession(next: SessionSnapshot): void {
     }
     lanMatch!.sendPeerSignal(message.payload);
   });
+  peerChatLog(role, "session-start");
   peerChat = PeerChatSession.startLan({ role, signaling: peerSignaling, handlers });
   unsubscribePeerSignal = lanMatch.onPeerSignal((payload) => {
     peerSignaling?.deliver({ type: "peerSignal", payload });
@@ -2365,7 +2367,15 @@ peerChatPanel.ui.form.addEventListener("submit", (event) => {
     peerChatPanel.appendOutgoing(text);
     peerChatPanel.ui.input.value = "";
   } catch (error) {
-    console.error(error);
+    const role = snapshot.lan?.role ?? "pages";
+    const debugRole = role === "host" || role === "guest" ? role : "pages";
+    const detail = {
+      message: error instanceof Error ? error.message : "unknown",
+      ready: peerChat.isReady(),
+      uiReady: peerChatPanel.isSendReady(),
+    };
+    peerChatWarn(debugRole, "send-failed", detail);
+    console.error("[tensorchess-peer-chat] send-failed", debugRole, detail, error);
     showOmen(t("chat.sendFailed"), 2800);
   }
 });
