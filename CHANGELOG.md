@@ -2,6 +2,16 @@
 
 Versions use `0.MINOR.name`. The name marks the release theme.
 
+## 0.36.dock — 2026-12-25
+
+On phones and narrow portrait layouts, lobby music controls sit under the TensorChess title instead of the bottom-left corner.
+
+### Mobile UX
+
+- Move the infinity play button and volume/prev/next strip below the title on the existing mobile breakpoint
+- Add `--chrome-h` so lobby overlays and sanctuary controls clear the taller header stack
+- Relax bottom padding and side margins that previously reserved space for a bottom-left music dock
+
 ## 0.35.encore — 2026-12-25
 
 The lobby playlist doubles to 40 Creative Commons tracks, and contributor issue docs ship for the public repo.

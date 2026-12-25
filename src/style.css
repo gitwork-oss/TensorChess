@@ -1344,6 +1344,8 @@ body,
 @media (max-width: 720px), (max-height: 520px), ((max-width: 1024px) and (orientation: portrait)) {
   :root {
     --topbar-h: 60px;
+    --music-dock-h: 132px;
+    --chrome-h: calc(var(--topbar-h) + var(--music-dock-h));
   }
 
   .hud {
@@ -1364,7 +1366,7 @@ body,
   .omen {
     top: auto;
     bottom: calc(var(--hud-dock) + var(--footer-h) + var(--footer-gap) + 10px);
-    max-width: calc(100vw - 168px);
+    max-width: min(420px, calc(100vw - 20px));
     left: auto;
     right: 10px;
     transform: none;
@@ -1456,13 +1458,13 @@ body,
   }
 
   .sanctuary-return {
-    top: calc(var(--topbar-h) + var(--safe-top) + 8px);
+    top: calc(var(--chrome-h) + var(--safe-top) + 8px);
     max-width: calc(100vw - 24px);
   }
 
   .overlay {
     place-items: stretch;
-    padding: calc(var(--topbar-h) + var(--safe-top) + 8px) 10px
+    padding: calc(var(--chrome-h) + var(--safe-top) + 8px) 10px
       calc(var(--footer-h) + var(--footer-gap) + 8px);
   }
 
@@ -1486,9 +1488,12 @@ body,
 
   .infinity-dock {
     --infinity-dock-w: 128px;
+    top: calc(var(--topbar-h) + var(--safe-top) + 4px);
     left: calc(10px + var(--safe-left));
     right: auto;
-    bottom: calc(var(--hud-dock) + var(--footer-h) + var(--footer-gap) + 10px);
+    bottom: auto;
+    z-index: 6;
+    pointer-events: auto;
   }
 
   .infinity {
@@ -1513,11 +1518,7 @@ body,
   }
 
   #app.is-lobby .overlay {
-    padding-bottom: calc(var(--footer-h) + 160px);
-  }
-
-  #app.is-lobby .infinity-dock {
-    bottom: calc(var(--footer-h) + var(--footer-gap) + 10px);
+    padding-bottom: calc(var(--footer-h) + var(--footer-gap) + 12px);
   }
 
   #app.is-lobby .overlay-card {
@@ -1527,12 +1528,9 @@ body,
 }
 
 @media (max-height: 520px) {
-  #app:not(.is-lobby) .hud {
-    left: 150px;
-  }
-
-  #app:not(.is-lobby) .infinity-dock {
-    bottom: calc(var(--footer-h) + var(--footer-gap) + 10px);
+  :root {
+    --music-dock-h: 108px;
+    --chrome-h: calc(var(--topbar-h) + var(--music-dock-h));
   }
 
   .site-footer {
@@ -1574,11 +1572,11 @@ body,
   }
 
   #app.is-lobby .overlay {
-    padding-top: calc(var(--topbar-h) + var(--safe-top) + 4px);
+    padding-top: calc(var(--chrome-h) + var(--safe-top) + 4px);
     padding-bottom: calc(var(--footer-h) + var(--footer-gap) + 8px);
   }
 
-  #app.is-lobby .infinity-dock {
+  .infinity-dock {
     --infinity-dock-w: 104px;
   }
 
@@ -1588,7 +1586,7 @@ body,
 
   #app.is-lobby #oracle-actions,
   #app.is-lobby #lan-entry {
-    margin-left: 120px;
+    margin-left: 0;
   }
 
   #app.is-lobby .infinity canvas {
