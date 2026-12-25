@@ -14,6 +14,14 @@ import {
 } from "./fairShuffle.ts";
 import { infinityPoint } from "./infinityMath.ts";
 import { t } from "./i18n/index.ts";
+import {
+  canGoBack,
+  emptyPlaylistTransport,
+  rememberBeforeLeave,
+  stepBack,
+  stepForward,
+  type PlaylistTransport,
+} from "./playlistTransport.ts";
 import { PLAYLIST_IDS, trackById, trackUrl, type PlaylistTrack } from "./playlist.ts";
 
 const WIDTH = 168;
@@ -22,6 +30,7 @@ const REGISTRY_KEY = "__tensorchessBgm";
 let refreshMountedCopy: (() => void) | null = null;
 let session: FairShuffleState | null = null;
 let currentTrack: PlaylistTrack | null = null;
+let transport: PlaylistTransport = emptyPlaylistTransport();
 let bootPromise: Promise<void> | null = null;
 
 export function refreshAmbienceCopy(): void {
@@ -137,14 +146,47 @@ function applyTrack(audio: HTMLAudioElement, track: PlaylistTrack): void {
   audio.setAttribute("playsinline", "");
 }
 
-async function advanceTrack(audio: HTMLAudioElement): Promise<PlaylistTrack> {
+function loadTrackId(audio: HTMLAudioElement, trackId: string): PlaylistTrack {
+  if (!session) {
+    throw new Error("fair shuffle session is not ready");
+  }
+  session = { ...session, currentId: trackId };
+  saveFairShuffleSession(localStorage, session);
+  currentTrack = trackById(trackId);
+  applyTrack(audio, currentTrack);
+  paintDockCopy();
+  return currentTrack;
+}
+
+async function advanceFairShuffle(audio: HTMLAudioElement): Promise<PlaylistTrack> {
   const active = await ensureSession();
+  transport = rememberBeforeLeave(transport, active.currentId, true);
   session = await takeNextTrack(active, PLAYLIST_IDS);
   saveFairShuffleSession(localStorage, session);
   currentTrack = trackById(session.currentId);
   applyTrack(audio, currentTrack);
   paintDockCopy();
   return currentTrack;
+}
+
+async function goToPreviousTrack(audio: HTMLAudioElement): Promise<PlaylistTrack | null> {
+  const active = await ensureSession();
+  const stepped = stepBack(transport, active.currentId);
+  transport = stepped.transport;
+  if (!stepped.step || stepped.step.kind !== "id") {
+    return null;
+  }
+  return loadTrackId(audio, stepped.step.trackId);
+}
+
+async function goToNextTrack(audio: HTMLAudioElement): Promise<PlaylistTrack> {
+  const active = await ensureSession();
+  const stepped = stepForward(transport, active.currentId);
+  transport = stepped.transport;
+  if (stepped.step.kind === "id") {
+    return loadTrackId(audio, stepped.step.trackId);
+  }
+  return advanceFairShuffle(audio);
 }
 
 export async function bootAmbience(): Promise<void> {
@@ -162,10 +204,21 @@ export async function bootAmbience(): Promise<void> {
   await bootPromise;
 }
 
+function stopControlPropagation(control: HTMLElement): void {
+  control.addEventListener("pointerdown", (event) => {
+    event.stopPropagation();
+  });
+  control.addEventListener("click", (event) => {
+    event.stopPropagation();
+  });
+}
+
 export function mountAmbience(
   button: HTMLButtonElement,
   canvas: HTMLCanvasElement,
   volumeInput: HTMLInputElement,
+  prevButton: HTMLButtonElement,
+  nextButton: HTMLButtonElement,
 ): Ambience {
   const context2d = canvas.getContext("2d");
   if (!context2d) {
@@ -206,6 +259,14 @@ export function mountAmbience(
     localStorage.setItem(VOLUME_STORAGE_KEY, String(next));
   }
 
+  function refreshTransportControls(): void {
+    prevButton.disabled = !canGoBack(transport);
+    prevButton.setAttribute("aria-label", t("music.prev"));
+    prevButton.title = t("music.prevTitle");
+    nextButton.setAttribute("aria-label", t("music.next"));
+    nextButton.title = t("music.nextTitle");
+  }
+
   function setPlaying(next: boolean): void {
     playing = next;
     button.classList.toggle("is-playing", playing);
@@ -213,6 +274,7 @@ export function mountAmbience(
     button.setAttribute("aria-pressed", playing ? "true" : "false");
     button.setAttribute("aria-label", playing ? t("music.stop") : t("music.play"));
     button.title = playing ? t("music.stopTitle") : t("music.playTitle");
+    refreshTransportControls();
     if (session) {
       button.dataset.commitment = session.commitment;
     }
@@ -362,14 +424,53 @@ export function mountAmbience(
     void start();
   });
 
-  volumeInput.addEventListener("pointerdown", (event) => {
-    event.stopPropagation();
-  });
-  volumeInput.addEventListener("click", (event) => {
-    event.stopPropagation();
-  });
+  stopControlPropagation(volumeInput);
   volumeInput.addEventListener("input", () => {
     applyVolume(Number(volumeInput.value));
+  });
+
+  stopControlPropagation(prevButton);
+  stopControlPropagation(nextButton);
+
+  prevButton.addEventListener("click", () => {
+    if (halted || !canGoBack(transport)) {
+      return;
+    }
+    const resume = playing;
+    void goToPreviousTrack(audio)
+      .then((track) => {
+        if (!track) {
+          return;
+        }
+        audio.currentTime = 0;
+        if (resume) {
+          return start();
+        }
+        setPlaying(false);
+      })
+      .catch((error: unknown) => {
+        console.error(error);
+        setPlaying(false);
+      });
+  });
+
+  nextButton.addEventListener("click", () => {
+    if (halted) {
+      return;
+    }
+    const resume = playing || !audio.paused;
+    void goToNextTrack(audio)
+      .then(() => {
+        audio.currentTime = 0;
+        if (resume) {
+          return start();
+        }
+        setPlaying(false);
+      })
+      .catch((error: unknown) => {
+        console.error(error);
+        setPlaying(false);
+      });
   });
 
   const unlock = (): void => {
@@ -406,13 +507,14 @@ export function mountAmbience(
   refreshMountedCopy = () => {
     setPlaying(playing);
     paintDockCopy();
+    refreshTransportControls();
   };
 
   audio.addEventListener("ended", () => {
     if (halted) {
       return;
     }
-    void advanceTrack(audio)
+    void goToNextTrack(audio)
       .then(() => start())
       .catch((error: unknown) => {
         console.error(error);

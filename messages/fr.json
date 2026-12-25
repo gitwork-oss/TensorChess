@@ -186,6 +186,10 @@
     "stop": "Arrêter la musique",
     "playTitle": "Cliquer pour lire la musique",
     "stopTitle": "Cliquer pour arrêter la musique",
+    "prev": "Piste précédente",
+    "prevTitle": "Lire la piste précédente",
+    "next": "Piste suivante",
+    "nextTitle": "Lire la piste suivante",
     "volume": "Volume",
     "credit": "{title} · {artist}"
   },

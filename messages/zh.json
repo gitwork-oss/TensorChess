@@ -186,6 +186,10 @@
     "stop": "停止音乐",
     "playTitle": "点击播放音乐",
     "stopTitle": "点击停止音乐",
+    "prev": "上一首",
+    "prevTitle": "播放上一首",
+    "next": "下一首",
+    "nextTitle": "播放下一首",
     "volume": "音量",
     "credit": "{title} · {artist}"
   },

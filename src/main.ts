@@ -159,6 +159,8 @@ const actionsEl = document.querySelector<HTMLDivElement>("#actions");
 const infinityEl = document.querySelector<HTMLButtonElement>("#infinity");
 const infinityCanvasEl = document.querySelector<HTMLCanvasElement>("#infinity-curve");
 const volumeEl = document.querySelector<HTMLInputElement>("#bgm-volume");
+const bgmPrevEl = document.querySelector<HTMLButtonElement>("#bgm-prev");
+const bgmNextEl = document.querySelector<HTMLButtonElement>("#bgm-next");
 const lobbyEl = document.querySelector<HTMLElement>("#lobby");
 const leaveSanctuaryEl = document.querySelector<HTMLButtonElement>("#leave-sanctuary");
 const leaveSanctuaryLabelEl = document.querySelector<HTMLElement>("#leave-sanctuary-label");
@@ -322,6 +324,8 @@ if (
   !infinityEl ||
   !infinityCanvasEl ||
   !volumeEl ||
+  !bgmPrevEl ||
+  !bgmNextEl ||
   !lobbyEl ||
   !leaveSanctuaryEl ||
   !leaveSanctuaryLabelEl ||
@@ -487,6 +491,8 @@ const actions = actionsEl;
 const infinity = infinityEl;
 const infinityCanvas = infinityCanvasEl;
 const volume = volumeEl;
+const bgmPrev = bgmPrevEl;
+const bgmNext = bgmNextEl;
 const lobby = lobbyEl;
 const leaveSanctuary = leaveSanctuaryEl;
 const leaveSanctuaryLabel = leaveSanctuaryLabelEl;
@@ -1622,7 +1628,7 @@ function tick(): void {
   requestAnimationFrame(tick);
 }
 
-mountAmbience(infinity, infinityCanvas, volume);
+mountAmbience(infinity, infinityCanvas, volume, bgmPrev, bgmNext);
 bindButtonPress(document);
 paintStaticCopy();
 renderLanguageSwitcher();

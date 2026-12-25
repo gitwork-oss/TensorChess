@@ -186,6 +186,10 @@
     "stop": "Detener música",
     "playTitle": "Pulsa para reproducir la música",
     "stopTitle": "Pulsa para detener la música",
+    "prev": "Pista anterior",
+    "prevTitle": "Reproducir la pista anterior",
+    "next": "Pista siguiente",
+    "nextTitle": "Reproducir la pista siguiente",
     "volume": "Volumen",
     "credit": "{title} · {artist}"
   },

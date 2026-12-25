@@ -2,6 +2,16 @@
 
 Versions use `0.MINOR.name`. The name marks the release theme.
 
+## 0.28.transport — 2026-12-25
+
+The lobby music dock adds minimal previous and next controls beside the volume slider so you can step through the playlist without leaving the board.
+
+### Music
+
+- Chevron prev and next on the volume row; previous disables until a track has played
+- In-session back and forward stacks; fair shuffle advances only on skip forward with an empty redo queue or when a track ends
+- `music.prev`, `music.next`, and title strings in all seven catalogs
+
 ## 0.27.footer — 2026-12-25
 
 Lobby footer adds a Product Hunt badge and a privacy policy overlay, with quieter styling so play stays in focus.
