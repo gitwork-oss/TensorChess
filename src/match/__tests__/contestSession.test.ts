@@ -159,7 +159,7 @@ describe("ContestSession", () => {
 
   it("starts a VS CPU contest and rejects a command on the computer seat", async () => {
     const { contest } = build();
-    await contest.startCpu("white");
+    await contest.startCpu("white", "medium");
     expect(contest.snapshot().match?.mode).toBe("cpu");
     const match = contest.snapshot().match;
     const pawn = match?.state.pieces.find(

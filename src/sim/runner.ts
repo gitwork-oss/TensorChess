@@ -143,7 +143,12 @@ export class SimulationRunner {
       return;
     }
 
-    await this.session.dispatch(this.policy.choose(match.state, commands));
+    try {
+      await this.session.dispatch(this.policy.choose(match.state, commands));
+    } catch (error) {
+      this.stop();
+      throw error;
+    }
     this.schedule();
   }
 

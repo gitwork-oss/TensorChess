@@ -88,13 +88,14 @@ describe("LocalMatchSession", () => {
   it("starts a VS CPU contest for either human seat", async () => {
     const repo = new MemoryMatchRepository<LocalMatch>();
     const white = new LocalMatchSession(repo);
-    await white.startCpu("white");
+    await white.startCpu("white", "hard");
     expect(white.snapshot().match?.mode).toBe("cpu");
     expect(white.snapshot().match?.humanSeat).toBe("white");
+    expect(white.snapshot().match?.cpuDifficulty).toBe("hard");
     expect(white.snapshot().match?.seats).toEqual({ white: "Olympian", black: "Hades" });
 
     const black = new LocalMatchSession(repo);
-    await black.startCpu("black");
+    await black.startCpu("black", "medium");
     expect(black.snapshot().match?.humanSeat).toBe("black");
     expect(black.snapshot().saved.some((entry) => entry.mode === "cpu")).toBe(true);
   });
@@ -102,7 +103,7 @@ describe("LocalMatchSession", () => {
   it("rejects a human command on the CPU seat and resumes a CPU save", async () => {
     const repo = new MemoryMatchRepository<LocalMatch>();
     const session = new LocalMatchSession(repo);
-    await session.startCpu("white");
+    await session.startCpu("white", "medium");
     await finishWhiteTurn(session);
     expect(session.snapshot().match?.state.current).toBe("black");
     await expect(session.dispatch({ type: "SkipChess" }, "white")).rejects.toThrow(
@@ -119,6 +120,33 @@ describe("LocalMatchSession", () => {
   it("rejects an unknown VS CPU seat", async () => {
     const repo = new MemoryMatchRepository<LocalMatch>();
     const session = new LocalMatchSession(repo);
-    await expect(session.startCpu("gold" as "white")).rejects.toThrow(/unknown player seat/);
+    await expect(session.startCpu("gold" as "white", "medium")).rejects.toThrow(/unknown player seat/);
+  });
+
+  it("rejects an unknown CPU difficulty on start and resume", async () => {
+    const repo = new MemoryMatchRepository<LocalMatch>();
+    const session = new LocalMatchSession(repo);
+    await expect(session.startCpu("white", "brutal" as "easy")).rejects.toThrow(
+      /unknown CPU difficulty/,
+    );
+    await session.startCpu("white", "easy");
+    const id = session.snapshot().match?.id ?? "";
+    const corrupt = (await repo.load(id))!;
+    corrupt.cpuDifficulty = "brutal" as "easy";
+    await repo.save(corrupt);
+    await expect(new LocalMatchSession(repo).resume(id)).rejects.toThrow(/unknown CPU difficulty/);
+  });
+
+  it("resumes a CPU save that predates difficulty storage", async () => {
+    const repo = new MemoryMatchRepository<LocalMatch>();
+    const session = new LocalMatchSession(repo);
+    await session.startCpu("black", "hardPlus");
+    const id = session.snapshot().match?.id ?? "";
+    const legacy = (await repo.load(id))!;
+    delete legacy.cpuDifficulty;
+    await repo.save(legacy);
+    const resumed = new LocalMatchSession(repo);
+    await resumed.resume(id);
+    expect(resumed.snapshot().match?.cpuDifficulty).toBeUndefined();
   });
 });

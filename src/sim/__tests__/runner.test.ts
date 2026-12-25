@@ -72,7 +72,7 @@ describe("SimulationRunner", () => {
     vi.useFakeTimers();
     const repo = new MemoryMatchRepository<LocalMatch>();
     const session = new LocalMatchSession(repo);
-    await session.startCpu("white");
+    await session.startCpu("white", "medium");
     const runner = new SimulationRunner(session, new ContestPolicy(() => 0), 20);
     runner.start();
     await vi.advanceTimersByTimeAsync(80);
@@ -85,7 +85,7 @@ describe("SimulationRunner", () => {
     vi.useFakeTimers();
     const repo = new MemoryMatchRepository<LocalMatch>();
     const session = new LocalMatchSession(repo);
-    await session.startCpu("black");
+    await session.startCpu("black", "medium");
     const runner = new SimulationRunner(session, new ContestPolicy(() => 0), 20);
     runner.start();
     await vi.advanceTimersByTimeAsync(25);
@@ -97,7 +97,7 @@ describe("SimulationRunner", () => {
     vi.useFakeTimers();
     const repo = new MemoryMatchRepository<LocalMatch>();
     const session = new LocalMatchSession(repo);
-    await session.startCpu("black");
+    await session.startCpu("black", "medium");
     let idle = false;
     const runner = new SimulationRunner(session, new ContestPolicy(() => 0), 20, {
       isPresentationIdle: () => idle,
@@ -117,7 +117,7 @@ describe("SimulationRunner", () => {
     vi.useFakeTimers();
     const repo = new MemoryMatchRepository<LocalMatch>();
     const session = new LocalMatchSession(repo);
-    await session.startCpu("black");
+    await session.startCpu("black", "medium");
     const runner = new SimulationRunner(session, new ContestPolicy(() => 0), 20, {
       cpuThinkMs: 80,
       pollMs: 10,

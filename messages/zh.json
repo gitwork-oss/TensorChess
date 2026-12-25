@@ -39,6 +39,11 @@
       "title": "TensorChess",
       "simulate": "请教神谕",
       "vsCpu": "对战电脑",
+      "cpuDifficultyTitle": "电脑难度？",
+      "cpuEasy": "简单",
+      "cpuMedium": "中等",
+      "cpuHard": "困难",
+      "cpuHardPlus": "困难+",
       "cpuTitle": "你要率领哪一方？",
       "cpuWhite": "执奥林匹斯",
       "cpuBlack": "执哈迪斯",
@@ -212,7 +217,7 @@
     "winBody": "界面上的神恩条就是 LIFE 分数。回合上限之后，分数更高的一方摘得桂冠。",
     "modesTitle": "进入方式",
     "oracleBody": "请教神谕，观看神谕对阵影子。若要神谕追寻某一面，先选择那位神。",
-    "cpuBody": "对战电脑时，你可以执奥林匹斯或哈迪斯与电脑对弈。",
+    "cpuBody": "对战电脑时，可选简单、中等、困难或困难+，再执奥林匹斯或哈迪斯与电脑对弈。",
     "lanBody": "主办 LAN 对局即执白。加入即执黑。在此页面上，主办方需保持标签页打开并交换邀请。"
   },
   "footer": {

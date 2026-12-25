@@ -16,6 +16,9 @@ describe("document meta", () => {
     expect(html).toContain('id="start-cpu"');
     expect(html.indexOf('id="start-cpu"')).toBeGreaterThan(html.indexOf('id="start-sim"'));
     expect(html).toContain('id="cpu-picker"');
+    expect(html).toContain('id="cpu-difficulty-title"');
+    expect(html).toContain('id="cpu-diff-easy"');
+    expect(html).toContain('data-cpu-difficulty="hardPlus"');
   });
 
   it("opens How it works from the top bar", () => {

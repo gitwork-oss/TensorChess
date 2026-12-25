@@ -88,13 +88,16 @@ import {
   presentationDuration,
 } from "./playPresentation.ts";
 import {
-  ContestPolicy,
   GodFavorPolicy,
   GreedyScorePolicy,
   SimulationRunner,
+  assertCpuDifficulty,
+  cpuDifficultyOrDefault,
+  cpuPolicyForDifficulty,
   oracleDecision,
   oracleFailOmen,
   oracleSeekingLabel,
+  type CpuDifficulty,
 } from "./sim/index.ts";
 import { lobbyOverlayOpen, sanctuaryReturnVisible } from "./sanctuary.ts";
 import { loadStageSeal, paintStageBackdrop } from "./stageBackdrop.ts";
@@ -195,6 +198,11 @@ const oracleTitleEl = document.querySelector<HTMLParagraphElement>("#oracle-titl
 const oracleGodsEl = document.querySelector<HTMLDivElement>("#oracle-gods");
 const oracleCancelEl = document.querySelector<HTMLButtonElement>("#oracle-cancel");
 const cpuPickerEl = document.querySelector<HTMLDivElement>("#cpu-picker");
+const cpuDifficultyTitleEl = document.querySelector<HTMLParagraphElement>("#cpu-difficulty-title");
+const cpuDiffEasyEl = document.querySelector<HTMLButtonElement>("#cpu-diff-easy");
+const cpuDiffMediumEl = document.querySelector<HTMLButtonElement>("#cpu-diff-medium");
+const cpuDiffHardEl = document.querySelector<HTMLButtonElement>("#cpu-diff-hard");
+const cpuDiffHardPlusEl = document.querySelector<HTMLButtonElement>("#cpu-diff-hard-plus");
 const cpuTitleEl = document.querySelector<HTMLParagraphElement>("#cpu-title");
 const cpuWhiteEl = document.querySelector<HTMLButtonElement>("#cpu-white");
 const cpuBlackEl = document.querySelector<HTMLButtonElement>("#cpu-black");
@@ -318,6 +326,11 @@ if (
   !oracleGodsEl ||
   !oracleCancelEl ||
   !cpuPickerEl ||
+  !cpuDifficultyTitleEl ||
+  !cpuDiffEasyEl ||
+  !cpuDiffMediumEl ||
+  !cpuDiffHardEl ||
+  !cpuDiffHardPlusEl ||
   !cpuTitleEl ||
   !cpuWhiteEl ||
   !cpuBlackEl ||
@@ -443,6 +456,13 @@ const oracleTitle = oracleTitleEl;
 const oracleGods = oracleGodsEl;
 const oracleCancel = oracleCancelEl;
 const cpuPicker = cpuPickerEl;
+const cpuDifficultyTitle = cpuDifficultyTitleEl;
+const cpuDiffButtons: Readonly<Record<CpuDifficulty, HTMLButtonElement>> = {
+  easy: cpuDiffEasyEl,
+  medium: cpuDiffMediumEl,
+  hard: cpuDiffHardEl,
+  hardPlus: cpuDiffHardPlusEl,
+};
 const cpuTitle = cpuTitleEl;
 const cpuWhite = cpuWhiteEl;
 const cpuBlack = cpuBlackEl;
@@ -634,6 +654,41 @@ let oracleRecastTimer = 0;
 let oracleHandledMatchId: string | null = null;
 let sanctuaryOpen = true;
 let lanSetupIntent: LanSetupIntent = "idle";
+const CPU_DIFFICULTY_STORAGE_KEY = "tensorchess.cpu.difficulty";
+let selectedCpuDifficulty: CpuDifficulty = "medium";
+
+function readStoredCpuDifficulty(): CpuDifficulty {
+  try {
+    const raw = localStorage.getItem(CPU_DIFFICULTY_STORAGE_KEY);
+    if (raw === null) {
+      return "medium";
+    }
+    return assertCpuDifficulty(raw);
+  } catch {
+    return "medium";
+  }
+}
+
+function persistCpuDifficulty(level: CpuDifficulty): void {
+  try {
+    localStorage.setItem(CPU_DIFFICULTY_STORAGE_KEY, level);
+  } catch {
+    // Ignore storage failures during lobby selection.
+  }
+}
+
+function syncCpuDifficultyButtons(): void {
+  for (const [level, button] of Object.entries(cpuDiffButtons) as [CpuDifficulty, HTMLButtonElement][]) {
+    button.classList.toggle("is-selected", selectedCpuDifficulty === level);
+  }
+}
+
+function selectCpuDifficulty(level: CpuDifficulty): void {
+  selectedCpuDifficulty = level;
+  persistCpuDifficulty(level);
+  syncCpuDifficultyButtons();
+}
+
 const playPresenter = new PlayPresenter();
 const cameraFollow = new CameraFollowGate();
 let presentedMatchId: string | null = null;
@@ -875,6 +930,12 @@ function paintStaticCopy(previousLocale: AppLocale = currentLocale()): void {
   lobbySaved.textContent = t("lobby.saved");
   startSim.textContent = t("copy.lobby.simulate");
   startCpu.textContent = t("copy.lobby.vsCpu");
+  cpuDifficultyTitle.textContent = t("copy.lobby.cpuDifficultyTitle");
+  cpuDiffButtons.easy.textContent = t("copy.lobby.cpuEasy");
+  cpuDiffButtons.medium.textContent = t("copy.lobby.cpuMedium");
+  cpuDiffButtons.hard.textContent = t("copy.lobby.cpuHard");
+  cpuDiffButtons.hardPlus.textContent = t("copy.lobby.cpuHardPlus");
+  syncCpuDifficultyButtons();
   cpuTitle.textContent = t("copy.lobby.cpuTitle");
   cpuWhite.textContent = t("copy.lobby.cpuWhite");
   cpuBlack.textContent = t("copy.lobby.cpuBlack");
@@ -1496,7 +1557,8 @@ function syncSimulation(): void {
     return;
   }
   if (match.mode === "cpu") {
-    runner.setPolicy(new ContestPolicy());
+    const level = cpuDifficultyOrDefault(match.cpuDifficulty);
+    runner.setPolicy(cpuPolicyForDifficulty(level));
   } else {
     applySimulationPolicy(match);
   }
@@ -1853,6 +1915,8 @@ oracleCancel.addEventListener("click", () => {
 startCpu.addEventListener("click", () => {
   lanSetupIntent = "idle";
   oraclePicker.hidden = true;
+  selectedCpuDifficulty = readStoredCpuDifficulty();
+  syncCpuDifficultyButtons();
   cpuPicker.hidden = false;
   paint();
 });
@@ -1860,15 +1924,20 @@ cpuCancel.addEventListener("click", () => {
   cpuPicker.hidden = true;
   paint();
 });
+for (const [level, button] of Object.entries(cpuDiffButtons) as [CpuDifficulty, HTMLButtonElement][]) {
+  button.addEventListener("click", () => {
+    selectCpuDifficulty(level);
+  });
+}
 cpuWhite.addEventListener("click", () => {
   cpuPicker.hidden = true;
   paint();
-  void session?.startCpu("white");
+  void session?.startCpu("white", selectedCpuDifficulty);
 });
 cpuBlack.addEventListener("click", () => {
   cpuPicker.hidden = true;
   paint();
-  void session?.startCpu("black");
+  void session?.startCpu("black", selectedCpuDifficulty);
 });
 simToggle.addEventListener("click", () => {
   if (!runner) {

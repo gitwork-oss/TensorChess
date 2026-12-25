@@ -2,6 +2,16 @@
 
 Versions use `0.MINOR.name`. The name marks the release theme.
 
+## 0.25.cpu — 2026-12-25
+
+VS CPU now asks how strong the computer should be before you pick Olympian or Hades. Easy, Medium, Hard, and Hard+ map to different contest search depths. Hard and Hard+ cap minimax nodes so the browser stays responsive.
+
+### Play
+
+- Lobby difficulty row with selection saved on the match and in local storage
+- Medium matches the previous one-reply contest policy
+- Hard+ e2e coverage for Olympian turn handoff and bounded search time
+
 ## 0.24.support — 2026-12-25
 
 The top bar Ko-fi control shows a visible Support label beside the cup icon in all seven languages. Screen readers and tooltips still say Support on Ko-fi.

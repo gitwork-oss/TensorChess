@@ -46,8 +46,23 @@ export function contestScore(state: GameState, me: PlayerId): number {
   return life * 3 + pieces * 2.2 + captures * 0.8 + owned * 1.1;
 }
 
-function replyScore(state: GameState, me: PlayerId): number {
-  if (state.phase === "ended") {
+type SearchBudget = {
+  nodesLeft: number;
+};
+
+export function minimaxScore(
+  state: GameState,
+  me: PlayerId,
+  depth: number,
+  budget?: SearchBudget,
+): number {
+  if (budget) {
+    if (budget.nodesLeft <= 0) {
+      return contestScore(state, me);
+    }
+    budget.nodesLeft -= 1;
+  }
+  if (state.phase === "ended" || depth === 0) {
     return contestScore(state, me);
   }
   const commands = legalCommands(state);
@@ -57,7 +72,7 @@ function replyScore(state: GameState, me: PlayerId): number {
   const maximizing = state.current === me;
   let best = maximizing ? Number.NEGATIVE_INFINITY : Number.POSITIVE_INFINITY;
   for (const command of commands) {
-    const score = contestScore(apply(state, command), me);
+    const score = minimaxScore(apply(state, command), me, depth - 1, budget);
     if (maximizing ? score > best : score < best) {
       best = score;
     }
@@ -65,25 +80,58 @@ function replyScore(state: GameState, me: PlayerId): number {
   return best;
 }
 
+function orderCommands(state: GameState, commands: Command[], me: PlayerId): Command[] {
+  return [...commands].sort((left, right) => {
+    const rightScore = contestScore(apply(state, right), me);
+    const leftScore = contestScore(apply(state, left), me);
+    return rightScore - leftScore;
+  });
+}
+
+export type ContestPolicyOptions = {
+  searchPlies: number;
+  noise: number;
+  blunderRate: number;
+  maxSearchNodes?: number;
+};
+
+const DEFAULT_OPTIONS: ContestPolicyOptions = {
+  searchPlies: 1,
+  noise: 0.01,
+  blunderRate: 0,
+};
+
 export class ContestPolicy implements CommandPolicy {
   private readonly random: () => number;
+  private readonly options: ContestPolicyOptions;
 
-  constructor(random: () => number = Math.random) {
+  constructor(random: () => number = Math.random, options: Partial<ContestPolicyOptions> = {}) {
     this.random = random;
+    this.options = { ...DEFAULT_OPTIONS, ...options };
   }
 
   choose(state: GameState, commands: Command[]): Command {
     if (commands.length === 0) {
       throw new Error("No legal command to simulate");
     }
+    if (this.random() < this.options.blunderRate) {
+      return commands[Math.floor(this.random() * commands.length)] ?? commands[0];
+    }
     const me = state.current;
-    let best = commands[0];
+    const budget = this.options.maxSearchNodes
+      ? { nodesLeft: this.options.maxSearchNodes }
+      : undefined;
+    const ordered =
+      this.options.searchPlies > 1 ? orderCommands(state, commands, me) : commands;
+    let best = ordered[0];
     let bestScore = Number.NEGATIVE_INFINITY;
-    for (const command of commands) {
-      const score = replyScore(apply(state, command), me) + this.random() * 0.01;
-      if (score > bestScore) {
+    for (const command of ordered) {
+      const next = apply(state, command);
+      const score = minimaxScore(next, me, this.options.searchPlies, budget);
+      const noisy = score + this.random() * this.options.noise;
+      if (noisy > bestScore) {
         best = command;
-        bestScore = score;
+        bestScore = noisy;
       }
     }
     if (!best) {

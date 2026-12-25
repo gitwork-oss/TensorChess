@@ -1,4 +1,5 @@
 import type { Command, PlayerId } from "../../engine/src/index.ts";
+import type { CpuDifficulty } from "../sim/cpuPolicy.ts";
 import { LanMatchSession } from "./lanSession.ts";
 import { LocalMatchSession } from "./session.ts";
 import type { SessionSnapshot } from "./types.ts";
@@ -57,10 +58,10 @@ export class ContestSession {
     await this.local.startSimulation(preferredFace);
   }
 
-  async startCpu(humanSeat: PlayerId): Promise<void> {
+  async startCpu(humanSeat: PlayerId, difficulty: CpuDifficulty): Promise<void> {
     await this.leaveLanIfNeeded();
     this.mode = "local";
-    await this.local.startCpu(humanSeat);
+    await this.local.startCpu(humanSeat, difficulty);
   }
 
   async resume(id: string): Promise<void> {

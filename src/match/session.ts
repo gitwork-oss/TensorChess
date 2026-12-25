@@ -1,4 +1,5 @@
 import { COPY, apply, createGame, type Command, type PlayerId } from "../../engine/src/index.ts";
+import { assertCpuDifficulty, type CpuDifficulty } from "../sim/cpuPolicy.ts";
 import type { MatchRepository } from "../../persist/src/index.ts";
 import type { LocalMatch, SessionSnapshot, SessionView } from "./types.ts";
 
@@ -75,13 +76,15 @@ export class LocalMatchSession {
     await this.persist();
   }
 
-  async startCpu(humanSeat: PlayerId): Promise<void> {
+  async startCpu(humanSeat: PlayerId, difficulty: CpuDifficulty): Promise<void> {
     const seat = assertHumanSeat(humanSeat);
+    const cpuDifficulty = assertCpuDifficulty(difficulty);
     const now = Date.now();
     this.match = {
       id: crypto.randomUUID(),
       mode: "cpu",
       humanSeat: seat,
+      cpuDifficulty,
       seats: {
         white: COPY.players.white,
         black: COPY.players.black,
@@ -105,6 +108,9 @@ export class LocalMatchSession {
     }
     if (record.mode === "cpu" && record.humanSeat !== "white" && record.humanSeat !== "black") {
       throw new Error("VS CPU save is missing the human seat");
+    }
+    if (record.mode === "cpu" && record.cpuDifficulty !== undefined) {
+      assertCpuDifficulty(record.cpuDifficulty);
     }
     this.match = record;
     this.view = "play";

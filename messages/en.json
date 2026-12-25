@@ -39,6 +39,11 @@
       "title": "TensorChess",
       "simulate": "Consult the oracle",
       "vsCpu": "VS CPU",
+      "cpuDifficultyTitle": "How strong is the CPU?",
+      "cpuEasy": "Easy",
+      "cpuMedium": "Medium",
+      "cpuHard": "Hard",
+      "cpuHardPlus": "Hard+",
       "cpuTitle": "Which army will you lead?",
       "cpuWhite": "Play as Olympian",
       "cpuBlack": "Play as Hades",
@@ -212,7 +217,7 @@
     "winBody": "The HUD favor bars are the LIFE score. After the turn limit, the higher score takes the laurels.",
     "modesTitle": "WAYS IN",
     "oracleBody": "Consult the oracle to watch Oracle against Shade. Pick a god if you want the oracle to seek that face.",
-    "cpuBody": "VS CPU lets you play Olympian or Hades against the computer.",
+    "cpuBody": "VS CPU lets you pick Easy, Medium, Hard, or Hard+, then play Olympian or Hades against the computer.",
     "lanBody": "Host a LAN contest to play white. Join to play black. On this page, the host keeps the tab open and swaps an invite."
   },
   "footer": {

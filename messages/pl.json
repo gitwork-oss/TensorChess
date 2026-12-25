@@ -39,6 +39,11 @@
       "title": "TensorChess",
       "simulate": "Zapytaj wyrocznię",
       "vsCpu": "VS CPU",
+      "cpuDifficultyTitle": "Jaki poziom CPU?",
+      "cpuEasy": "Łatwy",
+      "cpuMedium": "Średni",
+      "cpuHard": "Trudny",
+      "cpuHardPlus": "Trudny+",
       "cpuTitle": "Którą armią poprowadzisz?",
       "cpuWhite": "Graj Olimpijczykiem",
       "cpuBlack": "Graj Hadesem",
@@ -212,7 +217,7 @@
     "winBody": "Paski przychylności w HUD to wynik LIFE. Po limicie tur wyższy wynik bierze laury.",
     "modesTitle": "WEJŚCIA",
     "oracleBody": "Zapytaj wyrocznię, aby oglądać Wyrocznię przeciw Cieniowi. Wybierz boga, jeśli chcesz, aby wyrocznia szukała tej ściany.",
-    "cpuBody": "VS CPU pozwala grać Olimpijczykiem albo Hadesem przeciw komputerowi.",
+    "cpuBody": "W VS CPU wybierz Łatwy, Średni, Trudny lub Trudny+, potem graj Olimpijczykiem albo Hadesem przeciw komputerowi.",
     "lanBody": "Załóż turniej LAN, aby grać białymi. Dołącz, aby grać czarnymi. Na tej stronie gospodarz trzyma kartę otwartą i wymienia zaproszenie."
   },
   "footer": {

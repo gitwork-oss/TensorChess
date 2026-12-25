@@ -82,7 +82,10 @@ describe("ContestPolicy", () => {
   it("chooses a legal opening command", () => {
     const state = createGame();
     const commands = legalCommands(state);
-    const choice = new ContestPolicy(() => 0).choose(state, commands);
+    const choice = new ContestPolicy(() => 0, { searchPlies: 1, noise: 0.01, blunderRate: 0 }).choose(
+      state,
+      commands,
+    );
     expect(commands).toContainEqual(choice);
     expect(() => apply(state, choice)).not.toThrow();
   });
@@ -110,7 +113,10 @@ describe("ContestPolicy", () => {
     }
     victim.cell = dest;
     const commands = legalCommands(state);
-    const choice = new ContestPolicy(() => 0).choose(state, commands);
+    const choice = new ContestPolicy(() => 0, { searchPlies: 1, noise: 0.01, blunderRate: 0 }).choose(
+      state,
+      commands,
+    );
     expect(choice.type).toBe("MovePiece");
     if (choice.type !== "MovePiece") {
       throw new Error("expected a capture");

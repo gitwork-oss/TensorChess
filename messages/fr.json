@@ -39,6 +39,11 @@
       "title": "TensorChess",
       "simulate": "Consulter l'oracle",
       "vsCpu": "Contre l'IA",
+      "cpuDifficultyTitle": "Quel niveau pour l'ordinateur ?",
+      "cpuEasy": "Facile",
+      "cpuMedium": "Moyen",
+      "cpuHard": "Difficile",
+      "cpuHardPlus": "Difficile+",
       "cpuTitle": "Quelle armée allez-vous mener ?",
       "cpuWhite": "Jouer Olympien",
       "cpuBlack": "Jouer Hadès",
@@ -212,7 +217,7 @@
     "winBody": "Les barres de faveur du HUD sont le score LIFE. Après la limite de tours, le score le plus haut prend les lauriers.",
     "modesTitle": "ENTRÉES",
     "oracleBody": "Consultez l'oracle pour voir l'Oracle contre l'Ombre. Choisissez un dieu si vous voulez que l'oracle cherche cette face.",
-    "cpuBody": "Contre l'IA, vous jouez Olympien ou Hadès contre l'ordinateur.",
+    "cpuBody": "Contre l'IA, choisissez Facile, Moyen, Difficile ou Difficile+, puis jouez Olympien ou Hadès contre l'ordinateur.",
     "lanBody": "Hébergez un tournoi LAN pour jouer les blancs. Rejoignez pour jouer les noirs. Sur cette page, l'hôte garde l'onglet ouvert et échange une invitation."
   },
   "footer": {

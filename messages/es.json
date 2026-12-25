@@ -39,6 +39,11 @@
       "title": "TensorChess",
       "simulate": "Consultar al oráculo",
       "vsCpu": "VS CPU",
+      "cpuDifficultyTitle": "¿Qué dificultad quieres para la CPU?",
+      "cpuEasy": "Fácil",
+      "cpuMedium": "Media",
+      "cpuHard": "Difícil",
+      "cpuHardPlus": "Difícil+",
       "cpuTitle": "¿Qué ejército vas a liderar?",
       "cpuWhite": "Jugar como Olímpico",
       "cpuBlack": "Jugar como Hades",
@@ -212,7 +217,7 @@
     "winBody": "Las barras de favor del HUD son la puntuación LIFE. Tras el límite de turnos, la puntuación más alta toma los laureles.",
     "modesTitle": "ENTRADAS",
     "oracleBody": "Consulta el oráculo para ver al Oráculo contra la Sombra. Elige un dios si quieres que el oráculo busque esa cara.",
-    "cpuBody": "VS CPU te deja jugar como Olímpico o Hades contra el ordenador.",
+    "cpuBody": "VS CPU te deja elegir Fácil, Media, Difícil o Difícil+ y jugar como Olímpico o Hades contra el ordenador.",
     "lanBody": "Hospeda un torneo LAN para jugar blancas. Únete para jugar negras. En esta página, el anfitrión mantiene la pestaña abierta e intercambia una invitación."
   },
   "footer": {

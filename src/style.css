@@ -835,6 +835,12 @@ body,
   gap: 8px;
 }
 
+.cpu-difficulties button {
+  min-height: 48px;
+  align-items: center;
+  text-align: center;
+}
+
 .oracle-gods button {
   display: flex;
   flex-direction: column;
