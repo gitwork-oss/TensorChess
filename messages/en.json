@@ -103,7 +103,8 @@
     "github": "Open source on GitHub",
     "githubTitle": "Open source",
     "kofi": "Support on Ko-fi",
-    "kofiTitle": "Support on Ko-fi"
+    "kofiTitle": "Support on Ko-fi",
+    "kofiLabel": "Support"
   },
   "lobby": {
     "eyebrow": "Four faces. Four gods.",

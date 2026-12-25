@@ -103,7 +103,8 @@
     "github": "Открытый код на GitHub",
     "githubTitle": "Открытый код",
     "kofi": "Поддержать на Ko-fi",
-    "kofiTitle": "Поддержать на Ko-fi"
+    "kofiTitle": "Поддержать на Ko-fi",
+    "kofiLabel": "Поддержка"
   },
   "lobby": {
     "eyebrow": "Четыре грани. Четыре бога.",

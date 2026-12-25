@@ -103,7 +103,8 @@
     "github": "Código abierto en GitHub",
     "githubTitle": "Código abierto",
     "kofi": "Apoyar en Ko-fi",
-    "kofiTitle": "Apoyar en Ko-fi"
+    "kofiTitle": "Apoyar en Ko-fi",
+    "kofiLabel": "Apoyar"
   },
   "lobby": {
     "eyebrow": "Cuatro caras. Cuatro dioses.",

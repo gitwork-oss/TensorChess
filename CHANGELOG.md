@@ -2,6 +2,15 @@
 
 Versions use `0.MINOR.name`. The name marks the release theme.
 
+## 0.24.support — 2026-12-25
+
+The top bar Ko-fi control shows a visible Support label beside the cup icon in all seven languages. Screen readers and tooltips still say Support on Ko-fi.
+
+### UI
+
+- Added `#kofi-label` and `meta.kofiLabel` in every catalog
+- Compact layouts keep the icon and Support text tappable at 44px height
+
 ## 0.23.dock — 2026-12-25
 
 The music dock keeps track credit and volume only. The fair shuffle still commits a seed in local storage, but the SHA-256 hash no longer prints under the infinity control.

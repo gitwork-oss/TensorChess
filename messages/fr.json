@@ -103,7 +103,8 @@
     "github": "Code source sur GitHub",
     "githubTitle": "Code source",
     "kofi": "Soutenir sur Ko-fi",
-    "kofiTitle": "Soutenir sur Ko-fi"
+    "kofiTitle": "Soutenir sur Ko-fi",
+    "kofiLabel": "Soutenir"
   },
   "lobby": {
     "eyebrow": "Quatre faces. Quatre dieux.",

@@ -5,6 +5,7 @@ import { KOFI_SUPPORT_URL } from "../support.ts";
 describe("document meta", () => {
   it("links support and source in the top bar", () => {
     expect(html).toContain('id="kofi-link"');
+    expect(html).toContain('id="kofi-label"');
     expect(html).toContain(KOFI_SUPPORT_URL);
     expect(html).toContain('id="github-link"');
     expect(html).toContain("https://github.com/gitwork-oss/TensorChess");

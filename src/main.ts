@@ -235,6 +235,7 @@ const howOracleBodyEl = document.querySelector<HTMLElement>("#how-oracle-body");
 const howCpuBodyEl = document.querySelector<HTMLElement>("#how-cpu-body");
 const howLanBodyEl = document.querySelector<HTMLElement>("#how-lan-body");
 const kofiLinkEl = document.querySelector<HTMLAnchorElement>("#kofi-link");
+const kofiLabelEl = document.querySelector<HTMLElement>("#kofi-label");
 const githubLinkEl = document.querySelector<HTMLAnchorElement>("#github-link");
 const lobbyEyebrowEl = document.querySelector<HTMLElement>("#lobby-eyebrow");
 const lobbyBlurbEl = document.querySelector<HTMLElement>("#lobby-blurb");
@@ -357,6 +358,7 @@ if (
   !howCpuBodyEl ||
   !howLanBodyEl ||
   !kofiLinkEl ||
+  !kofiLabelEl ||
   !githubLinkEl ||
   !lobbyEyebrowEl ||
   !lobbyBlurbEl ||
@@ -480,6 +482,7 @@ const howNodes: HowItWorksNodes = {
   lanBody: howLanBodyEl,
 };
 const kofiLink = kofiLinkEl;
+const kofiLabel = kofiLabelEl;
 const githubLink = githubLinkEl;
 const lobbyEyebrow = lobbyEyebrowEl;
 const lobbyBlurb = lobbyBlurbEl;
@@ -859,6 +862,7 @@ function paintStaticCopy(previousLocale: AppLocale = currentLocale()): void {
   document.title = t("copy.title");
   metaDescription.content = t("meta.description");
   kofiLink.href = KOFI_SUPPORT_URL;
+  kofiLabel.textContent = t("meta.kofiLabel");
   kofiLink.setAttribute("aria-label", t("meta.kofi"));
   kofiLink.title = t("meta.kofiTitle");
   githubLink.setAttribute("aria-label", t("meta.github"));
