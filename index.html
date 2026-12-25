@@ -253,6 +253,55 @@
       <button id="sanctuary-return" class="sanctuary-return" type="button" hidden>
         Enter the sanctuary
       </button>
+      <section id="privacy-policy" class="how-overlay" hidden>
+        <div
+          class="how-card privacy-card"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="privacy-title"
+          tabindex="-1"
+        >
+          <button id="privacy-close" class="how-close" type="button" aria-label="Close" title="Close">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18"></path>
+            </svg>
+          </button>
+          <p class="how-kicker" id="privacy-kicker">LEGAL</p>
+          <h2 id="privacy-title">Privacy policy</h2>
+          <p class="privacy-updated" id="privacy-updated"></p>
+          <p id="privacy-intro"></p>
+          <p class="how-section" id="privacy-local-title"></p>
+          <p id="privacy-local-body"></p>
+          <p class="how-section" id="privacy-pages-title"></p>
+          <p id="privacy-pages-body"></p>
+          <p class="how-section" id="privacy-lan-title"></p>
+          <p id="privacy-lan-body"></p>
+          <p class="how-section" id="privacy-third-title"></p>
+          <p id="privacy-third-intro"></p>
+          <ul class="privacy-list">
+            <li id="privacy-third-1"></li>
+            <li id="privacy-third-2"></li>
+            <li id="privacy-third-3"></li>
+            <li id="privacy-third-4"></li>
+          </ul>
+          <p class="how-section" id="privacy-analytics-title"></p>
+          <p id="privacy-analytics-body"></p>
+          <p class="how-section" id="privacy-choices-title"></p>
+          <ul class="privacy-list">
+            <li id="privacy-choice-1"></li>
+            <li id="privacy-choice-2"></li>
+            <li id="privacy-choice-3"></li>
+          </ul>
+          <p id="privacy-choices-outro"></p>
+          <p class="how-section" id="privacy-contact-title"></p>
+          <p id="privacy-contact-body">
+            <span id="privacy-contact-before"></span>
+            <a id="privacy-security-link" href="https://github.com/gitwork-oss/TensorChess/security/advisories"></a>.
+            <span id="privacy-contact-mid"></span>
+            <a id="privacy-contact-email" href="mailto:hello@gitwork.dev"></a>
+          </p>
+        </div>
+      </section>
       <section id="how-it-works" class="how-overlay" hidden>
         <div class="how-card" role="dialog" aria-modal="true" aria-labelledby="how-title" tabindex="-1">
           <button id="how-close" class="how-close" type="button" aria-label="Close" title="Close">
@@ -301,6 +350,15 @@
             rel="noopener noreferrer"
             title="Gitwork.dev"
           >© Gitwork.dev</a>
+        </p>
+        <p class="site-product-hunt">
+          <a id="product-hunt-link" href="https://www.producthunt.com/products/tensorchess" target="_blank" rel="noopener noreferrer">
+            <img id="product-hunt-badge" width="250" height="54" alt="" decoding="async" hidden />
+            <span id="product-hunt-fallback">Product Hunt</span>
+          </a>
+        </p>
+        <p class="site-legal">
+          <button id="privacy-link" class="site-legal-link" type="button">Privacy policy</button>
         </p>
         <nav id="language-switcher" class="language-switcher" aria-label="Language"></nav>
       </footer>

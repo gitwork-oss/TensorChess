@@ -224,6 +224,39 @@
   },
   "footer": {
     "copyright": "© Gitwork.dev",
-    "copyrightTitle": "Gitwork.dev"
+    "copyrightTitle": "Gitwork.dev",
+    "privacy": "Política de privacidad",
+    "productHuntAlt": "TensorChess: ajedrez 3D en un tetraedro | Product Hunt",
+    "productHuntFallback": "TensorChess en Product Hunt"
+  },
+  "privacy": {
+    "close": "Cerrar",
+    "kicker": "LEGAL",
+    "title": "Política de privacidad",
+    "updated": "Última actualización: 25 de diciembre de 2026",
+    "intro": "TensorChess en GitHub Pages es un juego estático en el navegador. No hay cuenta de TensorChess ni servidor de juego del proyecto en el despliegue predeterminado. Esta política explica qué permanece en tu dispositivo y qué puede llegar a terceros cuando juegas.",
+    "localTitle": "PARTIDAS GUARDADAS Y PREFERENCIAS",
+    "localBody": "Las partidas guardadas, el idioma y los datos del lobby relacionados permanecen en tu navegador mediante IndexedDB y localStorage. Nada se sube a servidores de TensorChess por defecto.",
+    "pagesTitle": "PARTIDAS EN EL NAVEGADOR EN ESTA PÁGINA",
+    "pagesBody": "Cuando hospedas una partida en este sitio, tu navegador ejecuta el relé. Los blobs de invitación y respuesta llevan datos de sesión WebRTC. Las jugadas viajan por un canal de datos cifrado entre los dos navegadores tras el handshake. El STUN público de Google ayuda con el descubrimiento NAT. La pestaña del anfitrión debe permanecer abierta.",
+    "lanTitle": "JUEGO LAN EN LA MISMA WIFI",
+    "lanBody": "Si alguien ejecuta el relé LAN opcional en una máquina local, ese relé ve el tráfico WebSocket de la partida. Úsalo solo en redes de confianza.",
+    "thirdTitle": "ENLACES Y SERVICIOS DE TERCEROS",
+    "thirdIntro": "El juego puede contactar o enlazar a:",
+    "third1": "GitHub Pages para los archivos del sitio estático",
+    "third2": "STUN público de Google para descubrimiento NAT WebRTC durante partidas en el navegador",
+    "third3": "Ko-fi cuando eliges Apoyar en la barra superior (Ko-fi y PayPal gestionan cualquier pago)",
+    "third4": "Google Fonts cuando tu navegador carga tipografía desde fonts.googleapis.com",
+    "analyticsTitle": "ANALÍTICA",
+    "analyticsBody": "El host de código abierto no integra analítica de terceros.",
+    "choicesTitle": "TUS OPCIONES",
+    "choice1": "Jugar sin guardar partidas, o eliminar partidas guardadas desde el lobby",
+    "choice2": "Borrar datos del sitio en la configuración del navegador para quitar el almacenamiento de TensorChess",
+    "choice3": "Omitir LAN o partidas en el navegador si no quieres red entre pares en tu red",
+    "choicesOutro": "Eliminar datos locales no afecta copias del juego alojadas en otros sitios.",
+    "contactTitle": "CONTACTO",
+    "contactBefore": "Problemas de seguridad: usa ",
+    "contactLinkLabel": "avisos de seguridad de GitHub",
+    "contactMid": " Preguntas sobre esta política: "
   }
 }

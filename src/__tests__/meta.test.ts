@@ -38,6 +38,13 @@ describe("document meta", () => {
     expect(html.indexOf('id="language-switcher"')).toBeGreaterThan(html.indexOf("</header>"));
   });
 
+  it("exposes Product Hunt and privacy in the footer", () => {
+    expect(html).toContain('id="product-hunt-link"');
+    expect(html).toContain("https://www.producthunt.com/products/tensorchess");
+    expect(html).toContain('id="privacy-link"');
+    expect(html).toContain('id="privacy-policy"');
+  });
+
   it("does not ship the Tendts recording", () => {
     expect(html).not.toContain("tendts-cosmic-swimmer");
     expect(html).not.toContain("Tendts");

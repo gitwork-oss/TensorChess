@@ -25,6 +25,11 @@ TensorChess on GitHub Pages is a static client. There is no project-owned game s
 
 - The top bar may link to Ko-fi for voluntary tips. That opens a third-party site in a new tab. Ko-fi and PayPal process any payment. TensorChess does not handle money or track those visits
 
+## In-app policy
+
+- The lobby footer links to **Privacy policy**, a scrollable overlay wired from the `privacy` strings in all seven `messages/*.json` catalogs
+- The footer may show a **Product Hunt** badge linking to [producthunt.com/products/tensorchess](https://www.producthunt.com/products/tensorchess). Set `PRODUCT_HUNT_POST_ID` in `src/productHunt.ts` from the maker embed snippet to show the official featured image
+
 ## LAN and WebRTC hardening
 
 - LAN and data-channel JSON is capped at 65,536 characters before `JSON.parse`

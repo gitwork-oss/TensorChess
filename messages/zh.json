@@ -224,6 +224,39 @@
   },
   "footer": {
     "copyright": "© Gitwork.dev",
-    "copyrightTitle": "Gitwork.dev"
+    "copyrightTitle": "Gitwork.dev",
+    "privacy": "隐私政策",
+    "productHuntAlt": "TensorChess：四面体上的 3D 国际象棋 | Product Hunt",
+    "productHuntFallback": "Product Hunt 上的 TensorChess"
+  },
+  "privacy": {
+    "close": "关闭",
+    "kicker": "法律",
+    "title": "隐私政策",
+    "updated": "最后更新：2026 年 12 月 25 日",
+    "intro": "GitHub Pages 上的 TensorChess 是一款静态浏览器游戏。默认部署中没有 TensorChess 账户，也没有项目自有的游戏服务器。本政策说明游玩时哪些数据留在您的设备上，哪些可能到达第三方。",
+    "localTitle": "已保存的对局与偏好",
+    "localBody": "已保存的对局、语言选择及相关大厅数据通过 IndexedDB 和 localStorage 留在您的浏览器中。默认情况下不会上传到 TensorChess 服务器。",
+    "pagesTitle": "本页面的浏览器对战",
+    "pagesBody": "当您在本站主持对局时，由您的浏览器运行中继。邀请与答复数据块携带 WebRTC 会话数据。握手后，走子在两个浏览器之间的加密数据通道上传输。Google 公共 STUN 有助于 NAT 发现。主持标签页必须保持打开。",
+    "lanTitle": "同一 Wi-Fi 下的局域网对战",
+    "lanBody": "若有人在本地机器上运行可选的 LAN 中继，该中继会看到对局的 WebSocket 流量。请仅在您信任的网络中使用。",
+    "thirdTitle": "第三方链接与服务",
+    "thirdIntro": "游戏可能会联系或链接到：",
+    "third1": "GitHub Pages（静态站点文件）",
+    "third2": "Google 公共 STUN（浏览器对战时的 WebRTC NAT 发现）",
+    "third3": "Ko-fi（当您点击顶部栏中的支持时；任何付款由 Ko-fi 与 PayPal 处理）",
+    "third4": "Google Fonts（浏览器从 fonts.googleapis.com 加载字体时）",
+    "analyticsTitle": "分析",
+    "analyticsBody": "开源宿主未嵌入第三方分析。",
+    "choicesTitle": "您的选择",
+    "choice1": "不保存对局游玩，或在大厅中删除已保存的对局",
+    "choice2": "在浏览器设置中清除站点数据以移除 TensorChess 存储",
+    "choice3": "若不希望在网络上进行点对点连接，可跳过 LAN 或浏览器对战",
+    "choicesOutro": "删除本地数据不会影响其他地方托管的游戏副本。",
+    "contactTitle": "联系",
+    "contactBefore": "安全问题：请使用 ",
+    "contactLinkLabel": "GitHub 安全公告",
+    "contactMid": "。有关本政策的问题："
   }
 }

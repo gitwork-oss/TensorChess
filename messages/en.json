@@ -224,6 +224,39 @@
   },
   "footer": {
     "copyright": "© Gitwork.dev",
-    "copyrightTitle": "Gitwork.dev"
+    "copyrightTitle": "Gitwork.dev",
+    "privacy": "Privacy policy",
+    "productHuntAlt": "TensorChess - 3D chess on a tetrahedron | Product Hunt",
+    "productHuntFallback": "TensorChess on Product Hunt"
+  },
+  "privacy": {
+    "close": "Close",
+    "kicker": "LEGAL",
+    "title": "Privacy policy",
+    "updated": "Last updated: December 25, 2026",
+    "intro": "TensorChess on GitHub Pages is a static browser game. There is no TensorChess account and no project-owned game server in the default deployment. This policy explains what stays on your device and what can reach third parties when you play.",
+    "localTitle": "SAVED CONTESTS AND PREFERENCES",
+    "localBody": "Saved matches, language choice, and related lobby data stay in your browser through IndexedDB and localStorage. Nothing is uploaded to TensorChess servers by default.",
+    "pagesTitle": "BROWSER CONTESTS ON THIS PAGE",
+    "pagesBody": "When you host a contest on this site, your browser runs the relay. Invite and answer blobs carry WebRTC session data. Moves travel over an encrypted data channel between the two browsers after the handshake. Public Google STUN helps with NAT discovery. The host tab must stay open.",
+    "lanTitle": "SAME-WI-FI LAN PLAY",
+    "lanBody": "If someone runs the optional LAN relay on a local machine, that relay sees WebSocket traffic for the match. Use it only on networks you trust.",
+    "thirdTitle": "THIRD-PARTY LINKS AND SERVICES",
+    "thirdIntro": "The game may contact or link to:",
+    "third1": "GitHub Pages for the static site files",
+    "third2": "Google public STUN for WebRTC NAT discovery during browser contests",
+    "third3": "Ko-fi when you choose Support in the top bar (Ko-fi and PayPal handle any payment)",
+    "third4": "Google Fonts when your browser loads typography from fonts.googleapis.com",
+    "analyticsTitle": "ANALYTICS",
+    "analyticsBody": "The open-source host does not embed third-party analytics.",
+    "choicesTitle": "YOUR CHOICES",
+    "choice1": "Play without saving contests, or delete saved contests from the lobby",
+    "choice2": "Clear site data in your browser settings to remove TensorChess storage",
+    "choice3": "Skip LAN or browser contests if you do not want peer networking on your network",
+    "choicesOutro": "Removing local data does not affect copies of the game hosted elsewhere.",
+    "contactTitle": "CONTACT",
+    "contactBefore": "Security issues: use ",
+    "contactLinkLabel": "GitHub Security Advisories",
+    "contactMid": " Questions about this policy: "
   }
 }

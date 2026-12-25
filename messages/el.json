@@ -224,6 +224,39 @@
   },
   "footer": {
     "copyright": "© Gitwork.dev",
-    "copyrightTitle": "Gitwork.dev"
+    "copyrightTitle": "Gitwork.dev",
+    "privacy": "Πολιτική απορρήτου",
+    "productHuntAlt": "TensorChess: 3D σκάκι σε τετράεδρο | Product Hunt",
+    "productHuntFallback": "TensorChess στο Product Hunt"
+  },
+  "privacy": {
+    "close": "Κλείσιμο",
+    "kicker": "ΝΟΜΙΚΑ",
+    "title": "Πολιτική απορρήτου",
+    "updated": "Τελευταία ενημέρωση: 25 Δεκεμβρίου 2026",
+    "intro": "Το TensorChess στο GitHub Pages είναι στατικό παιχνίδι στον browser. Στην προεπιλεγμένη ανάπτυξη δεν υπάρχει λογαριασμός TensorChess ούτε διακομιστής παιχνιδιού του έργου. Αυτή η πολιτική εξηγεί τι μένει στη συσκευή σας και τι μπορεί να φτάσει σε τρίτους όταν παίζετε.",
+    "localTitle": "ΑΠΟΘΗΚΕΥΜΕΝΟΙ ΑΓΩΝΕΣ ΚΑΙ ΠΡΟΤΙΜΗΣΕΙΣ",
+    "localBody": "Οι αποθηκευμένοι αγώνες, η γλώσσα και σχετικά δεδομένα lobby μένουν στον browser μέσω IndexedDB και localStorage. Από προεπιλογή τίποτα δεν ανεβαίνει σε διακομιστές TensorChess.",
+    "pagesTitle": "ΑΓΩΝΕΣ BROWSER ΣΕ ΑΥΤΗ ΤΗ ΣΕΛΙΔΑ",
+    "pagesBody": "Όταν φιλοξενείτε αγώνα σε αυτόν τον ιστότοπο, ο browser σας τρέχει το relay. Τα blobs πρόσκλησης και απάντησης φέρουν δεδομένα συνεδρίας WebRTC. Οι κινήσεις ταξιδεύουν σε κρυπτογραφημένο κανάλι δεδομένων μεταξύ των δύο browsers μετά το handshake. Το δημόσιο STUN της Google βοηθά στην ανακάλυψη NAT. Η καρτέλα host πρέπει να μένει ανοιχτή.",
+    "lanTitle": "LAN ΣΤΟ ΙΔΙΟ WI-FI",
+    "lanBody": "Αν κάποιος τρέξει το προαιρετικό LAN relay σε τοπικό μηχάνημα, το relay βλέπει κίνηση WebSocket του αγώνα. Χρησιμοποιήστε το μόνο σε δίκτυα που εμπιστεύεστε.",
+    "thirdTitle": "ΣΥΝΔΕΣΜΟΙ ΚΑΙ ΥΠΗΡΕΣΙΕΣ ΤΡΙΤΩΝ",
+    "thirdIntro": "Το παιχνίδι μπορεί να επικοινωνεί ή να συνδέεται με:",
+    "third1": "GitHub Pages για τα αρχεία του στατικού site",
+    "third2": "δημόσιο STUN της Google για ανακάλυψη NAT WebRTC σε αγώνες browser",
+    "third3": "Ko-fi όταν επιλέγετε Υποστήριξη στη γραμμή εργαλείων (πληρωμές μέσω Ko-fi και PayPal)",
+    "third4": "Google Fonts όταν ο browser φορτώνει τυπογραφία από fonts.googleapis.com",
+    "analyticsTitle": "ΑΝΑΛΥΤΙΚΑ",
+    "analyticsBody": "Ο ανοιχτός κώδικας host δεν ενσωματώνει αναλυτικά τρίτων.",
+    "choicesTitle": "ΟΙ ΕΠΙΛΟΓΕΣ ΣΑΣ",
+    "choice1": "Παίξτε χωρίς αποθήκευση αγώνων ή διαγράψτε αποθηκευμένους αγώνες από το lobby",
+    "choice2": "Καθαρίστε δεδομένα ιστότοπου στις ρυθμίσεις browser για να αφαιρέσετε την αποθήκευση TensorChess",
+    "choice3": "Παραλείψτε LAN ή αγώνες browser αν δεν θέλετε δικτύωση peer-to-peer",
+    "choicesOutro": "Η αφαίρεση τοπικών δεδομένων δεν επηρεάζει αντίγραφα του παιχνιδιού που φιλοξενούνται αλλού.",
+    "contactTitle": "ΕΠΙΚΟΙΝΩΝΙΑ",
+    "contactBefore": "Θέματα ασφαλείας: χρησιμοποιήστε ",
+    "contactLinkLabel": "GitHub Security Advisories",
+    "contactMid": ". Ερωτήσεις για αυτή την πολιτική: "
   }
 }

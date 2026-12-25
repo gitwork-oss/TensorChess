@@ -2,6 +2,16 @@
 
 Versions use `0.MINOR.name`. The name marks the release theme.
 
+## 0.27.footer — 2026-12-25
+
+Lobby footer adds a Product Hunt badge and a privacy policy overlay, with quieter styling so play stays in focus.
+
+### Footer
+
+- Featured Product Hunt link for [tensorchess](https://www.producthunt.com/products/tensorchess) (post id in `src/productHunt.ts`)
+- Privacy policy dialog in seven catalogs; aligned with [`playbooks/SECURITY_PRIVACY_PLAYBOOK.md`](playbooks/SECURITY_PRIVACY_PLAYBOOK.md)
+- Badge hidden during contests, dimmed on the lobby, extra `--footer-gap` clearance
+
 ## 0.26.guard — 2026-12-25
 
 VS CPU automation recovers from faults instead of freezing on Waiting for Hades. Saved contests are validated on resume. Vitest regression covers CPU difficulties and persistence. Operator docs live under `playbooks/`.

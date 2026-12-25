@@ -13,7 +13,8 @@
   --safe-left: env(safe-area-inset-left, 0px);
   --topbar-h: 52px;
   --hud-dock: 0px;
-  --footer-h: 72px;
+  --footer-h: 84px;
+  --footer-gap: 16px;
   font-family: "Source Sans 3", "Noto Sans", "Noto Sans SC", "Avenir Next", "Segoe UI", sans-serif;
 }
 
@@ -88,8 +89,8 @@ body,
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 6px calc(12px + var(--safe-right)) calc(8px + var(--safe-bottom)) calc(12px + var(--safe-left));
+  gap: 4px;
+  padding: 8px calc(12px + var(--safe-right)) calc(16px + var(--safe-bottom)) calc(12px + var(--safe-left));
   pointer-events: none;
 }
 
@@ -113,6 +114,105 @@ body,
   text-underline-offset: 2px;
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+.site-product-hunt {
+  margin: 0;
+  pointer-events: auto;
+}
+
+.site-product-hunt a {
+  display: inline-block;
+  line-height: 0;
+  text-decoration: none;
+}
+
+.site-product-hunt img {
+  display: block;
+  width: min(188px, 46vw);
+  height: auto;
+  opacity: 0.58;
+  filter: saturate(0.75);
+  transition:
+    opacity 160ms ease,
+    filter 160ms ease;
+}
+
+.site-product-hunt a:hover img,
+.site-product-hunt a:focus-visible img {
+  opacity: 1;
+  filter: none;
+}
+
+/* Keep launch credit in the lobby; hide the bright badge while a contest is open. */
+#app:not(.is-lobby) .site-product-hunt {
+  display: none;
+}
+
+.site-product-hunt #product-hunt-fallback {
+  display: inline-block;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.site-legal {
+  margin: 0;
+  pointer-events: auto;
+}
+
+.site-legal-link {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.site-legal-link:hover,
+.site-legal-link:focus-visible {
+  color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.privacy-card {
+  max-height: calc(100dvh - var(--topbar-h) - var(--safe-top) - var(--footer-h) - var(--footer-gap) - 24px);
+  overflow: auto;
+}
+
+.privacy-updated {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.privacy-list {
+  margin: 0 0 12px;
+  padding-left: 1.1rem;
+  color: var(--text);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.privacy-list li {
+  margin-bottom: 6px;
+}
+
+#privacy-contact-body a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .language-switcher {
@@ -481,7 +581,8 @@ body,
   inset: 0;
   display: grid;
   place-items: center;
-  padding: calc(var(--topbar-h) + var(--safe-top) + 12px) 16px calc(var(--footer-h) + 12px);
+  padding: calc(var(--topbar-h) + var(--safe-top) + 12px) 16px
+    calc(var(--footer-h) + var(--footer-gap) + 8px);
   background: rgba(11, 16, 32, 0.72);
   z-index: 4;
 }
@@ -496,7 +597,8 @@ body,
   z-index: 8;
   display: grid;
   place-items: center;
-  padding: calc(var(--topbar-h) + var(--safe-top) + 12px) 16px calc(var(--footer-h) + 12px);
+  padding: calc(var(--topbar-h) + var(--safe-top) + 12px) 16px
+    calc(var(--footer-h) + var(--footer-gap) + 8px);
   background: rgba(11, 16, 32, 0.8);
 }
 
@@ -507,7 +609,7 @@ body,
 .how-card {
   position: relative;
   width: min(560px, calc(100vw - 32px));
-  max-height: calc(100dvh - var(--topbar-h) - var(--safe-top) - var(--footer-h) - 24px);
+  max-height: calc(100dvh - var(--topbar-h) - var(--safe-top) - var(--footer-h) - var(--footer-gap) - 24px);
   overflow: auto;
   padding: 28px 24px 22px;
   border: 1px solid var(--line);
@@ -604,7 +706,7 @@ body,
 
 .overlay-card {
   width: min(460px, calc(100vw - 32px));
-  max-height: calc(100dvh - var(--topbar-h) - var(--safe-top) - var(--footer-h) - 24px);
+  max-height: calc(100dvh - var(--topbar-h) - var(--safe-top) - var(--footer-h) - var(--footer-gap) - 24px);
   overflow: auto;
   padding: 18px 18px 16px;
   border: 1px solid var(--line);
@@ -897,7 +999,7 @@ body,
 .infinity-dock {
   position: absolute;
   right: calc(18px + var(--safe-right));
-  bottom: calc(var(--footer-h) + 10px);
+  bottom: calc(var(--footer-h) + var(--footer-gap) + 10px);
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -995,7 +1097,7 @@ body,
 
   .omen {
     top: auto;
-    bottom: calc(var(--hud-dock) + var(--footer-h) + 10px);
+    bottom: calc(var(--hud-dock) + var(--footer-h) + var(--footer-gap) + 10px);
     max-width: calc(100vw - 168px);
     left: auto;
     right: 10px;
@@ -1094,7 +1196,8 @@ body,
 
   .overlay {
     place-items: stretch;
-    padding: calc(var(--topbar-h) + var(--safe-top) + 8px) 10px calc(var(--footer-h) + 8px);
+    padding: calc(var(--topbar-h) + var(--safe-top) + 8px) 10px
+      calc(var(--footer-h) + var(--footer-gap) + 8px);
   }
 
   .overlay-card {
@@ -1118,7 +1221,7 @@ body,
   .infinity-dock {
     left: calc(10px + var(--safe-left));
     right: auto;
-    bottom: calc(var(--hud-dock) + var(--footer-h) + 10px);
+    bottom: calc(var(--hud-dock) + var(--footer-h) + var(--footer-gap) + 10px);
     max-width: 132px;
   }
 
@@ -1144,7 +1247,7 @@ body,
   }
 
   #app.is-lobby .infinity-dock {
-    bottom: calc(var(--footer-h) + 10px);
+    bottom: calc(var(--footer-h) + var(--footer-gap) + 10px);
   }
 
   #app.is-lobby .overlay-card {
@@ -1159,7 +1262,7 @@ body,
   }
 
   #app:not(.is-lobby) .infinity-dock {
-    bottom: calc(var(--footer-h) + 10px);
+    bottom: calc(var(--footer-h) + var(--footer-gap) + 10px);
   }
 
   .site-footer {
@@ -1168,7 +1271,7 @@ body,
     align-items: center;
     gap: 10px;
     padding-top: 4px;
-    padding-bottom: calc(4px + var(--safe-bottom));
+    padding-bottom: calc(12px + var(--safe-bottom));
   }
 
   .infinity canvas {
@@ -1202,7 +1305,7 @@ body,
 
   #app.is-lobby .overlay {
     padding-top: calc(var(--topbar-h) + var(--safe-top) + 4px);
-    padding-bottom: calc(var(--footer-h) + 8px);
+    padding-bottom: calc(var(--footer-h) + var(--footer-gap) + 8px);
   }
 
   #app.is-lobby .infinity-dock {

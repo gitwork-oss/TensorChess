@@ -224,6 +224,39 @@
   },
   "footer": {
     "copyright": "© Gitwork.dev",
-    "copyrightTitle": "Gitwork.dev"
+    "copyrightTitle": "Gitwork.dev",
+    "privacy": "Polityka prywatności",
+    "productHuntAlt": "TensorChess: szachy 3D na czworościanie | Product Hunt",
+    "productHuntFallback": "TensorChess na Product Hunt"
+  },
+  "privacy": {
+    "close": "Zamknij",
+    "kicker": "PRAWNE",
+    "title": "Polityka prywatności",
+    "updated": "Ostatnia aktualizacja: 25 grudnia 2026",
+    "intro": "TensorChess na GitHub Pages to statyczna gra w przeglądarce. W domyślnym wdrożeniu nie ma konta TensorChess ani serwera gry projektu. Ta polityka wyjaśnia, co zostaje na urządzeniu i co może dotrzeć do osób trzecich podczas gry.",
+    "localTitle": "ZAPISANE MECZE I PREFERENCJE",
+    "localBody": "Zapisane mecze, wybór języka i powiązane dane lobby pozostają w przeglądarce w IndexedDB i localStorage. Domyślnie nic nie jest wysyłane na serwery TensorChess.",
+    "pagesTitle": "MECZE W PRZEGLĄDARCE NA TEJ STRONIE",
+    "pagesBody": "Gdy hostujesz mecz na tej stronie, przeglądarka uruchamia przekaźnik. Zaproszenia i odpowiedzi niosą dane sesji WebRTC. Ruchy idą szyfrowanym kanałem danych między dwiema przeglądarkami po uzgodnieniu. Publiczny STUN Google pomaga w wykrywaniu NAT. Karta hosta musi pozostać otwarta.",
+    "lanTitle": "GRA LAN W TEJ SAMEJ SIECI WI-FI",
+    "lanBody": "Gdy ktoś uruchomi opcjonalny przekaźnik LAN na lokalnym komputerze, przekaźnik widzi ruch WebSocket meczu. Używaj go tylko w zaufanych sieciach.",
+    "thirdTitle": "LINKI I USŁUGI OSÓB TRZECICH",
+    "thirdIntro": "Gra może łączyć się lub linkować do:",
+    "third1": "GitHub Pages dla plików statycznej strony",
+    "third2": "publicznego STUN Google do wykrywania NAT WebRTC w meczach przeglądarkowych",
+    "third3": "Ko-fi po wybraniu Wesprzyj na górnym pasku (płatności obsługują Ko-fi i PayPal)",
+    "third4": "Google Fonts, gdy przeglądarka ładuje typografię z fonts.googleapis.com",
+    "analyticsTitle": "ANALITYKA",
+    "analyticsBody": "Host open source nie osadza analityki osób trzecich.",
+    "choicesTitle": "TWÓJ WYBÓR",
+    "choice1": "Graj bez zapisywania meczów lub usuwaj zapisane mecze z lobby",
+    "choice2": "Wyczyść dane witryny w ustawieniach przeglądarki, aby usunąć pamięć TensorChess",
+    "choice3": "Pomiń LAN lub mecze w przeglądarce, jeśli nie chcesz sieci peer-to-peer",
+    "choicesOutro": "Usunięcie danych lokalnych nie wpływa na kopie gry hostowane gdzie indziej.",
+    "contactTitle": "KONTAKT",
+    "contactBefore": "Problemy bezpieczeństwa: użyj ",
+    "contactLinkLabel": "GitHub Security Advisories",
+    "contactMid": ". Pytania o tę politykę: "
   }
 }

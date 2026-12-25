@@ -124,6 +124,14 @@ import {
   type HowItWorksNodes,
 } from "./howItWorks.ts";
 import { paintGitworkCopyright } from "./footer.ts";
+import { paintProductHuntBadge } from "./productHuntBadge.ts";
+import {
+  isPrivacyOpen,
+  paintPrivacy,
+  privacyCopyFrom,
+  setPrivacyOpen,
+  type PrivacyNodes,
+} from "./privacy.ts";
 
 bootLocale(localStorage);
 void bootAmbience();
@@ -243,6 +251,41 @@ const howModesTitleEl = document.querySelector<HTMLElement>("#how-modes-title");
 const howOracleBodyEl = document.querySelector<HTMLElement>("#how-oracle-body");
 const howCpuBodyEl = document.querySelector<HTMLElement>("#how-cpu-body");
 const howLanBodyEl = document.querySelector<HTMLElement>("#how-lan-body");
+const privacyRootEl = document.querySelector<HTMLElement>("#privacy-policy");
+const privacyCloseEl = document.querySelector<HTMLButtonElement>("#privacy-close");
+const privacyCardEl = document.querySelector<HTMLElement>("#privacy-policy .privacy-card");
+const privacyLinkEl = document.querySelector<HTMLButtonElement>("#privacy-link");
+const privacyKickerEl = document.querySelector<HTMLElement>("#privacy-kicker");
+const privacyTitleEl = document.querySelector<HTMLElement>("#privacy-title");
+const privacyUpdatedEl = document.querySelector<HTMLElement>("#privacy-updated");
+const privacyIntroEl = document.querySelector<HTMLElement>("#privacy-intro");
+const privacyLocalTitleEl = document.querySelector<HTMLElement>("#privacy-local-title");
+const privacyLocalBodyEl = document.querySelector<HTMLElement>("#privacy-local-body");
+const privacyPagesTitleEl = document.querySelector<HTMLElement>("#privacy-pages-title");
+const privacyPagesBodyEl = document.querySelector<HTMLElement>("#privacy-pages-body");
+const privacyLanTitleEl = document.querySelector<HTMLElement>("#privacy-lan-title");
+const privacyLanBodyEl = document.querySelector<HTMLElement>("#privacy-lan-body");
+const privacyThirdTitleEl = document.querySelector<HTMLElement>("#privacy-third-title");
+const privacyThirdIntroEl = document.querySelector<HTMLElement>("#privacy-third-intro");
+const privacyThird1El = document.querySelector<HTMLElement>("#privacy-third-1");
+const privacyThird2El = document.querySelector<HTMLElement>("#privacy-third-2");
+const privacyThird3El = document.querySelector<HTMLElement>("#privacy-third-3");
+const privacyThird4El = document.querySelector<HTMLElement>("#privacy-third-4");
+const privacyAnalyticsTitleEl = document.querySelector<HTMLElement>("#privacy-analytics-title");
+const privacyAnalyticsBodyEl = document.querySelector<HTMLElement>("#privacy-analytics-body");
+const privacyChoicesTitleEl = document.querySelector<HTMLElement>("#privacy-choices-title");
+const privacyChoice1El = document.querySelector<HTMLElement>("#privacy-choice-1");
+const privacyChoice2El = document.querySelector<HTMLElement>("#privacy-choice-2");
+const privacyChoice3El = document.querySelector<HTMLElement>("#privacy-choice-3");
+const privacyChoicesOutroEl = document.querySelector<HTMLElement>("#privacy-choices-outro");
+const privacyContactTitleEl = document.querySelector<HTMLElement>("#privacy-contact-title");
+const privacyContactBeforeEl = document.querySelector<HTMLElement>("#privacy-contact-before");
+const privacySecurityLinkEl = document.querySelector<HTMLAnchorElement>("#privacy-security-link");
+const privacyContactMidEl = document.querySelector<HTMLElement>("#privacy-contact-mid");
+const privacyContactEmailEl = document.querySelector<HTMLAnchorElement>("#privacy-contact-email");
+const productHuntLinkEl = document.querySelector<HTMLAnchorElement>("#product-hunt-link");
+const productHuntBadgeEl = document.querySelector<HTMLImageElement>("#product-hunt-badge");
+const productHuntFallbackEl = document.querySelector<HTMLElement>("#product-hunt-fallback");
 const kofiLinkEl = document.querySelector<HTMLAnchorElement>("#kofi-link");
 const kofiLabelEl = document.querySelector<HTMLElement>("#kofi-label");
 const githubLinkEl = document.querySelector<HTMLAnchorElement>("#github-link");
@@ -371,6 +414,41 @@ if (
   !howOracleBodyEl ||
   !howCpuBodyEl ||
   !howLanBodyEl ||
+  !privacyRootEl ||
+  !privacyCloseEl ||
+  !privacyCardEl ||
+  !privacyLinkEl ||
+  !privacyKickerEl ||
+  !privacyTitleEl ||
+  !privacyUpdatedEl ||
+  !privacyIntroEl ||
+  !privacyLocalTitleEl ||
+  !privacyLocalBodyEl ||
+  !privacyPagesTitleEl ||
+  !privacyPagesBodyEl ||
+  !privacyLanTitleEl ||
+  !privacyLanBodyEl ||
+  !privacyThirdTitleEl ||
+  !privacyThirdIntroEl ||
+  !privacyThird1El ||
+  !privacyThird2El ||
+  !privacyThird3El ||
+  !privacyThird4El ||
+  !privacyAnalyticsTitleEl ||
+  !privacyAnalyticsBodyEl ||
+  !privacyChoicesTitleEl ||
+  !privacyChoice1El ||
+  !privacyChoice2El ||
+  !privacyChoice3El ||
+  !privacyChoicesOutroEl ||
+  !privacyContactTitleEl ||
+  !privacyContactBeforeEl ||
+  !privacySecurityLinkEl ||
+  !privacyContactMidEl ||
+  !privacyContactEmailEl ||
+  !productHuntLinkEl ||
+  !productHuntBadgeEl ||
+  !productHuntFallbackEl ||
   !kofiLinkEl ||
   !kofiLabelEl ||
   !githubLinkEl ||
@@ -501,6 +579,49 @@ const howNodes: HowItWorksNodes = {
   oracleBody: howOracleBodyEl,
   cpuBody: howCpuBodyEl,
   lanBody: howLanBodyEl,
+};
+const privacyRoot = privacyRootEl;
+const privacyClose = privacyCloseEl;
+const privacyCard = privacyCardEl;
+const privacyLink = privacyLinkEl;
+const privacyNodes: PrivacyNodes = {
+  root: privacyRoot,
+  opener: privacyLink,
+  closer: privacyClose,
+  securityLink: privacySecurityLinkEl,
+  kicker: privacyKickerEl,
+  title: privacyTitleEl,
+  updated: privacyUpdatedEl,
+  intro: privacyIntroEl,
+  localTitle: privacyLocalTitleEl,
+  localBody: privacyLocalBodyEl,
+  pagesTitle: privacyPagesTitleEl,
+  pagesBody: privacyPagesBodyEl,
+  lanTitle: privacyLanTitleEl,
+  lanBody: privacyLanBodyEl,
+  thirdTitle: privacyThirdTitleEl,
+  thirdIntro: privacyThirdIntroEl,
+  thirdParties: [
+    privacyThird1El,
+    privacyThird2El,
+    privacyThird3El,
+    privacyThird4El,
+  ],
+  analyticsTitle: privacyAnalyticsTitleEl,
+  analyticsBody: privacyAnalyticsBodyEl,
+  choicesTitle: privacyChoicesTitleEl,
+  choices: [privacyChoice1El, privacyChoice2El, privacyChoice3El],
+  choicesOutro: privacyChoicesOutroEl,
+  contactTitle: privacyContactTitleEl,
+  contactBefore: privacyContactBeforeEl,
+  contactLinkLabel: privacySecurityLinkEl,
+  contactMid: privacyContactMidEl,
+  contactEmail: privacyContactEmailEl,
+};
+const productHuntNodes = {
+  link: productHuntLinkEl,
+  image: productHuntBadgeEl,
+  fallback: productHuntFallbackEl,
 };
 const kofiLink = kofiLinkEl;
 const kofiLabel = kofiLabelEl;
@@ -943,6 +1064,14 @@ function paintStaticCopy(previousLocale: AppLocale = currentLocale()): void {
   githubLink.title = t("meta.githubTitle");
   languageSwitcher.setAttribute("aria-label", t("language.label"));
   paintGitworkCopyright(gitworkCopyright, t("footer.copyright"), t("footer.copyrightTitle"));
+  paintProductHuntBadge(productHuntNodes, {
+    alt: t("footer.productHuntAlt"),
+    fallback: t("footer.productHuntFallback"),
+  });
+  privacyLink.textContent = t("footer.privacy");
+  privacyLink.setAttribute("aria-label", t("footer.privacy"));
+  privacyLink.title = t("footer.privacy");
+  paintPrivacy(privacyNodes, privacyCopyFrom((key) => t(key)));
   paintHowItWorks(howNodes, howItWorksCopyFrom((key) => t(key)));
   lobbyEyebrow.textContent = t("lobby.eyebrow");
   lobbyBlurb.textContent = t("lobby.blurb");
@@ -1681,8 +1810,34 @@ howRoot.addEventListener("click", (event) => {
     closeHowItWorks();
   }
 });
+
+function openPrivacyPolicy(): void {
+  setPrivacyOpen(privacyRoot, true);
+  privacyCard.focus();
+}
+
+function closePrivacyPolicy(): void {
+  setPrivacyOpen(privacyRoot, false);
+}
+
+privacyLink.addEventListener("click", () => {
+  openPrivacyPolicy();
+});
+privacyClose.addEventListener("click", () => {
+  closePrivacyPolicy();
+});
+privacyRoot.addEventListener("click", (event) => {
+  if (event.target === privacyRoot) {
+    closePrivacyPolicy();
+  }
+});
+
 window.addEventListener("keydown", (event) => {
   if (event.key !== "Escape") {
+    return;
+  }
+  if (isPrivacyOpen(privacyRoot)) {
+    closePrivacyPolicy();
     return;
   }
   if (isHowItWorksOpen(howRoot)) {
