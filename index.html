@@ -144,6 +144,22 @@
           <p id="affect">Love / hate / loyalty</p>
           <p id="selection">Selected: none</p>
         </div>
+        <details id="peer-chat" class="peer-chat" hidden>
+          <summary id="peer-chat-summary" class="peer-chat-summary">
+            <span id="peer-chat-summary-label">Opponent chat</span>
+            <span id="peer-chat-badge" class="peer-chat-badge" hidden></span>
+          </summary>
+          <div id="peer-chat-panel" class="peer-chat-panel">
+            <p id="peer-chat-empty" class="peer-chat-empty" hidden></p>
+            <div id="peer-chat-log" class="peer-chat-log" role="log" aria-live="polite" aria-relevant="additions"></div>
+            <form id="peer-chat-form" class="peer-chat-form">
+              <input id="peer-chat-input" class="peer-chat-input" type="text" maxlength="500" autocomplete="off" enterkeyhint="send" />
+              <button id="peer-chat-send" class="peer-chat-send" type="submit">Send</button>
+            </form>
+            <p id="peer-chat-status" class="peer-chat-status" role="status" hidden></p>
+            <button type="button" id="peer-chat-retry" class="peer-chat-retry" hidden>Retry chat</button>
+          </div>
+        </details>
         <button id="sim-toggle" class="hud-lobby" type="button" hidden>Pause oracle</button>
         <button id="lobby-return" class="hud-lobby" type="button">Return to lobby</button>
       </aside>

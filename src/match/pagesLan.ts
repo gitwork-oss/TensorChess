@@ -1,5 +1,5 @@
 import type { ClientMessage } from "../../net/src/index.ts";
-import { DataChannelTransport } from "./dataChannelTransport.ts";
+import { DataChannelTransport, waitForChannelOpen, type LanDataChannel } from "./dataChannelTransport.ts";
 import { HostRelayTransport } from "./hostRelayTransport.ts";
 import type { LanTransport, LanTransportHandlers } from "./lanTransport.ts";
 import {
@@ -91,6 +91,16 @@ export class PagesLanBridge implements LanTransport {
   close(): void {
     this.inner?.close();
     this.resetRooms();
+  }
+
+  async waitForChatChannel(): Promise<LanDataChannel> {
+    if (this.hostPeer) {
+      return waitForChannelOpen(this.hostPeer.chatDataChannel());
+    }
+    if (this.guestPeer) {
+      return this.guestPeer.waitForChatChannel();
+    }
+    throw new Error("Pages chat channel is not ready");
   }
 
   private bindInner(): void {

@@ -7,12 +7,14 @@ TensorChess on GitHub Pages is a static client. There is no project-owned game s
 - The **host browser** runs the authoritative relay (`LanRelay` in the host tab)
 - The **invite** and **answer** blobs carry WebRTC session descriptions. Treat them like join credentials: anyone with the blob can try to join that handshake window
 - Game moves travel over an encrypted WebRTC data channel between the two browsers after the handshake
+- Optional **Opponent chat** in the play HUD uses a second WebRTC data channel on Pages (same `RTCPeerConnection` as the game tunnel) or a separate peer link on `npm run lan`. Chat text is DTLS-encrypted peer to peer. The relay and Pages host only forward opaque `peerSignal` blobs for ICE and SDP, not chat plaintext
+- Chat is not stored on a server, not moderated, and not authenticated beyond completing the same contest join handshake
 - **STUN** (public Google STUN in the client) helps with NAT discovery. TensorChess does not ship a TURN relay by default
 - The host tab must stay open. Closing it ends the room
 
 ## Same-Wi-Fi LAN (`npm run lan`)
 
-- The Node relay on port `8787` sees WebSocket messages for the match protocol. Run it only on networks you trust
+- The Node relay on port `8787` sees WebSocket messages for the match protocol and opaque `peerSignal` strings for WebRTC negotiation. It does not parse chat bodies. Run the relay only on networks you trust
 - Join URLs come from `/lan-info`. Prefer the Wi-Fi address from [`NETWORK_PLAYBOOK.md`](NETWORK_PLAYBOOK.md)
 
 ## Storage and analytics
@@ -33,6 +35,7 @@ TensorChess on GitHub Pages is a static client. There is no project-owned game s
 ## LAN and WebRTC hardening
 
 - LAN and data-channel JSON is capped at 65,536 characters before `JSON.parse`
+- `peerSignal` payloads are capped at 16,384 characters. In-match chat messages are capped at 500 characters with a modest on-screen transcript limit
 - Server `GameState` payloads must pass strict structural validation in `net/src/gameState.ts`
 - Room codes use `crypto.getRandomValues` in `net/src/relay.ts`
 - Pages invite blobs in the location hash are length-limited and ignore malformed `decodeURIComponent` input

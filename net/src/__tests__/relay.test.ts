@@ -144,6 +144,22 @@ describe("LanRelay", () => {
     });
   });
 
+  it("forwards opaque peer signals only after the guest joins", () => {
+    const relay = new LanRelay();
+    const created = messageFor(relay.create("host", "Ada"), "host");
+    if (created.type !== "created") {
+      throw new Error("expected created");
+    }
+    const early = messageFor(relay.handle("host", { type: "peerSignal", payload: "offer" }), "host");
+    expect(early).toEqual({ type: "error", message: "The contest has not started" });
+
+    relay.join("guest", created.code, "Linus");
+    const fromHost = relay.handle("host", { type: "peerSignal", payload: "host-ice" });
+    expect(messageFor(fromHost, "guest")).toEqual({ type: "peerSignal", payload: "host-ice" });
+    const fromGuest = relay.handle("guest", { type: "peerSignal", payload: "guest-sdp" });
+    expect(messageFor(fromGuest, "host")).toEqual({ type: "peerSignal", payload: "guest-sdp" });
+  });
+
   it("uses default names when create or join names are blank", () => {
     const relay = new LanRelay();
     const created = messageFor(relay.create("host", "   "), "host");

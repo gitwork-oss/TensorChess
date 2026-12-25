@@ -1,4 +1,5 @@
 import { decodeLanInvite, encodeLanInvite } from "./invite.ts";
+import { PEER_CHAT_CHANNEL } from "./peerChatProtocol.ts";
 import { waitForChannelOpen, type LanDataChannel } from "./dataChannelTransport.ts";
 
 export const LAN_DATA_CHANNEL = "lan";
@@ -59,6 +60,7 @@ function localSdp(peer: PeerConnectionLike, kind: "offer" | "answer"): string {
 export class HostPeerHandshake {
   private readonly peer: PeerConnectionLike;
   private channel: LanDataChannel | null = null;
+  private chatChannel: LanDataChannel | null = null;
   private roomCode = "";
 
   constructor(createPeer: PeerFactory = createBrowserPeer) {
@@ -68,6 +70,7 @@ export class HostPeerHandshake {
   async createOfferInvite(roomCode: string): Promise<string> {
     this.roomCode = roomCode;
     this.channel = this.peer.createDataChannel(LAN_DATA_CHANNEL);
+    this.chatChannel = this.peer.createDataChannel(PEER_CHAT_CHANNEL);
     const offer = await this.peer.createOffer();
     await this.peer.setLocalDescription(offer);
     await waitForIceGathering(this.peer);
@@ -87,6 +90,13 @@ export class HostPeerHandshake {
     return this.channel;
   }
 
+  chatDataChannel(): LanDataChannel {
+    if (!this.chatChannel) {
+      throw new Error("Host chat channel is missing");
+    }
+    return this.chatChannel;
+  }
+
   async acceptAnswer(raw: string): Promise<LanDataChannel> {
     const invite = decodeLanInvite(raw);
     if (invite.kind !== "answer") {
@@ -103,6 +113,8 @@ export class HostPeerHandshake {
   close(): void {
     this.channel?.close();
     this.channel = null;
+    this.chatChannel?.close();
+    this.chatChannel = null;
     this.peer.close();
   }
 }
@@ -110,8 +122,11 @@ export class HostPeerHandshake {
 export class GuestPeerHandshake {
   private readonly peer: PeerConnectionLike;
   private channel: LanDataChannel | null = null;
+  private chatChannel: LanDataChannel | null = null;
   private readonly channelWait: Promise<LanDataChannel>;
+  private readonly chatChannelWait: Promise<LanDataChannel>;
   private rejectChannel: ((error: Error) => void) | null;
+  private rejectChatChannel: ((error: Error) => void) | null;
   readonly code: string;
   readonly answer: string;
 
@@ -121,12 +136,16 @@ export class GuestPeerHandshake {
     answer: string,
     channelWait: Promise<LanDataChannel>,
     rejectChannel: (error: Error) => void,
+    chatChannelWait: Promise<LanDataChannel>,
+    rejectChatChannel: (error: Error) => void,
   ) {
     this.peer = peer;
     this.code = code;
     this.answer = answer;
     this.channelWait = channelWait;
     this.rejectChannel = rejectChannel;
+    this.chatChannelWait = chatChannelWait;
+    this.rejectChatChannel = rejectChatChannel;
     void channelWait.then(
       (channel) => {
         this.channel = channel;
@@ -134,6 +153,15 @@ export class GuestPeerHandshake {
       },
       () => {
         this.rejectChannel = null;
+      },
+    );
+    void chatChannelWait.then(
+      (channel) => {
+        this.chatChannel = channel;
+        this.rejectChatChannel = null;
+      },
+      () => {
+        this.rejectChatChannel = null;
       },
     );
   }
@@ -148,22 +176,36 @@ export class GuestPeerHandshake {
     }
     const peer = createPeer();
     let rejectChannel: ((error: Error) => void) | null = null;
-    const channelWait = new Promise<LanDataChannel>((resolve, reject) => {
-      rejectChannel = reject;
+    let rejectChatChannel: ((error: Error) => void) | null = null;
+    const channelWait = new Promise<LanDataChannel>((resolveGame, rejectGame) => {
+      rejectChannel = rejectGame;
       peer.addEventListener("datachannel", (event) => {
-        waitForChannelOpen(event.channel).then(resolve, reject);
-      });
-      peer.addEventListener("connectionstatechange", () => {
-        if (peer.connectionState === "failed") {
-          reject(new Error("Browser contest could not connect"));
+        const label = event.channel.label ?? LAN_DATA_CHANNEL;
+        if (label === LAN_DATA_CHANNEL) {
+          waitForChannelOpen(event.channel).then(resolveGame, rejectGame);
         }
       });
+    });
+    const chatChannelWait = new Promise<LanDataChannel>((resolveChat, rejectChat) => {
+      rejectChatChannel = rejectChat;
+      peer.addEventListener("datachannel", (event) => {
+        if (event.channel.label === PEER_CHAT_CHANNEL) {
+          waitForChannelOpen(event.channel).then(resolveChat, rejectChat);
+        }
+      });
+    });
+    peer.addEventListener("connectionstatechange", () => {
+      if (peer.connectionState === "failed") {
+        const error = new Error("Browser contest could not connect");
+        rejectChannel?.(error);
+        rejectChatChannel?.(error);
+      }
     });
     await peer.setRemoteDescription({ type: "offer", sdp: invite.sdp });
     const answer = await peer.createAnswer();
     await peer.setLocalDescription(answer);
     await waitForIceGathering(peer);
-    if (!rejectChannel) {
+    if (!rejectChannel || !rejectChatChannel) {
       throw new Error("Guest data channel wait is missing");
     }
     return new GuestPeerHandshake(
@@ -178,6 +220,8 @@ export class GuestPeerHandshake {
       }),
       channelWait,
       rejectChannel,
+      chatChannelWait,
+      rejectChatChannel,
     );
   }
 
@@ -188,11 +232,22 @@ export class GuestPeerHandshake {
     return this.channelWait;
   }
 
+  waitForChatChannel(): Promise<LanDataChannel> {
+    if (this.chatChannel && this.chatChannel.readyState === "open") {
+      return Promise.resolve(this.chatChannel);
+    }
+    return this.chatChannelWait;
+  }
+
   close(): void {
     this.rejectChannel?.(new Error("LAN data channel closed"));
     this.rejectChannel = null;
+    this.rejectChatChannel?.(new Error("LAN chat channel closed"));
+    this.rejectChatChannel = null;
     this.channel?.close();
     this.channel = null;
+    this.chatChannel?.close();
+    this.chatChannel = null;
     this.peer.close();
   }
 }

@@ -40,6 +40,20 @@ curl -sS -o /dev/null -w "app %{http_code}\n" http://127.0.0.1:8787/
 
 5. After the guest joins, the host HUD should say **Your turn, {host}**. The guest HUD should say **Waiting for {host}**. The guest cannot move on the host's turn.
 
+6. Optional: open **Opponent chat** in the play HUD, send a short message from each side, and confirm it appears without breaking moves. If chat says it is unavailable, the match should still play.
+
+## In-match chat (LAN and Pages)
+
+- Chat is only visible during an active LAN contest (not in the lobby, waiting room, CPU, or oracle sim).
+- **Pages**: chat rides a second labeled WebRTC data channel on the same peer connection as the game tunnel (`tensorchess-chat`).
+- **`npm run lan`**: chat uses a separate WebRTC peer link. The WebSocket relay forwards opaque `peerSignal` JSON only. It never parses chat text.
+- If negotiation fails, chat shows as unavailable and play continues.
+
+Smoke both paths before shipping chat changes:
+
+1. **LAN**: two tabs on `http://127.0.0.1:8787/` after `npm run lan`, host and guest, exchange one message each.
+2. **Pages**: two browser profiles or devices on the live Pages URL, full invite and answer handshake, exchange one message each.
+
 ## Find the address a phone can open
 
 Do not trust the first non-localhost address the Mac reports. On this Mac the interfaces have been:
@@ -207,6 +221,7 @@ npm run lan
 - `src/match/lanSession.ts`, `src/match/lanTransport.ts`: host and guest session
 - `src/match/hostRelayTransport.ts`: in-tab `LanRelay` for a Pages host
 - `src/match/pagesLan.ts`, `src/match/webrtcPeer.ts`, `src/match/invite.ts`: Pages invite handshake and data channel
+- `src/match/peerChat.ts`, `src/match/lanPeerChatNegotiation.ts`, `src/match/peerSignaling.ts`: in-match chat over WebRTC; `net/src/protocol.ts` `peerSignal` on LAN WS
 
 ## Threat model (read before untrusted Wi-Fi)
 

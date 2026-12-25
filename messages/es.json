@@ -193,6 +193,21 @@
     "volume": "Volumen",
     "credit": "{title} · {artist}"
   },
+  "chat": {
+    "title": "Chat con el rival",
+    "titleWith": "Chat con {name}",
+    "placeholder": "Mensaje para tu rival",
+    "inputLabel": "Mensaje para tu rival",
+    "send": "Enviar",
+    "retry": "Reintentar chat",
+    "connecting": "Enlazando chat…",
+    "unavailable": "No se pudo conectar el chat.",
+    "unavailableHint": "Los movimientos siguen funcionando. Reintenta o sigue jugando.",
+    "disconnected": "Chat terminado en esta partida.",
+    "empty": "Aún no hay mensajes. Rompe el hielo.",
+    "sendFailed": "Mensaje no enviado. Inténtalo de nuevo.",
+    "unread": "{count} mensajes nuevos"
+  },
   "lead": {
     "white": "blancas",
     "black": "negras",

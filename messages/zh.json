@@ -193,6 +193,21 @@
     "volume": "音量",
     "credit": "{title} · {artist}"
   },
+  "chat": {
+    "title": "对手聊天",
+    "titleWith": "与 {name} 聊天",
+    "placeholder": "给对手发消息",
+    "inputLabel": "发给对手的消息",
+    "send": "发送",
+    "retry": "重试聊天",
+    "connecting": "正在连接聊天…",
+    "unavailable": "无法连接聊天。",
+    "unavailableHint": "走棋不受影响。可重试或继续对局。",
+    "disconnected": "本局聊天已结束。",
+    "empty": "还没有消息。打个招呼吧。",
+    "sendFailed": "消息未发送。请重试。",
+    "unread": "{count} 条新消息"
+  },
   "lead": {
     "white": "白方",
     "black": "黑方",

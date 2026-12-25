@@ -73,6 +73,9 @@ export class LanRelay {
     if (message.type === "command") {
       return this.command(clientId, message.command);
     }
+    if (message.type === "peerSignal") {
+      return this.peerSignal(clientId, message.payload);
+    }
     return this.leave(clientId);
   }
 
@@ -156,6 +159,25 @@ export class LanRelay {
         },
       },
     ];
+  }
+
+  peerSignal(clientId: RelayClientId, payload: string): RelayOutbound[] {
+    const binding = this.clients.get(clientId);
+    if (!binding) {
+      return this.error(clientId, "This device is not in a room");
+    }
+    const room = this.rooms.get(binding.roomCode);
+    if (!room) {
+      return this.error(clientId, "Room was not found");
+    }
+    if (!room.guestId) {
+      return this.error(clientId, "The contest has not started");
+    }
+    const peerId = clientId === room.hostId ? room.guestId : room.hostId;
+    if (!peerId) {
+      return this.error(clientId, "The contest has not started");
+    }
+    return [{ clientId: peerId, message: { type: "peerSignal", payload } }];
   }
 
   command(clientId: RelayClientId, command: Command): RelayOutbound[] {

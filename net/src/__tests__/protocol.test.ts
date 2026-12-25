@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { createGame } from "../../../engine/src/index.ts";
 import {
   MAX_LAN_MESSAGE_CHARS,
+  MAX_PEER_SIGNAL_CHARS,
   decodeJson,
   encodeMessage,
   historyCommandErrorMessage,
@@ -115,6 +116,16 @@ describe("LAN protocol", () => {
     expect(() => parseClientMessage({ type: "create" })).toThrow(/name must be a string/);
     expect(() => parseClientMessage({ type: "join", code: "ABCD" })).toThrow(/name must be a string/);
     expect(() => parseClientMessage({ type: "command" })).toThrow(/command must be an object/);
+    expect(parseClientMessage({ type: "peerSignal", payload: "opaque-sdp" })).toEqual({
+      type: "peerSignal",
+      payload: "opaque-sdp",
+    });
+    expect(() => parseClientMessage({ type: "peerSignal", payload: "" })).toThrow(
+      /payload must not be empty/,
+    );
+    expect(() =>
+      parseClientMessage({ type: "peerSignal", payload: "x".repeat(MAX_PEER_SIGNAL_CHARS + 1) }),
+    ).toThrow(/too large/);
   });
 
   it("parses created, joined, ready, error, and peerLeft server messages", () => {
@@ -146,6 +157,10 @@ describe("LAN protocol", () => {
       message: "nope",
     });
     expect(parseServerMessage({ type: "peerLeft" })).toEqual({ type: "peerLeft" });
+    expect(parseServerMessage({ type: "peerSignal", payload: "ice-candidate" })).toEqual({
+      type: "peerSignal",
+      payload: "ice-candidate",
+    });
     expect(() => parseServerMessage({ type: "peerLeft", seat: "white" })).not.toThrow();
   });
 

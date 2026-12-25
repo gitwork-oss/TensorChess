@@ -38,6 +38,7 @@ export class LanMatchSession {
   private roomCode = "";
   private joinUrls: string[] = [];
   private notice: string | null = null;
+  private readonly peerSignalListeners = new Set<(payload: string) => void>();
   private pending:
     | { resolve: () => void; reject: (error: Error) => void }
     | null = null;
@@ -141,6 +142,17 @@ export class LanMatchSession {
     this.emit();
   }
 
+  onPeerSignal(listener: (payload: string) => void): () => void {
+    this.peerSignalListeners.add(listener);
+    return () => {
+      this.peerSignalListeners.delete(listener);
+    };
+  }
+
+  sendPeerSignal(payload: string): void {
+    this.transport.send({ type: "peerSignal", payload });
+  }
+
   private waitForSettle(): Promise<void> {
     return new Promise((resolve, reject) => {
       this.pending = { resolve, reject };
@@ -201,6 +213,12 @@ export class LanMatchSession {
     if (message.type === "peerLeft") {
       this.transport.close();
       this.reset(COPY.lobby.peerLeft);
+      return;
+    }
+    if (message.type === "peerSignal") {
+      for (const listener of this.peerSignalListeners) {
+        listener(message.payload);
+      }
       return;
     }
     this.fail(message.message);

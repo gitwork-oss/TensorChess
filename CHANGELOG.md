@@ -2,6 +2,26 @@
 
 Versions use `0.MINOR.name`. The name marks the release theme.
 
+## 0.31.whisper — 2026-12-25
+
+In-match opponent chat is tuned for discoverability, resilience, and screen-reader friendly feedback without adding persistence.
+
+### Opponent chat
+
+- Panel opens on the first incoming message; unread badge while collapsed; opponent name in summary and message lines
+- Retry with backoff when chat cannot connect; send failures surface as omens; chat input locks when the contest ends
+- `PeerChatPanel` controller, LAN integration tests, and `peerChatLan` e2e regression
+
+## 0.30.chat — 2026-12-25
+
+Two-player LAN contests gain optional encrypted in-match chat between Olympian and Hades while the authoritative game path stays unchanged.
+
+### LAN / Pages chat
+
+- Collapsible **Opponent chat** strip in the play HUD during LAN contests only
+- WebRTC data channel `tensorchess-chat` (DTLS); Pages reuses the game peer connection, Wi-Fi LAN uses a second peer link with opaque `peerSignal` on the existing relay
+- `chat.*` strings in all seven catalogs; protocol and relay tests for `peerSignal`
+
 ## 0.29.marquee — 2026-12-25
 
 The lobby music dock keeps a fixed width so long track credits do not stretch the panel sideways.

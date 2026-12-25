@@ -7,6 +7,7 @@ export const LAN_INFO_PATH = "/lan-info";
 export const ROOM_CODE_LENGTH = 4;
 export const ROOM_CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 export const MAX_LAN_MESSAGE_CHARS = 65_536;
+export const MAX_PEER_SIGNAL_CHARS = 16_384;
 
 export { parseCell } from "./cells.ts";
 
@@ -14,6 +15,7 @@ export type ClientMessage =
   | { type: "create"; name: string }
   | { type: "join"; code: string; name: string }
   | { type: "command"; command: Command }
+  | { type: "peerSignal"; payload: string }
   | { type: "leave" };
 
 export type ServerMessage =
@@ -41,7 +43,8 @@ export type ServerMessage =
     }
   | { type: "state"; state: GameState; history: Command[] }
   | { type: "error"; message: string }
-  | { type: "peerLeft" };
+  | { type: "peerLeft" }
+  | { type: "peerSignal"; payload: string };
 
 export type LanInfo = {
   urls: string[];
@@ -57,6 +60,17 @@ function readString(value: unknown, label: string): string {
     throw new Error(`${label} must be a string`);
   }
   return value;
+}
+
+export function readPeerSignalPayload(value: unknown): string {
+  const payload = readString(value, "payload");
+  if (payload.length === 0) {
+    throw new Error("payload must not be empty");
+  }
+  if (payload.length > MAX_PEER_SIGNAL_CHARS) {
+    throw new Error("peer signal payload is too large");
+  }
+  return payload;
 }
 
 function readNumber(value: unknown, label: string): number {
@@ -115,6 +129,9 @@ export function parseClientMessage(value: unknown): ClientMessage {
   }
   if (type === "command") {
     return { type, command: parseCommand(value.command) };
+  }
+  if (type === "peerSignal") {
+    return { type, payload: readPeerSignalPayload(value.payload) };
   }
   if (type === "leave") {
     return { type };
@@ -200,6 +217,9 @@ export function parseServerMessage(value: unknown): ServerMessage {
   }
   if (type === "peerLeft") {
     return { type };
+  }
+  if (type === "peerSignal") {
+    return { type, payload: readPeerSignalPayload(value.payload) };
   }
   throw new Error(`unknown server message: ${type}`);
 }

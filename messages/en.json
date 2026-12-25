@@ -193,6 +193,21 @@
     "volume": "Volume",
     "credit": "{title} · {artist}"
   },
+  "chat": {
+    "title": "Opponent chat",
+    "titleWith": "Chat with {name}",
+    "placeholder": "Message your opponent",
+    "inputLabel": "Message to your opponent",
+    "send": "Send",
+    "retry": "Retry chat",
+    "connecting": "Linking chat…",
+    "unavailable": "Chat could not connect.",
+    "unavailableHint": "Moves still work. Retry or keep playing.",
+    "disconnected": "Chat ended for this contest.",
+    "empty": "No messages yet. Break the ice.",
+    "sendFailed": "Message not sent. Try again.",
+    "unread": "{count} new messages"
+  },
   "lead": {
     "white": "white",
     "black": "black",

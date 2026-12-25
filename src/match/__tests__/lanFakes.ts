@@ -2,6 +2,7 @@ import type { LanDataChannel } from "../dataChannelTransport.ts";
 import type { PeerConnectionLike, PeerFactory } from "../webrtcPeer.ts";
 
 export class FakeChannel implements LanDataChannel {
+  label = "";
   readyState = "connecting";
   peer: FakeChannel | null = null;
   private readonly listeners = new Map<string, Set<(event?: { data: unknown }) => void>>();
@@ -81,7 +82,7 @@ export class FakePeer implements PeerConnectionLike {
   connectionState = "connected";
   localDescription: { type: string; sdp: string } | null = null;
   private remotePeer: FakePeer | null = null;
-  private pendingHostChannel: FakeChannel | null = null;
+  private pendingHostChannels: FakeChannel[] = [];
   private readonly listeners = new Map<string, Set<(...args: unknown[]) => void>>();
 
   constructor(iceGatheringState: string = "complete") {
@@ -111,9 +112,10 @@ export class FakePeer implements PeerConnectionLike {
     this.listeners.set(type, bucket);
   }
 
-  createDataChannel(_label: string): LanDataChannel {
+  createDataChannel(label: string): LanDataChannel {
     const channel = new FakeChannel();
-    this.pendingHostChannel = channel;
+    channel.label = label;
+    this.pendingHostChannels.push(channel);
     return channel;
   }
 
@@ -133,27 +135,33 @@ export class FakePeer implements PeerConnectionLike {
   }
 
   async setRemoteDescription(description: { type: string; sdp: string }): Promise<void> {
-    if (description.type === "offer" && this.remotePeer?.pendingHostChannel) {
-      const hostChannel = this.remotePeer.pendingHostChannel;
-      const guestChannel = new FakeChannel();
-      hostChannel.peer = guestChannel;
-      guestChannel.peer = hostChannel;
-      queueMicrotask(() => {
-        for (const listener of this.listeners.get("datachannel") ?? []) {
-          (listener as (event: { channel: LanDataChannel }) => void)({ channel: guestChannel });
-        }
-      });
+    if (description.type === "offer" && this.remotePeer) {
+      for (const hostChannel of this.remotePeer.pendingHostChannels) {
+        const guestChannel = new FakeChannel();
+        guestChannel.label = hostChannel.label;
+        hostChannel.peer = guestChannel;
+        guestChannel.peer = hostChannel;
+        queueMicrotask(() => {
+          for (const listener of this.listeners.get("datachannel") ?? []) {
+            (listener as (event: { channel: LanDataChannel }) => void)({ channel: guestChannel });
+          }
+        });
+      }
     }
-    if (description.type === "answer" && this.pendingHostChannel) {
+    if (description.type === "answer") {
       queueMicrotask(() => {
-        this.pendingHostChannel?.open();
+        for (const hostChannel of this.pendingHostChannels) {
+          hostChannel.open();
+        }
       });
     }
   }
 
   close(): void {
-    this.pendingHostChannel?.close();
-    this.pendingHostChannel = null;
+    for (const hostChannel of this.pendingHostChannels) {
+      hostChannel.close();
+    }
+    this.pendingHostChannels = [];
     this.connectionState = "closed";
   }
 

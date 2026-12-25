@@ -193,6 +193,21 @@
     "volume": "Volume",
     "credit": "{title} · {artist}"
   },
+  "chat": {
+    "title": "Chat adverse",
+    "titleWith": "Chat avec {name}",
+    "placeholder": "Message à votre adversaire",
+    "inputLabel": "Message à votre adversaire",
+    "send": "Envoyer",
+    "retry": "Réessayer le chat",
+    "connecting": "Liaison du chat…",
+    "unavailable": "Le chat n'a pas pu se connecter.",
+    "unavailableHint": "Les coups restent possibles. Réessayez ou continuez la partie.",
+    "disconnected": "Chat terminé pour cette partie.",
+    "empty": "Pas encore de messages. Brisez la glace.",
+    "sendFailed": "Message non envoyé. Réessayez.",
+    "unread": "{count} nouveaux messages"
+  },
   "lead": {
     "white": "blanc",
     "black": "noir",

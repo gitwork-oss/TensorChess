@@ -49,6 +49,9 @@ import {
   type LanSetupIntent,
 } from "./lanSetup.ts";
 import { LanMatchSession } from "./match/lanSession.ts";
+import { PeerChatSession } from "./match/peerChat.ts";
+import { PeerSignalingBridge } from "./match/peerSignaling.ts";
+import { PeerChatPanel } from "./peerChatPanel.ts";
 import { bootAmbience, mountAmbience, refreshAmbienceCopy } from "./ambience.ts";
 import { bindButtonPress } from "./buttonPress.ts";
 import { syncLobbyChoiceButton } from "./lobbyChoice.ts";
@@ -220,6 +223,7 @@ const cpuBlackEl = document.querySelector<HTMLButtonElement>("#cpu-black");
 const cpuCancelEl = document.querySelector<HTMLButtonElement>("#cpu-cancel");
 const savedMatchesEl = document.querySelector<HTMLDivElement>("#saved-matches");
 const lobbyReturnEl = document.querySelector<HTMLButtonElement>("#lobby-return");
+const peerChatRootEl = document.querySelector<HTMLElement>("#peer-chat");
 const simToggleEl = document.querySelector<HTMLButtonElement>("#sim-toggle");
 const languageSwitcherEl = document.querySelector<HTMLElement>("#language-switcher");
 const gitworkCopyrightEl = document.querySelector<HTMLAnchorElement>("#gitwork-copyright");
@@ -385,6 +389,7 @@ if (
   !cpuCancelEl ||
   !savedMatchesEl ||
   !lobbyReturnEl ||
+  !peerChatRootEl ||
   !simToggleEl ||
   !languageSwitcherEl ||
   !gitworkCopyrightEl ||
@@ -554,6 +559,12 @@ const cpuBlack = cpuBlackEl;
 const cpuCancel = cpuCancelEl;
 const savedMatches = savedMatchesEl;
 const lobbyReturn = lobbyReturnEl;
+const peerChatPanel = new PeerChatPanel({
+  root: peerChatRootEl,
+  onRetry: () => {
+    restartPeerChat();
+  },
+});
 const simToggle = simToggleEl;
 const languageSwitcher = languageSwitcherEl;
 const gitworkCopyright = gitworkCopyrightEl;
@@ -749,6 +760,14 @@ group.add(signature.group);
 
 const raycaster = new Raycaster();
 const pointer = new Vector2();
+let lanMatch: LanMatchSession | null = null;
+let peerChat: PeerChatSession | null = null;
+let peerSignaling: PeerSignalingBridge | null = null;
+let unsubscribePeerSignal: (() => void) | null = null;
+let peerChatRetries = 0;
+let peerChatRetryTimer = 0;
+let peerChatStopping = false;
+const PEER_CHAT_MAX_RETRIES = 3;
 let session: ContestSession | null = null;
 let sessionBoot: Promise<void> = Promise.resolve();
 let sessionBootError: string | null = null;
@@ -1120,6 +1139,7 @@ function paintStaticCopy(previousLocale: AppLocale = currentLocale()): void {
   leaveSanctuary.setAttribute("aria-label", t("copy.lobby.leaveSanctuary"));
   sanctuaryReturn.textContent = t("copy.lobby.enterSanctuary");
   volumeLabel.textContent = t("music.volume");
+  peerChatPanel.paintCopy();
   refreshAmbienceCopy();
   favorWhiteLabel.textContent = t("copy.players.white");
   favorBlackLabel.textContent = t("copy.players.black");
@@ -1327,6 +1347,146 @@ function maybePlayGodMove(): void {
   }
 }
 
+function opponentChatTitle(next: SessionSnapshot): string {
+  const role = next.lan?.role;
+  const match = next.match;
+  if (!role || !match) {
+    return t("chat.title");
+  }
+  const seat = role === "host" ? "black" : "white";
+  const name = displaySeatName(match.seats[seat] ?? seat);
+  return t("chat.titleWith", { name });
+}
+
+function opponentChatSpeaker(next: SessionSnapshot): string {
+  const role = next.lan?.role;
+  const match = next.match;
+  if (!role || !match) {
+    return "";
+  }
+  const seat = role === "host" ? "black" : "white";
+  return displaySeatName(match.seats[seat] ?? seat);
+}
+
+function clearPeerChatRetryTimer(): void {
+  window.clearTimeout(peerChatRetryTimer);
+  peerChatRetryTimer = 0;
+}
+
+function schedulePeerChatRetry(next: SessionSnapshot): void {
+  if (peerChatStopping || peerChatRetries >= PEER_CHAT_MAX_RETRIES) {
+    return;
+  }
+  peerChatRetries += 1;
+  clearPeerChatRetryTimer();
+  peerChatRetryTimer = window.setTimeout(() => {
+    syncPeerChat(next, true);
+  }, 700 * peerChatRetries);
+}
+
+function stopPeerChat(): void {
+  peerChatStopping = true;
+  clearPeerChatRetryTimer();
+  unsubscribePeerSignal?.();
+  unsubscribePeerSignal = null;
+  peerSignaling = null;
+  peerChat?.close();
+  peerChat = null;
+  peerChatRetries = 0;
+  peerChatPanel.resetSessionUi();
+  peerChatPanel.setVisible(false);
+  peerChatStopping = false;
+}
+
+function restartPeerChat(): void {
+  if (peerChatStopping || snapshot.view !== "play" || snapshot.match?.mode !== "lan") {
+    return;
+  }
+  clearPeerChatRetryTimer();
+  peerChatRetries = 0;
+  peerChat?.close();
+  peerChat = null;
+  unsubscribePeerSignal?.();
+  unsubscribePeerSignal = null;
+  peerSignaling = null;
+  syncPeerChat(snapshot, true);
+}
+
+function beginPeerChatSession(next: SessionSnapshot): void {
+  unsubscribePeerSignal?.();
+  unsubscribePeerSignal = null;
+  peerSignaling = null;
+  const role = next.lan?.role;
+  if (!role) {
+    return;
+  }
+  const handlers = {
+    onStatus: (status: "connecting" | "open" | "closed" | "unavailable") => {
+      if (peerChatStopping) {
+        return;
+      }
+      peerChatPanel.handleStatus(status);
+      if (status === "open") {
+        peerChatRetries = 0;
+        clearPeerChatRetryTimer();
+        return;
+      }
+      if (status !== "unavailable" && status !== "closed") {
+        return;
+      }
+      peerChat?.close();
+      peerChat = null;
+      if (status === "unavailable" && !peerChatStopping) {
+        schedulePeerChatRetry(next);
+      }
+    },
+    onMessage: (frame: { text: string }) => {
+      peerChatPanel.appendIncoming(frame.text, opponentChatSpeaker(next));
+    },
+  };
+  if (pagesLan) {
+    void PeerChatSession.startPages(() => pagesLan!.waitForChatChannel(), handlers).then((session) => {
+      peerChat = session;
+    });
+    return;
+  }
+  if (!lanMatch) {
+    return;
+  }
+  peerSignaling = new PeerSignalingBridge((message) => {
+    if (message.type !== "peerSignal") {
+      throw new Error("Peer signaling expected a peerSignal message");
+    }
+    lanMatch!.sendPeerSignal(message.payload);
+  });
+  unsubscribePeerSignal = lanMatch.onPeerSignal((payload) => {
+    peerSignaling?.deliver({ type: "peerSignal", payload });
+  });
+  peerChat = PeerChatSession.startLan({ role, signaling: peerSignaling, handlers });
+}
+
+function syncPeerChat(next: SessionSnapshot, force = false): void {
+  const lanPlay = next.view === "play" && next.match?.mode === "lan";
+  peerChatPanel.setVisible(lanPlay);
+  peerChatPanel.setSummaryTitle(opponentChatTitle(next));
+  peerChatPanel.setMatchFrozen(isMatchEndedPlay(next.view, next.match?.state.phase));
+  if (!lanPlay) {
+    stopPeerChat();
+    return;
+  }
+  if (peerChat && !force) {
+    return;
+  }
+  if (!next.lan?.role) {
+    return;
+  }
+  if (force) {
+    peerChat?.close();
+    peerChat = null;
+  }
+  beginPeerChatSession(next);
+}
+
 function renderHud(): void {
   const game = currentGame();
   const compact = isCompactViewport(window.innerWidth, window.innerHeight);
@@ -1387,6 +1547,7 @@ function renderHud(): void {
     (snapshot.match?.state.phase !== "ended" || oracleRecastTimer !== 0);
   simToggle.hidden = !showSimToggle;
   simToggle.textContent = runner?.isPaused ? t("copy.hud.resume") : t("copy.hud.pause");
+  syncPeerChat(snapshot);
   renderSavedMatches();
 
   if (!game) {
@@ -2168,6 +2329,7 @@ async function bootMatch(): Promise<void> {
   pagesLan = browserPeerRelay ? new PagesLanBridge() : null;
   const lanTransport = pagesLan ?? new BrowserLanTransport(lanSocketUrl(window.location));
   const lan = new LanMatchSession(lanTransport);
+  lanMatch = lan;
   session = new ContestSession(local, lan);
   runner = new SimulationRunner(local, new GreedyScorePolicy(), ORACLE_STEP_MS, {
     isPresentationIdle: () => !playPresenter.busy,
@@ -2187,6 +2349,22 @@ async function bootMatch(): Promise<void> {
     lanInvite.value = hashedInvite;
   }
 }
+
+peerChatPanel.ui.form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const text = peerChatPanel.ui.input.value.trim();
+  if (!text || !peerChat) {
+    return;
+  }
+  try {
+    peerChat.send(text);
+    peerChatPanel.appendOutgoing(text);
+    peerChatPanel.ui.input.value = "";
+  } catch (error) {
+    console.error(error);
+    showOmen(t("chat.sendFailed"), 2800);
+  }
+});
 
 hostLan.disabled = true;
 joinLan.disabled = true;

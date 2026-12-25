@@ -193,6 +193,21 @@
     "volume": "Głośność",
     "credit": "{title} · {artist}"
   },
+  "chat": {
+    "title": "Czat z rywalem",
+    "titleWith": "Czat z {name}",
+    "placeholder": "Wiadomość do rywala",
+    "inputLabel": "Wiadomość do rywala",
+    "send": "Wyślij",
+    "retry": "Ponów czat",
+    "connecting": "Łączenie czatu…",
+    "unavailable": "Nie udało się połączyć czatu.",
+    "unavailableHint": "Ruchy nadal działają. Spróbuj ponownie lub graj dalej.",
+    "disconnected": "Czat zakończony w tej partii.",
+    "empty": "Brak wiadomości. Przełam lody.",
+    "sendFailed": "Wiadomość nie wysłana. Spróbuj ponownie.",
+    "unread": "{count} nowych wiadomości"
+  },
   "lead": {
     "white": "białe",
     "black": "czarne",

@@ -8,6 +8,7 @@ import {
 import type { LanTransport, LanTransportHandlers } from "./lanTransport.ts";
 
 export type LanDataChannel = {
+  readonly label?: string;
   readonly readyState: string;
   send(data: string): void;
   close(): void;
