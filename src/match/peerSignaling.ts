@@ -15,6 +15,8 @@ export function isPeerSignalMessage(
 export class PeerSignalingBridge {
   private handler: PeerSignalHandler | null = null;
   private readonly sendMessage: PeerSignalSender["send"];
+  private readonly pendingPayloads: string[] = [];
+  private static readonly MAX_PENDING = 48;
 
   constructor(sendMessage: PeerSignalSender["send"]) {
     this.sendMessage = sendMessage;
@@ -22,13 +24,27 @@ export class PeerSignalingBridge {
 
   onSignal(handler: PeerSignalHandler | null): void {
     this.handler = handler;
+    if (!handler || this.pendingPayloads.length === 0) {
+      return;
+    }
+    const payloads = [...this.pendingPayloads];
+    this.pendingPayloads.length = 0;
+    for (const payload of payloads) {
+      handler(payload);
+    }
   }
 
   deliver(message: ServerMessage): boolean {
     if (!isPeerSignalMessage(message)) {
       return false;
     }
-    this.handler?.(message.payload);
+    if (!this.handler) {
+      if (this.pendingPayloads.length < PeerSignalingBridge.MAX_PENDING) {
+        this.pendingPayloads.push(message.payload);
+      }
+      return true;
+    }
+    this.handler(message.payload);
     return true;
   }
 

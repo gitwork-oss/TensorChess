@@ -1,4 +1,5 @@
 export type PeerSignalEnvelope =
+  | { v: 1; kind: "hello" }
   | { v: 1; kind: "sdp"; type: "offer" | "answer"; sdp: string }
   | {
       v: 1;
@@ -27,6 +28,9 @@ export function parsePeerSignal(payload: string): PeerSignalEnvelope {
     throw new Error("peer signal version is invalid");
   }
   const kind = record.kind;
+  if (kind === "hello") {
+    return { v: 1, kind: "hello" };
+  }
   if (kind === "sdp") {
     const type = record.type;
     if (type !== "offer" && type !== "answer") {

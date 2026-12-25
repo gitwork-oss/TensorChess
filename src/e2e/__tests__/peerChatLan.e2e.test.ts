@@ -42,6 +42,15 @@ describe("peer chat LAN e2e", () => {
     const { hostFactory, guestFactory } = FakePeer.pair();
     const [hostSignal, guestSignal] = pairSignaling();
     const guestLines: string[] = [];
+    const hostSession = PeerChatSession.startLan({
+      role: "host",
+      signaling: hostSignal,
+      createPeer: hostFactory,
+      handlers: {
+        onStatus: () => {},
+        onMessage: () => {},
+      },
+    });
     const guestSession = PeerChatSession.startLan({
       role: "guest",
       signaling: guestSignal,
@@ -51,15 +60,6 @@ describe("peer chat LAN e2e", () => {
         onMessage: (frame) => {
           guestLines.push(frame.text);
         },
-      },
-    });
-    const hostSession = PeerChatSession.startLan({
-      role: "host",
-      signaling: hostSignal,
-      createPeer: hostFactory,
-      handlers: {
-        onStatus: () => {},
-        onMessage: () => {},
       },
     });
 

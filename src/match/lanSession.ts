@@ -39,6 +39,8 @@ export class LanMatchSession {
   private joinUrls: string[] = [];
   private notice: string | null = null;
   private readonly peerSignalListeners = new Set<(payload: string) => void>();
+  private readonly peerSignalBuffer: string[] = [];
+  private static readonly MAX_PEER_SIGNAL_BUFFER = 48;
   private pending:
     | { resolve: () => void; reject: (error: Error) => void }
     | null = null;
@@ -144,6 +146,13 @@ export class LanMatchSession {
 
   onPeerSignal(listener: (payload: string) => void): () => void {
     this.peerSignalListeners.add(listener);
+    if (this.peerSignalBuffer.length > 0) {
+      const pending = [...this.peerSignalBuffer];
+      this.peerSignalBuffer.length = 0;
+      for (const payload of pending) {
+        listener(payload);
+      }
+    }
     return () => {
       this.peerSignalListeners.delete(listener);
     };
@@ -216,6 +225,12 @@ export class LanMatchSession {
       return;
     }
     if (message.type === "peerSignal") {
+      if (this.peerSignalListeners.size === 0) {
+        if (this.peerSignalBuffer.length < LanMatchSession.MAX_PEER_SIGNAL_BUFFER) {
+          this.peerSignalBuffer.push(message.payload);
+        }
+        return;
+      }
       for (const listener of this.peerSignalListeners) {
         listener(message.payload);
       }
@@ -230,6 +245,7 @@ export class LanMatchSession {
     this.role = null;
     this.seat = null;
     this.roomCode = "";
+    this.peerSignalBuffer.length = 0;
     this.notice = notice;
     this.pending?.reject(new Error(notice ?? "LAN session ended"));
     this.pending = null;

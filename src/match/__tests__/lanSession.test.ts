@@ -151,6 +151,21 @@ describe("LanMatchSession", () => {
     expect(host.snapshot().match?.history.at(-1)).toEqual(reply);
   });
 
+  it("buffers peerSignal until the guest subscribes", async () => {
+    const hub = new LoopbackHub();
+    const host = new LanMatchSession(new LoopbackTransport(hub, "host"));
+    const guest = new LanMatchSession(new LoopbackTransport(hub, "guest"));
+    await host.host("Ada");
+    await guest.join(host.snapshot().lan?.roomCode ?? "", "Linus");
+
+    host.sendPeerSignal("chat-offer");
+    const payloads: string[] = [];
+    guest.onPeerSignal((payload) => {
+      payloads.push(payload);
+    });
+    expect(payloads).toEqual(["chat-offer"]);
+  });
+
   it("rejects an illegal host command without changing the shared state", async () => {
     const hub = new LoopbackHub();
     const host = new LanMatchSession(new LoopbackTransport(hub, "host"));

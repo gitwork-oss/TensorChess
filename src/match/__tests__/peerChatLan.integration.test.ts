@@ -25,18 +25,6 @@ describe("peer chat LAN integration", () => {
     const guestLines: string[] = [];
     const hostLines: string[] = [];
 
-    const guestSession = PeerChatSession.startLan({
-      role: "guest",
-      signaling: guestSignal,
-      createPeer: guestFactory,
-      handlers: {
-        onStatus: () => {},
-        onMessage: (frame) => {
-          guestLines.push(frame.text);
-        },
-      },
-    });
-
     const hostSession = PeerChatSession.startLan({
       role: "host",
       signaling: hostSignal,
@@ -45,6 +33,18 @@ describe("peer chat LAN integration", () => {
         onStatus: () => {},
         onMessage: (frame) => {
           hostLines.push(frame.text);
+        },
+      },
+    });
+
+    const guestSession = PeerChatSession.startLan({
+      role: "guest",
+      signaling: guestSignal,
+      createPeer: guestFactory,
+      handlers: {
+        onStatus: () => {},
+        onMessage: (frame) => {
+          guestLines.push(frame.text);
         },
       },
     });

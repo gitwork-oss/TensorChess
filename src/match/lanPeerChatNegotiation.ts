@@ -128,12 +128,29 @@ export function startLanPeerChatNegotiation(options: NegotiationOptions): () => 
 
   bindIceCandidates(peer, options.signaling);
 
+  const sendHostOffer = async (): Promise<void> => {
+    const offer = await peer.createOffer();
+    await peer.setLocalDescription(offer);
+    await waitForIceGathering(peer);
+    const local = peer.localDescription;
+    if (!local?.sdp) {
+      throw new Error("chat offer is missing");
+    }
+    options.signaling.send(encodePeerSignal({ v: 1, kind: "sdp", type: "offer", sdp: local.sdp }));
+  };
+
   const handleSignal = async (payload: string): Promise<void> => {
     if (closed) {
       return;
     }
     try {
       const envelope = parsePeerSignal(payload);
+      if (envelope.kind === "hello") {
+        if (options.role === "host" && !remoteDescriptionSet) {
+          await sendHostOffer();
+        }
+        return;
+      }
       if (envelope.kind === "ice") {
         if (!remoteDescriptionSet) {
           pendingIce.push(payload);
@@ -142,7 +159,7 @@ export function startLanPeerChatNegotiation(options: NegotiationOptions): () => 
         await addRemoteIce(peer, payload);
         return;
       }
-      if (options.role === "guest" && envelope.type === "offer") {
+      if (envelope.kind === "sdp" && options.role === "guest" && envelope.type === "offer") {
         await peer.setRemoteDescription({ type: "offer", sdp: envelope.sdp });
         remoteDescriptionSet = true;
         for (const icePayload of pendingIce.splice(0)) {
@@ -158,7 +175,7 @@ export function startLanPeerChatNegotiation(options: NegotiationOptions): () => 
         options.signaling.send(encodePeerSignal({ v: 1, kind: "sdp", type: "answer", sdp: local.sdp }));
         return;
       }
-      if (options.role === "host" && envelope.type === "answer") {
+      if (envelope.kind === "sdp" && options.role === "host" && envelope.type === "answer") {
         await peer.setRemoteDescription({ type: "answer", sdp: envelope.sdp });
         remoteDescriptionSet = true;
         for (const icePayload of pendingIce.splice(0)) {
@@ -177,20 +194,10 @@ export function startLanPeerChatNegotiation(options: NegotiationOptions): () => 
   if (options.role === "host") {
     const hostChannel = peer.createDataChannel(PEER_CHAT_CHANNEL);
     openChat(hostChannel);
-    void (async () => {
-      try {
-        const offer = await peer.createOffer();
-        await peer.setLocalDescription(offer);
-        await waitForIceGathering(peer);
-        const local = peer.localDescription;
-        if (!local?.sdp) {
-          throw new Error("chat offer is missing");
-        }
-        options.signaling.send(encodePeerSignal({ v: 1, kind: "sdp", type: "offer", sdp: local.sdp }));
-      } catch {
-        fail();
-      }
-    })();
+  }
+
+  if (options.role === "guest") {
+    options.signaling.send(encodePeerSignal({ v: 1, kind: "hello" }));
   }
 
   return () => {

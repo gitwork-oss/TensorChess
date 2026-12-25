@@ -2,6 +2,15 @@
 
 Versions use `0.MINOR.name`. The name marks the release theme.
 
+## 0.32.guest — 2026-12-25
+
+Hades could not send LAN chat because WebRTC offers often arrived before the guest subscribed to `peerSignal`.
+
+### Opponent chat
+
+- Guest sends a `hello` before the host offers; the host waits for that cue instead of firing the offer on `ready`
+- Buffer early `peerSignal` messages in `LanMatchSession` and `PeerSignalingBridge` so SDP and ICE are not dropped
+
 ## 0.31.whisper — 2026-12-25
 
 In-match opponent chat is tuned for discoverability, resilience, and screen-reader friendly feedback without adding persistence.
