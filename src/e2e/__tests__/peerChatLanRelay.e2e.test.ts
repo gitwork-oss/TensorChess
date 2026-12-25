@@ -73,10 +73,7 @@ function wirePeerChat(
     }
     lan.sendPeerSignal(message.payload);
   });
-  lan.onPeerSignal((payload) => {
-    signaling.deliver({ type: "peerSignal", payload });
-  });
-  return PeerChatSession.startLan({
+  const session = PeerChatSession.startLan({
     role,
     signaling,
     createPeer,
@@ -87,6 +84,10 @@ function wirePeerChat(
       },
     },
   });
+  lan.onPeerSignal((payload) => {
+    signaling.deliver({ type: "peerSignal", payload });
+  });
+  return session;
 }
 
 describe("peer chat LAN relay e2e", () => {

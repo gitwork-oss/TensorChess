@@ -1459,10 +1459,10 @@ function beginPeerChatSession(next: SessionSnapshot): void {
     }
     lanMatch!.sendPeerSignal(message.payload);
   });
+  peerChat = PeerChatSession.startLan({ role, signaling: peerSignaling, handlers });
   unsubscribePeerSignal = lanMatch.onPeerSignal((payload) => {
     peerSignaling?.deliver({ type: "peerSignal", payload });
   });
-  peerChat = PeerChatSession.startLan({ role, signaling: peerSignaling, handlers });
 }
 
 function syncPeerChat(next: SessionSnapshot, force = false): void {
@@ -2354,6 +2354,10 @@ peerChatPanel.ui.form.addEventListener("submit", (event) => {
   event.preventDefault();
   const text = peerChatPanel.ui.input.value.trim();
   if (!text || !peerChat) {
+    return;
+  }
+  if (!peerChat.isReady() || !peerChatPanel.isSendReady()) {
+    showOmen(t("chat.notReady"), 2800);
     return;
   }
   try {

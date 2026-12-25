@@ -63,12 +63,17 @@ export class PeerChatSession {
     return session;
   }
 
+  isReady(): boolean {
+    return !this.closed && this.channel !== null && this.channel.readyState === "open";
+  }
+
   send(text: string): void {
-    if (!this.channel || this.channel.readyState !== "open" || this.closed) {
+    const channel = this.channel;
+    if (!this.isReady() || !channel) {
       throw new Error("Peer chat is not open");
     }
     const frame = createPeerChatFrame(text);
-    this.channel.send(encodePeerChatFrame(frame));
+    channel.send(encodePeerChatFrame(frame));
   }
 
   close(): void {

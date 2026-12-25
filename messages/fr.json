@@ -204,7 +204,8 @@
     "unavailable": "Le chat n'a pas pu se connecter.",
     "unavailableHint": "Les coups restent possibles. Réessayez ou continuez la partie.",
     "disconnected": "Chat terminé pour cette partie.",
-    "empty": "Pas encore de messages. Brisez la glace.",
+    "empty": "Pas encore de messages. Chaque champion peut écrire une fois le chat lié.",
+    "notReady": "Le chat se connecte encore de votre côté. Patientez ou touchez Réessayer le chat.",
     "sendFailed": "Message non envoyé. Réessayez.",
     "unread": "{count} nouveaux messages"
   },

@@ -2,6 +2,16 @@
 
 Versions use `0.MINOR.name`. The name marks the release theme.
 
+## 0.34.link — 2026-12-25
+
+LAN chat no longer relies on Olympian going first; guest hello retries and listener order match production wiring.
+
+### Opponent chat
+
+- Start WebRTC negotiation before subscribing to relay `peerSignal` (matches host adapter order)
+- Guest retries `hello` every 1.5s until the offer lands; send stays disabled until status is `open`
+- `chat.notReady` omen and copy that either champion can send once linked
+
 ## 0.33.channel — 2026-12-25
 
 Hades could still not send LAN chat when a buffered guest `hello` made the host call `createOffer` before `createDataChannel`, so the SDP omitted the chat channel.

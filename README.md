@@ -2,7 +2,7 @@
 
 A 3D chess game on the four triangular planes of a tetrahedron.
 
-Version: `0.33.channel`
+Version: `0.34.link`
 
 Changelog: [`CHANGELOG.md`](CHANGELOG.md)
 

@@ -204,7 +204,8 @@
     "unavailable": "Nie udało się połączyć czatu.",
     "unavailableHint": "Ruchy nadal działają. Spróbuj ponownie lub graj dalej.",
     "disconnected": "Czat zakończony w tej partii.",
-    "empty": "Brak wiadomości. Przełam lody.",
+    "empty": "Brak wiadomości. Każdy może pisać, gdy czat się połączy.",
+    "notReady": "Czat wciąż się łączy. Poczekaj chwilę lub dotknij Ponów czat.",
     "sendFailed": "Wiadomość nie wysłana. Spróbuj ponownie.",
     "unread": "{count} nowych wiadomości"
   },

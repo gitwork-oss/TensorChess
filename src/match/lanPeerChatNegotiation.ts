@@ -82,12 +82,17 @@ export function startLanPeerChatNegotiation(options: NegotiationOptions): () => 
   let closed = false;
   let remoteDescriptionSet = false;
   const pendingIce: string[] = [];
+  let helloTimer: ReturnType<typeof setInterval> | null = null;
 
   const fail = (): void => {
     if (closed) {
       return;
     }
     closed = true;
+    if (helloTimer !== null) {
+      clearInterval(helloTimer);
+      helloTimer = null;
+    }
     options.signaling.onSignal(null);
     chatChannel?.close();
     chatChannel = null;
@@ -167,6 +172,10 @@ export function startLanPeerChatNegotiation(options: NegotiationOptions): () => 
       if (envelope.kind === "sdp" && options.role === "guest" && envelope.type === "offer") {
         await peer.setRemoteDescription({ type: "offer", sdp: envelope.sdp });
         remoteDescriptionSet = true;
+        if (helloTimer !== null) {
+          clearInterval(helloTimer);
+          helloTimer = null;
+        }
         for (const icePayload of pendingIce.splice(0)) {
           await addRemoteIce(peer, icePayload);
         }
@@ -197,7 +206,14 @@ export function startLanPeerChatNegotiation(options: NegotiationOptions): () => 
   });
 
   if (options.role === "guest") {
-    options.signaling.send(encodePeerSignal({ v: 1, kind: "hello" }));
+    const pingHello = (): void => {
+      if (closed || remoteDescriptionSet) {
+        return;
+      }
+      options.signaling.send(encodePeerSignal({ v: 1, kind: "hello" }));
+    };
+    pingHello();
+    helloTimer = setInterval(pingHello, 1500);
   }
 
   return () => {
@@ -205,6 +221,10 @@ export function startLanPeerChatNegotiation(options: NegotiationOptions): () => 
       return;
     }
     closed = true;
+    if (helloTimer !== null) {
+      clearInterval(helloTimer);
+      helloTimer = null;
+    }
     options.signaling.onSignal(null);
     chatChannel?.close();
     chatChannel = null;

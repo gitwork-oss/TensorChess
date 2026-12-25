@@ -204,7 +204,8 @@
     "unavailable": "No se pudo conectar el chat.",
     "unavailableHint": "Los movimientos siguen funcionando. Reintenta o sigue jugando.",
     "disconnected": "Chat terminado en esta partida.",
-    "empty": "Aún no hay mensajes. Rompe el hielo.",
+    "empty": "Aún no hay mensajes. Cualquiera puede escribir cuando el chat esté enlazado.",
+    "notReady": "El chat aún se está enlazando. Espera un momento o pulsa Reintentar chat.",
     "sendFailed": "Mensaje no enviado. Inténtalo de nuevo.",
     "unread": "{count} mensajes nuevos"
   },

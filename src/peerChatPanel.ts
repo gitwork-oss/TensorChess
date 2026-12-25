@@ -20,6 +20,7 @@ export class PeerChatPanel {
   private unread = 0;
   private matchFrozen = false;
   private showRetry = false;
+  private linkStatus: PeerChatStatus = "closed";
 
   constructor(options: PeerChatPanelOptions) {
     this.ui = bindPeerChatUi(options.root);
@@ -64,6 +65,7 @@ export class PeerChatPanel {
   }
 
   handleStatus(status: PeerChatStatus): void {
+    this.linkStatus = status;
     this.showRetry = status === "unavailable";
     paintPeerChatStatus(this.ui, status, {
       unavailableDetail: this.showRetry ? t("chat.unavailableHint") : null,
@@ -104,10 +106,15 @@ export class PeerChatPanel {
     }
   }
 
+  isSendReady(): boolean {
+    return this.linkStatus === "open" && !this.matchFrozen;
+  }
+
   resetSessionUi(): void {
     this.unread = 0;
     this.showRetry = false;
     this.matchFrozen = false;
+    this.linkStatus = "closed";
     clearPeerChatLog(this.ui);
     const details = this.details();
     details.open = false;
@@ -162,8 +169,7 @@ export class PeerChatPanel {
   }
 
   private syncComposition(): void {
-    const open = this.details().classList.contains("is-chat-ready");
-    const blocked = this.matchFrozen || !open;
+    const blocked = !this.isSendReady();
     this.ui.input.disabled = blocked;
     this.ui.send.disabled = blocked;
   }

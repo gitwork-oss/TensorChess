@@ -204,7 +204,8 @@
     "unavailable": "无法连接聊天。",
     "unavailableHint": "走棋不受影响。可重试或继续对局。",
     "disconnected": "本局聊天已结束。",
-    "empty": "还没有消息。打个招呼吧。",
+    "empty": "还没有消息。连接好后双方都可以发。",
+    "notReady": "聊天仍在连接中。请稍候，或点重试聊天。",
     "sendFailed": "消息未发送。请重试。",
     "unread": "{count} 条新消息"
   },

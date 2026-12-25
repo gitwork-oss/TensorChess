@@ -204,7 +204,8 @@
     "unavailable": "Chat could not connect.",
     "unavailableHint": "Moves still work. Retry or keep playing.",
     "disconnected": "Chat ended for this contest.",
-    "empty": "No messages yet. Break the ice.",
+    "empty": "No messages yet. Either champion can send once chat is linked.",
+    "notReady": "Chat is still linking on your side. Wait a moment, or tap Retry chat.",
     "sendFailed": "Message not sent. Try again.",
     "unread": "{count} new messages"
   },
