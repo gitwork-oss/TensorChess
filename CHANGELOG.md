@@ -2,6 +2,16 @@
 
 Versions use `0.MINOR.name`. The name marks the release theme.
 
+## 0.37.field — 2026-12-25
+
+Mobile play hides the site footer so the match HUD can use the full width above the home indicator.
+
+### Mobile UX
+
+- Hide copyright, privacy, and language controls during play on the compact breakpoint; lobby and waiting keep the footer
+- Dock the HUD to the bottom of the viewport and allow a taller sheet; omens sit above the collapsed HUD dock
+- Allow zero measured footer height when the footer is not displayed
+
 ## 0.36.dock — 2026-12-25
 
 On phones and narrow portrait layouts, lobby music controls sit under the TensorChess title instead of the bottom-left corner.

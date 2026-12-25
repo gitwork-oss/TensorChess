@@ -1253,8 +1253,8 @@ function renderSavedMatches(): void {
 
 function syncFooterDock(): void {
   const height = siteFooter.getBoundingClientRect().height;
-  if (!Number.isFinite(height) || height <= 0) {
-    throw new Error("footer height must be a positive finite number");
+  if (!Number.isFinite(height) || height < 0) {
+    throw new Error("footer height must be a non-negative finite number");
   }
   document.documentElement.style.setProperty("--footer-h", `${Math.round(height)}px`);
 }

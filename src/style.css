@@ -1363,6 +1363,19 @@ body,
     border-bottom: 0;
   }
 
+  #app.is-play .site-footer {
+    display: none;
+  }
+
+  #app.is-play .hud {
+    bottom: 0;
+    max-height: min(62dvh, 520px);
+  }
+
+  #app.is-play .omen {
+    bottom: calc(var(--hud-dock) + var(--footer-gap) + 10px);
+  }
+
   .omen {
     top: auto;
     bottom: calc(var(--hud-dock) + var(--footer-h) + var(--footer-gap) + 10px);
