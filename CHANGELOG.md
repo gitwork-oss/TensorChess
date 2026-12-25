@@ -2,6 +2,15 @@
 
 Versions use `0.MINOR.name`. The name marks the release theme.
 
+## 0.23.dock — 2026-12-25
+
+The music dock keeps track credit and volume only. The fair shuffle still commits a seed in local storage, but the SHA-256 hash no longer prints under the infinity control.
+
+### Music
+
+- Removed the `Fair shuffle {hash}` line from the lobby dock and the `music.fairness` labels in all seven catalogs
+- Dock credit still follows the current artist and title
+
 ## 0.22.tempo — 2026-12-24
 
 The lobby playlist grows to 20 Creative Commons tracks. Ten new tracks match Cosmic Swimmer at 114 BPM. Cosmic Swimmer stays out until written redistribution permission is filed.

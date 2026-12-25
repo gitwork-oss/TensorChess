@@ -179,8 +179,7 @@
     "playTitle": "Πάτα για αναπαραγωγή μουσικής",
     "stopTitle": "Πάτα για διακοπή μουσικής",
     "volume": "Ένταση",
-    "credit": "{title} · {artist}",
-    "fairness": "Δίκαιη επιλογή {hash}"
+    "credit": "{title} · {artist}"
   },
   "lead": {
     "white": "λευκά",

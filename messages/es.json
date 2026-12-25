@@ -179,8 +179,7 @@
     "playTitle": "Pulsa para reproducir la música",
     "stopTitle": "Pulsa para detener la música",
     "volume": "Volumen",
-    "credit": "{title} · {artist}",
-    "fairness": "Sorteo justo {hash}"
+    "credit": "{title} · {artist}"
   },
   "lead": {
     "white": "blancas",

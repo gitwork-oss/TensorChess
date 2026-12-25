@@ -179,8 +179,7 @@
     "playTitle": "Cliquer pour lire la musique",
     "stopTitle": "Cliquer pour arrêter la musique",
     "volume": "Volume",
-    "credit": "{title} · {artist}",
-    "fairness": "Tirage équitable {hash}"
+    "credit": "{title} · {artist}"
   },
   "lead": {
     "white": "blanc",

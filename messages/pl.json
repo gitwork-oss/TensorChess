@@ -179,8 +179,7 @@
     "playTitle": "Kliknij, aby odtworzyć muzykę",
     "stopTitle": "Kliknij, aby zatrzymać muzykę",
     "volume": "Głośność",
-    "credit": "{title} · {artist}",
-    "fairness": "Uczciwe losowanie {hash}"
+    "credit": "{title} · {artist}"
   },
   "lead": {
     "white": "białe",

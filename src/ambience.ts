@@ -106,7 +106,6 @@ function existingTrack(): HTMLAudioElement {
 
 function paintDockCopy(): void {
   const credit = document.querySelector<HTMLElement>("#infinity-credit");
-  const fairness = document.querySelector<HTMLElement>("#infinity-fairness");
   if (!currentTrack || !session) {
     return;
   }
@@ -115,10 +114,6 @@ function paintDockCopy(): void {
       title: currentTrack.title,
       artist: currentTrack.artist,
     });
-  }
-  if (fairness) {
-    fairness.textContent = t("music.fairness", { hash: session.commitment });
-    fairness.title = session.commitment;
   }
 }
 

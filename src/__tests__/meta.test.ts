@@ -37,7 +37,6 @@ describe("document meta", () => {
   it("does not ship the Tendts recording", () => {
     expect(html).not.toContain("tendts-cosmic-swimmer");
     expect(html).not.toContain("Tendts");
-    expect(html).toContain('id="infinity-fairness"');
   });
 
   it("uses the seal as favicon and Open Graph image", () => {

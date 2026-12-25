@@ -179,8 +179,7 @@
     "playTitle": "Click to play music",
     "stopTitle": "Click to stop music",
     "volume": "Volume",
-    "credit": "{title} · {artist}",
-    "fairness": "Fair shuffle {hash}"
+    "credit": "{title} · {artist}"
   },
   "lead": {
     "white": "white",

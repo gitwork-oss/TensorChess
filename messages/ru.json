@@ -179,8 +179,7 @@
     "playTitle": "Нажмите, чтобы включить музыку",
     "stopTitle": "Нажмите, чтобы остановить музыку",
     "volume": "Громкость",
-    "credit": "{title} · {artist}",
-    "fairness": "Честный выбор {hash}"
+    "credit": "{title} · {artist}"
   },
   "lead": {
     "white": "белые",

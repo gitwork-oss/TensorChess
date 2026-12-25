@@ -179,8 +179,7 @@
     "playTitle": "点击播放音乐",
     "stopTitle": "点击停止音乐",
     "volume": "音量",
-    "credit": "{title} · {artist}",
-    "fairness": "公平抽选 {hash}"
+    "credit": "{title} · {artist}"
   },
   "lead": {
     "white": "白方",
