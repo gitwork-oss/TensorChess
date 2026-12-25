@@ -28,6 +28,7 @@ const coverageExclude = [
 export default defineConfig({
   test: {
     environment: "happy-dom",
+    exclude: ["src/e2e/**"],
     include: [
       "engine/src/**/__tests__/**/*.test.ts",
       "rank/src/**/__tests__/**/*.test.ts",
