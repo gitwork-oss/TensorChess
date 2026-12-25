@@ -24,6 +24,8 @@ Protected `main` may require explicit approval for direct pushes. Use the projec
 
 Review against [`CONTRIBUTING.md`](../CONTRIBUTING.md). Contributors should not bump app version in PRs. Merge when tests pass and the test plan matches the change type ([`TESTING_PLAYBOOK.md`](TESTING_PLAYBOOK.md)).
 
+Public bugs and follow-ups are tracked on GitHub ([`ISSUE_PLAYBOOK.md`](ISSUE_PLAYBOOK.md)).
+
 ## Post-merge release
 
 If multiple PRs landed since the last tag-style version, batch them into one release section with a single theme name (`0.MINOR.name`).

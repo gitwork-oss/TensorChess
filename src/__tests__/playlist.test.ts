@@ -34,13 +34,37 @@ const COSMIC_TEMPO_TITLES = [
   "Cyberia",
 ];
 
+const ENCORE_TITLES = [
+  "Light Sting",
+  "Spy Groove",
+  "Misuse",
+  "Go Cart",
+  "Dubakupado",
+  "Funky Chunk",
+  "Celebration",
+  "On Hold for You",
+  "Disco Medusae",
+  "No Frills Comparsa",
+  "Kool Kats",
+  "Protofunk",
+  "Ancient Mystery Waltz (Allegro)",
+  "Bump in the Night",
+  "Morgana Rides",
+  "Rocket",
+  "Artifact",
+  "Bass Vibes",
+  "Rock Hybrid",
+  "Darkening Developments",
+];
+
 describe("playlist catalog", () => {
-  it("lists twenty unique CC BY tracks, including ten at Cosmic Swimmer tempo", () => {
-    expect(PLAYLIST).toHaveLength(20);
-    expect(new Set(PLAYLIST_IDS).size).toBe(20);
+  it("lists forty unique CC BY tracks, including ten at Cosmic Swimmer tempo", () => {
+    expect(PLAYLIST).toHaveLength(40);
+    expect(new Set(PLAYLIST_IDS).size).toBe(40);
     expect(PLAYLIST.map((entry) => entry.title)).toEqual([
       ...ORIGINAL_TITLES,
       ...COSMIC_TEMPO_TITLES,
+      ...ENCORE_TITLES,
     ]);
     const cosmicTempo = PLAYLIST.filter((entry) => COSMIC_TEMPO_TITLES.includes(entry.title));
     expect(cosmicTempo).toHaveLength(10);

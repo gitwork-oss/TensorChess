@@ -49,6 +49,19 @@ curl -sS -o /dev/null -w "app %{http_code}\n" http://127.0.0.1:8787/
 - **`npm run lan`**: chat uses a separate WebRTC peer link. The WebSocket relay forwards opaque `peerSignal` JSON only. It never parses chat text.
 - If negotiation fails, chat shows as unavailable and play continues.
 
+### Debug LAN chat in the browser
+
+In `npm run dev` or `npm run lan`, open DevTools Console and filter `tensorchess-peer-chat`. You should see a sequence like:
+
+1. `negotiation-start` on host and guest
+2. `hello-sent` / `hello-received` / `offer-sent` / `offer-applied` / `answer-sent` / `answer-applied`
+3. `channel-open` and `ui-open` on **both** tabs
+4. `send-ok` after a message
+
+To force logs on a production build, run `localStorage.setItem('tensorchess-peer-chat-debug', '1')` and reload.
+
+If the guest stops at `offer-applied` without `datachannel` or `channel-open`, the SDP or ICE path is still broken. If you see `send-blocked` with `state` not `open`, the UI correctly refused a premature send.
+
 Smoke both paths before shipping chat changes:
 
 1. **LAN**: two tabs on `http://127.0.0.1:8787/` after `npm run lan`, host and guest, exchange one message each.

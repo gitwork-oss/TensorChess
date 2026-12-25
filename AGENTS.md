@@ -54,5 +54,6 @@ Index: [`playbooks/README.md`](playbooks/README.md).
 | [`CONTENT_PLAYBOOK.md`](playbooks/CONTENT_PLAYBOOK.md) | Bundled assets vs MIT source |
 | [`COPYRIGHT_PLAYBOOK.md`](playbooks/COPYRIGHT_PLAYBOOK.md) | Lobby music, CC BY credits, Cosmic Swimmer |
 | [`SECURITY_PRIVACY_PLAYBOOK.md`](playbooks/SECURITY_PRIVACY_PLAYBOOK.md) | WebRTC Pages contests, LAN trust, storage, no analytics |
+| [`ISSUE_PLAYBOOK.md`](playbooks/ISSUE_PLAYBOOK.md) | GitHub issues on gitwork-oss, repro templates, security path |
 
 Source license: MIT ([`LICENSE`](LICENSE)).

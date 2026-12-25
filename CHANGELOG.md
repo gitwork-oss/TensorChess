@@ -2,6 +2,21 @@
 
 Versions use `0.MINOR.name`. The name marks the release theme.
 
+## 0.35.encore — 2026-12-25
+
+The lobby playlist doubles to 40 Creative Commons tracks, and contributor issue docs ship for the public repo.
+
+### Lobby music
+
+- Twenty more Kevin MacLeod tracks near Cosmic Swimmer tempo (113 to 116 BPM), with MP3s, catalog metadata, and [`public/audio/CREDITS.md`](public/audio/CREDITS.md) entries
+- Playlist tests lock the 40-track catalog order and metadata in [`src/playlist.ts`](src/playlist.ts)
+
+### Docs
+
+- [`ISSUE_PLAYBOOK.md`](playbooks/ISSUE_PLAYBOOK.md) for filing and triaging GitHub issues on gitwork-oss, including LAN chat debug notes and the security path
+- [`CONTRIBUTING.md`](CONTRIBUTING.md), [`AGENTS.md`](AGENTS.md), [`playbooks/README.md`](playbooks/README.md), and [`MAINTAINER_PLAYBOOK.md`](playbooks/MAINTAINER_PLAYBOOK.md) link the issue playbook
+- LAN chat operator notes in [`NETWORK_PLAYBOOK.md`](playbooks/NETWORK_PLAYBOOK.md)
+
 ## 0.34.link — 2026-12-25
 
 LAN chat no longer relies on Olympian going first; guest hello retries and listener order match production wiring.

@@ -64,6 +64,10 @@ Use [`LOCAL_DEV_PLAYBOOK.md`](playbooks/LOCAL_DEV_PLAYBOOK.md) when you are unsu
 
 Pages CI currently runs `npm test` and `npm run build` on pushes to `main`. Run those commands locally before you open the pull request. For VS CPU, `SimulationRunner`, or saved-match validation, also run `npm run test:e2e` ([`E2E_PLAYBOOK.md`](playbooks/E2E_PLAYBOOK.md)).
 
+## Issues
+
+File bugs and feature requests on [gitwork-oss/TensorChess issues](https://github.com/gitwork-oss/TensorChess/issues). Use [`ISSUE_PLAYBOOK.md`](playbooks/ISSUE_PLAYBOOK.md) for the body template, LAN chat debug notes, and the security reporting path. Link issues from pull requests with `Fixes #number` when the change closes them.
+
 ## Pull requests
 
 Target `main` on `gitwork-oss/TensorChess`.

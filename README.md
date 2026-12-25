@@ -2,7 +2,7 @@
 
 A 3D chess game on the four triangular planes of a tetrahedron.
 
-Version: `0.34.link`
+Version: `0.35.encore`
 
 Changelog: [`CHANGELOG.md`](CHANGELOG.md)
 
@@ -58,7 +58,7 @@ After the turn limit, the winner is the player with the higher LIFE score, shown
 
 ## Ambience
 
-The lobby plays a 20-track Creative Commons playlist. Ten tracks are ancestral and ritual rhythms by Kevin MacLeod. Ten more tracks match Cosmic Swimmer at 114 BPM. Each track uses its catalog BPM so the infinity ball completes one lap every two bars and pulses on the half-note. When a track ends, a hash shuffle picks the next song from the remaining bag. Playback gain is mapped through a sigmoid and clamped below device volume. Click the infinity sign to stop the music. Track rights live in [`COPYRIGHT_PLAYBOOK.md`](playbooks/COPYRIGHT_PLAYBOOK.md).
+The lobby plays a 40-track Creative Commons playlist. Kevin MacLeod supplies most tracks; Sitario and Cyberia come from Free Music Archive. Each track uses its catalog BPM so the infinity ball completes one lap every two bars and pulses on the half-note. When a track ends, a hash shuffle picks the next song from the remaining bag. Playback gain is mapped through a sigmoid and clamped below device volume. Click the infinity sign to stop the music. Track rights live in [`COPYRIGHT_PLAYBOOK.md`](playbooks/COPYRIGHT_PLAYBOOK.md).
 
 ## LAN 2 player
 
