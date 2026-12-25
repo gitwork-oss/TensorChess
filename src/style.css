@@ -999,6 +999,7 @@ body,
 }
 
 .infinity-dock {
+  --infinity-dock-w: 188px;
   position: absolute;
   right: calc(18px + var(--safe-right));
   bottom: calc(var(--footer-h) + var(--footer-gap) + 10px);
@@ -1006,6 +1007,8 @@ body,
   flex-direction: column;
   align-items: stretch;
   gap: 8px;
+  width: var(--infinity-dock-w);
+  max-width: calc(100vw - 28px);
   z-index: 3;
 }
 
@@ -1014,6 +1017,9 @@ body,
   flex-direction: column;
   align-items: center;
   gap: 4px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   padding: 8px 10px 10px;
   border: 1px solid var(--line);
   border-radius: 16px;
@@ -1024,9 +1030,11 @@ body,
 }
 
 .infinity-volume {
-  display: flex;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 28px;
+  grid-template-rows: auto auto;
+  gap: 4px 6px;
   align-items: center;
-  gap: 6px;
   padding: 6px 8px;
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -1036,17 +1044,31 @@ body,
   letter-spacing: 0.04em;
 }
 
-.infinity-volume-core {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
+.infinity-volume-label {
+  grid-row: 1;
+  grid-column: 2;
+  justify-self: stretch;
+  text-align: center;
 }
 
 .infinity-volume input {
+  grid-column: 2;
+  grid-row: 2;
   width: 100%;
+  min-width: 0;
   accent-color: var(--gold);
+}
+
+.infinity-volume .infinity-step {
+  grid-row: 2;
+}
+
+#bgm-prev {
+  grid-column: 1;
+}
+
+#bgm-next {
+  grid-column: 3;
 }
 
 .infinity-step {
@@ -1085,9 +1107,45 @@ body,
   display: block;
 }
 
+.infinity-credit-marquee {
+  display: block;
+  width: 100%;
+  max-width: 168px;
+  overflow: hidden;
+}
+
 .infinity-credit {
+  display: inline-block;
+  max-width: none;
   font-size: 0.72rem;
   letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.infinity-credit-marquee:not(.is-overflow) .infinity-credit {
+  width: 100%;
+  text-align: center;
+}
+
+.infinity-credit-marquee.is-overflow .infinity-credit {
+  animation: infinity-credit-slide 14s ease-in-out infinite;
+}
+
+@keyframes infinity-credit-slide {
+  0%,
+  12% {
+    transform: translateX(0);
+  }
+
+  45%,
+  55% {
+    transform: translateX(var(--credit-shift, 0));
+  }
+
+  88%,
+  100% {
+    transform: translateX(0);
+  }
 }
 
 .infinity.is-playing {
@@ -1115,6 +1173,13 @@ body,
   .infinity-step,
   .sanctuary-return {
     transition: none;
+  }
+
+  .infinity-credit-marquee.is-overflow .infinity-credit {
+    animation: none;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    max-width: 100%;
   }
 }
 
@@ -1262,10 +1327,10 @@ body,
   }
 
   .infinity-dock {
+    --infinity-dock-w: 128px;
     left: calc(10px + var(--safe-left));
     right: auto;
     bottom: calc(var(--hud-dock) + var(--footer-h) + var(--footer-gap) + 10px);
-    max-width: 168px;
   }
 
   .infinity {
@@ -1275,6 +1340,10 @@ body,
   .infinity canvas {
     width: 112px !important;
     height: 64px !important;
+  }
+
+  .infinity-credit-marquee {
+    max-width: 112px;
   }
 
   .infinity-credit {
@@ -1352,7 +1421,11 @@ body,
   }
 
   #app.is-lobby .infinity-dock {
-    max-width: 148px;
+    --infinity-dock-w: 104px;
+  }
+
+  #app.is-lobby .infinity-credit-marquee {
+    max-width: 88px;
   }
 
   #app.is-lobby #oracle-actions,

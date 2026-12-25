@@ -2,6 +2,16 @@
 
 Versions use `0.MINOR.name`. The name marks the release theme.
 
+## 0.29.marquee — 2026-12-25
+
+The lobby music dock keeps a fixed width so long track credits do not stretch the panel sideways.
+
+### Music dock
+
+- Fixed dock width on desktop, compact, and short lobby layouts
+- Track credit scrolls horizontally when the title is wider than the viewport; reduced motion falls back to ellipsis
+- Volume label centered above the slider column between prev and next
+
 ## 0.28.transport — 2026-12-25
 
 The lobby music dock adds minimal previous and next controls beside the volume slider so you can step through the playlist without leaving the board.

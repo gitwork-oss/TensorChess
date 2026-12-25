@@ -12,6 +12,7 @@ import {
   takeNextTrack,
   type FairShuffleState,
 } from "./fairShuffle.ts";
+import { syncInfinityCreditMarquee } from "./infinityCreditMarquee.ts";
 import { infinityPoint } from "./infinityMath.ts";
 import { t } from "./i18n/index.ts";
 import {
@@ -123,6 +124,12 @@ function paintDockCopy(): void {
       title: currentTrack.title,
       artist: currentTrack.artist,
     });
+    const frame = credit.parentElement;
+    if (frame instanceof HTMLElement) {
+      requestAnimationFrame(() => {
+        syncInfinityCreditMarquee(frame, credit);
+      });
+    }
   }
 }
 

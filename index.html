@@ -365,18 +365,18 @@
       <div class="infinity-dock">
         <button id="infinity" class="infinity" type="button" aria-pressed="false" aria-label="Play music">
           <canvas id="infinity-curve"></canvas>
-          <span class="infinity-credit" id="infinity-credit"></span>
+          <span class="infinity-credit-marquee">
+            <span class="infinity-credit" id="infinity-credit"></span>
+          </span>
         </button>
         <div class="infinity-volume" role="group" aria-labelledby="volume-label">
+          <span id="volume-label" class="infinity-volume-label">Volume</span>
           <button id="bgm-prev" class="infinity-step" type="button" aria-label="Previous track" title="Play previous track">
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M14 7l-5 5 5 5"></path>
             </svg>
           </button>
-          <label class="infinity-volume-core">
-            <span id="volume-label">Volume</span>
-            <input id="bgm-volume" type="range" min="0" max="1" step="0.01" value="0.42" />
-          </label>
+          <input id="bgm-volume" type="range" min="0" max="1" step="0.01" value="0.42" aria-labelledby="volume-label" />
           <button id="bgm-next" class="infinity-step" type="button" aria-label="Next track" title="Play next track">
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M10 7l5 5-5 5"></path>
