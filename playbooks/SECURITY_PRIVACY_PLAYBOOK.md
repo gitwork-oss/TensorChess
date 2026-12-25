@@ -34,6 +34,6 @@ TensorChess on GitHub Pages is a static client. There is no project-owned game s
 
 ## Reporting issues
 
-If you find a security problem in this repository, open a private advisory on GitHub for `gitwork-oss/TensorChess` or contact the maintainers through the channel listed in [`SECURITY.md`](SECURITY.md).
+If you find a security problem in this repository, open a private advisory on GitHub for `gitwork-oss/TensorChess` or contact the maintainers through the channel listed in [`SECURITY.md`](../SECURITY.md).
 
-Do not commit API keys, tokens, or `.env` files. [`CONTRIBUTING.md`](CONTRIBUTING.md) lists what stays out of git.
+Do not commit API keys, tokens, or `.env` files. [`CONTRIBUTING.md`](../CONTRIBUTING.md) lists what stays out of git.

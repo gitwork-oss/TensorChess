@@ -84,7 +84,8 @@
       "lanHostTab": "Не закрывайте эту вкладку. Браузер хозяина ведет состязание.",
       "peerLeft": "Другой чемпион покинул состязание",
       "lanRelayClosed": "LAN-реле закрылось",
-      "sessionFailed": "Состязание не удалось начать."
+      "sessionFailed": "Состязание не удалось начать.",
+      "saveInvalid": "Это сохранение повреждено."
     },
     "hud": {
       "lobby": "Вернуться в зал",
@@ -93,7 +94,8 @@
       "toMove": "Ход {seat}",
       "yourTurn": "Ваш ход, {seat}",
       "waitingTurn": "Ожидание {seat}",
-      "turnMeta": "{cash} драхм · ход {turn}"
+      "turnMeta": "{cash} драхм · ход {turn}",
+      "automationFault": "Состязание не может продолжиться. Повтор."
     },
     "simulation": {
       "white": "Оракул",

@@ -20,4 +20,4 @@ We will acknowledge receipt and work on a fix on `main` when appropriate.
 
 ## Scope notes
 
-See [`SECURITY_PRIVACY_PLAYBOOK.md`](SECURITY_PRIVACY_PLAYBOOK.md) for how Pages WebRTC and local LAN play handle data.
+See [`SECURITY_PRIVACY_PLAYBOOK.md`](playbooks/SECURITY_PRIVACY_PLAYBOOK.md) for how Pages WebRTC and local LAN play handle data.

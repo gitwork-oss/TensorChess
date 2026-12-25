@@ -1,4 +1,4 @@
-import { legalCommands } from "../../engine/src/index.ts";
+import { legalCommands, type Command } from "../../engine/src/index.ts";
 import type { LocalMatchSession } from "../match/session.ts";
 import type { CommandPolicy } from "./policy.ts";
 
@@ -7,6 +7,7 @@ export type SimulationRunnerOptions = {
   cpuThinkMs?: number;
   cpuBeatMs?: number;
   pollMs?: number;
+  onAutomationFault?: (message: string) => void;
 };
 
 export class SimulationRunner {
@@ -38,6 +39,11 @@ export class SimulationRunner {
     return this.paused;
   }
 
+  /** True after stop(); false while paused (active, paused). */
+  isHalted(): boolean {
+    return !this.active && !this.paused;
+  }
+
   setPolicy(policy: CommandPolicy): void {
     this.policy = policy;
   }
@@ -67,6 +73,11 @@ export class SimulationRunner {
     this.clear();
   }
 
+  private fault(message: string): void {
+    this.stop();
+    this.options.onAutomationFault?.(message);
+  }
+
   private cpuPresentationIdle(): boolean {
     if (!this.options.isPresentationIdle) {
       return true;
@@ -84,7 +95,8 @@ export class SimulationRunner {
       return pollMs;
     }
     if (match.humanSeat !== "white" && match.humanSeat !== "black") {
-      throw new Error("VS CPU match is missing the human seat");
+      this.fault("VS CPU match is missing the human seat");
+      return pollMs;
     }
     if (match.state.current === match.humanSeat) {
       return pollMs;
@@ -100,9 +112,28 @@ export class SimulationRunner {
     if (!this.active || this.paused) {
       return;
     }
+    let delayMs: number;
+    try {
+      delayMs = this.nextDelayMs();
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "automation schedule failed";
+      this.fault(message);
+      return;
+    }
     this.timer = window.setTimeout(() => {
-      void this.step();
-    }, this.nextDelayMs());
+      void this.step().catch((error: unknown) => {
+        const message = error instanceof Error ? error.message : "automation step failed";
+        this.fault(message);
+      });
+    }, delayMs);
+  }
+
+  private pickCommand(state: Parameters<CommandPolicy["choose"]>[0], commands: Command[]): Command {
+    try {
+      return this.policy.choose(state, commands);
+    } catch {
+      return commands[0];
+    }
   }
 
   private async step(): Promise<void> {
@@ -125,7 +156,8 @@ export class SimulationRunner {
     }
     if (match.mode === "cpu") {
       if (match.humanSeat !== "white" && match.humanSeat !== "black") {
-        throw new Error("VS CPU match is missing the human seat");
+        this.fault("VS CPU match is missing the human seat");
+        return;
       }
       if (match.state.current === match.humanSeat) {
         this.schedule();
@@ -139,15 +171,26 @@ export class SimulationRunner {
 
     const commands = legalCommands(match.state);
     if (commands.length === 0) {
-      this.stop();
+      this.fault("No legal command for automation");
       return;
     }
 
+    const choice = this.pickCommand(match.state, commands);
     try {
-      await this.session.dispatch(this.policy.choose(match.state, commands));
-    } catch (error) {
-      this.stop();
-      throw error;
+      await this.session.dispatch(choice);
+    } catch {
+      const fallback = commands[0];
+      if (!fallback) {
+        this.fault("Automation could not dispatch a command");
+        return;
+      }
+      try {
+        await this.session.dispatch(fallback);
+      } catch (error) {
+        const message = error instanceof Error ? error.message : "Automation could not dispatch";
+        this.fault(message);
+        return;
+      }
     }
     this.schedule();
   }

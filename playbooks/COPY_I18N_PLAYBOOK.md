@@ -4,9 +4,9 @@ Use this when you add, change, or remove user-facing text.
 
 ## Where copy lives
 
-- Extractable English defaults: [`engine/src/copy/index.ts`](engine/src/copy/index.ts) as `COPY`
-- English host catalog: [`messages/en.json`](messages/en.json). The `copy` section must match `COPY`
-- Other locales: [`messages/fr.json`](messages/fr.json), [`messages/es.json`](messages/es.json), [`messages/zh.json`](messages/zh.json), [`messages/ru.json`](messages/ru.json), [`messages/pl.json`](messages/pl.json), [`messages/el.json`](messages/el.json)
+- Extractable English defaults: [`engine/src/copy/index.ts`](../engine/src/copy/index.ts) as `COPY`
+- English host catalog: [`messages/en.json`](../messages/en.json). The `copy` section must match `COPY`
+- Other locales: [`messages/fr.json`](../messages/fr.json), [`messages/es.json`](../messages/es.json), [`messages/zh.json`](../messages/zh.json), [`messages/ru.json`](../messages/ru.json), [`messages/pl.json`](../messages/pl.json), [`messages/el.json`](../messages/el.json)
 - Host-only strings: top-level keys in each `messages/*.json` (for example `lobby.eyebrow`, `hint.playDesktop`, `music.credit`)
 - Music credit uses `{title}` and `{artist}`. Fair-shuffle copy uses `{hash}`. Keep those placeholders in every locale.
 - Procedural omens: Olympus helpers under `src/`, not always mirrored in every catalog

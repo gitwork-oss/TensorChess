@@ -2,7 +2,7 @@
 
 A 3D chess game on the four triangular planes of a tetrahedron.
 
-Version: `0.25.cpu`
+Version: `0.26.guard`
 
 Changelog: [`CHANGELOG.md`](CHANGELOG.md)
 
@@ -58,7 +58,7 @@ After the turn limit, the winner is the player with the higher LIFE score, shown
 
 ## Ambience
 
-The lobby plays a 20-track Creative Commons playlist. Ten tracks are ancestral and ritual rhythms by Kevin MacLeod. Ten more tracks match Cosmic Swimmer at 114 BPM. Each track uses its catalog BPM so the infinity ball completes one lap every two bars and pulses on the half-note. When a track ends, a hash shuffle picks the next song from the remaining bag. Playback gain is mapped through a sigmoid and clamped below device volume. Click the infinity sign to stop the music. Track rights live in [`COPYRIGHT_PLAYBOOK.md`](COPYRIGHT_PLAYBOOK.md).
+The lobby plays a 20-track Creative Commons playlist. Ten tracks are ancestral and ritual rhythms by Kevin MacLeod. Ten more tracks match Cosmic Swimmer at 114 BPM. Each track uses its catalog BPM so the infinity ball completes one lap every two bars and pulses on the half-note. When a track ends, a hash shuffle picks the next song from the remaining bag. Playback gain is mapped through a sigmoid and clamped below device volume. Click the infinity sign to stop the music. Track rights live in [`COPYRIGHT_PLAYBOOK.md`](playbooks/COPYRIGHT_PLAYBOOK.md).
 
 ## LAN 2 player
 
@@ -66,11 +66,13 @@ Each champion uses their own device. On GitHub Pages, the host browser runs the 
 
 Playbooks:
 
-- [`LOCAL_DEV_PLAYBOOK.md`](LOCAL_DEV_PLAYBOOK.md): `dev` vs `lan` vs Pages-style preview
-- [`NETWORK_PLAYBOOK.md`](NETWORK_PLAYBOOK.md): host, join, Wi-Fi addresses, Pages invite handshake
-- [`TESTING_PLAYBOOK.md`](TESTING_PLAYBOOK.md): checks before a PR or release
-- [`SHIPPING_PLAYBOOK.md`](SHIPPING_PLAYBOOK.md): version, deploy, live-build confirmation
-- [`COPYRIGHT_PLAYBOOK.md`](COPYRIGHT_PLAYBOOK.md): music rights, Cosmic Swimmer, and CC BY credits
+- [`playbooks/`](playbooks/README.md): all operator and contributor playbooks
+- [`LOCAL_DEV_PLAYBOOK.md`](playbooks/LOCAL_DEV_PLAYBOOK.md): `dev` vs `lan` vs Pages-style preview
+- [`NETWORK_PLAYBOOK.md`](playbooks/NETWORK_PLAYBOOK.md): host, join, Wi-Fi addresses, Pages invite handshake
+- [`TESTING_PLAYBOOK.md`](playbooks/TESTING_PLAYBOOK.md): checks before a PR or release
+- [`E2E_PLAYBOOK.md`](playbooks/E2E_PLAYBOOK.md): Vitest regression gate for VS CPU and saves (`npm run test:e2e`)
+- [`SHIPPING_PLAYBOOK.md`](playbooks/SHIPPING_PLAYBOOK.md): version, deploy, live-build confirmation
+- [`COPYRIGHT_PLAYBOOK.md`](playbooks/COPYRIGHT_PLAYBOOK.md): music rights, Cosmic Swimmer, and CC BY credits
 
 Match storage lives in [`persist/`](persist/) behind a `MatchRepository` interface. Oracle contests are written through that adapter so they can be resumed later.
 
@@ -122,4 +124,4 @@ Read [`CONTRIBUTING.md`](CONTRIBUTING.md) for the project rules and how to open 
 
 Source code and documentation are licensed under the [MIT License](LICENSE).
 
-Background music and other bundled assets may have separate terms. See [`CONTENT_PLAYBOOK.md`](CONTENT_PLAYBOOK.md) and [`COPYRIGHT_PLAYBOOK.md`](COPYRIGHT_PLAYBOOK.md).
+Background music and other bundled assets may have separate terms. See [`CONTENT_PLAYBOOK.md`](playbooks/CONTENT_PLAYBOOK.md) and [`COPYRIGHT_PLAYBOOK.md`](playbooks/COPYRIGHT_PLAYBOOK.md).

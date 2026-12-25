@@ -84,7 +84,8 @@
       "lanHostTab": "Deja esta pestaña abierta. El navegador anfitrión ejecuta la contienda.",
       "peerLeft": "El otro campeón abandonó la contienda",
       "lanRelayClosed": "El relé LAN se cerró",
-      "sessionFailed": "La contienda no pudo empezar."
+      "sessionFailed": "La contienda no pudo empezar.",
+      "saveInvalid": "La partida guardada está dañada."
     },
     "hud": {
       "lobby": "Volver al vestíbulo",
@@ -93,7 +94,8 @@
       "toMove": "{seat} debe mover",
       "yourTurn": "Tu turno, {seat}",
       "waitingTurn": "Esperando a {seat}",
-      "turnMeta": "{cash} dracmas · turno {turn}"
+      "turnMeta": "{cash} dracmas · turno {turn}",
+      "automationFault": "La contienda no puede continuar. Reintentando."
     },
     "simulation": {
       "white": "Oráculo",

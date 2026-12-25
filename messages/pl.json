@@ -84,7 +84,8 @@
       "lanHostTab": "Zostaw tę kartę otwartą. Przeglądarka gospodarza prowadzi turniej.",
       "peerLeft": "Drugi czempion opuścił turniej",
       "lanRelayClosed": "Przekaźnik LAN został zamknięty",
-      "sessionFailed": "Turniej nie mógł się rozpocząć."
+      "sessionFailed": "Turniej nie mógł się rozpocząć.",
+      "saveInvalid": "To zapisane spotkanie jest uszkodzone."
     },
     "hud": {
       "lobby": "Wróć do holu",
@@ -93,7 +94,8 @@
       "toMove": "{seat} wykonuje ruch",
       "yourTurn": "Twój ruch, {seat}",
       "waitingTurn": "Oczekiwanie na {seat}",
-      "turnMeta": "{cash} drachm · tura {turn}"
+      "turnMeta": "{cash} drachm · tura {turn}",
+      "automationFault": "Turniej nie może trwać dalej. Ponawiam."
     },
     "simulation": {
       "white": "Wyrocznia",

@@ -31,10 +31,28 @@ TensorChess is a Vite + Three.js host around an extractable rules engine. Keep t
 
 ## Verify and ship
 
-- Run `npm test` and `npm run build` before shipping.
+- Run `npm test`, `npm run test:e2e` when VS CPU, runner, or local save validation changes, and `npm run build` before shipping.
 - Pushing `main` to `gitwork-oss/TensorChess` deploys GitHub Pages.
 - After every deployment, ping `https://gitwork-oss.github.io/TensorChess/` and confirm the new build is live.
 - Do not commit secrets, `.env` files, or `dist/`.
-- Release steps live in [`SHIPPING_PLAYBOOK.md`](SHIPPING_PLAYBOOK.md). LAN host and join checks live in [`NETWORK_PLAYBOOK.md`](NETWORK_PLAYBOOK.md).
-- Local ports and dev modes live in [`LOCAL_DEV_PLAYBOOK.md`](LOCAL_DEV_PLAYBOOK.md). Copy and locales live in [`COPY_I18N_PLAYBOOK.md`](COPY_I18N_PLAYBOOK.md).
-- Contribution and pull request rules live in [`CONTRIBUTING.md`](CONTRIBUTING.md). Source is MIT ([`LICENSE`](LICENSE)); assets may differ ([`CONTENT_PLAYBOOK.md`](CONTENT_PLAYBOOK.md)). Music rights live in [`COPYRIGHT_PLAYBOOK.md`](COPYRIGHT_PLAYBOOK.md).
+- Use the playbooks below for release, testing, network, copy, assets, and security detail.
+
+## Playbooks
+
+Index: [`playbooks/README.md`](playbooks/README.md).
+
+| Doc | Use when |
+| --- | --- |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Opening a PR, branch naming, commits |
+| [`LOCAL_DEV_PLAYBOOK.md`](playbooks/LOCAL_DEV_PLAYBOOK.md) | `npm run dev` vs `lan` vs Pages-style preview, ports |
+| [`TESTING_PLAYBOOK.md`](playbooks/TESTING_PLAYBOOK.md) | Default `npm test` / build gate, coverage, browser smoke |
+| [`E2E_PLAYBOOK.md`](playbooks/E2E_PLAYBOOK.md) | Vitest regression for VS CPU and saves (`npm run test:e2e`) |
+| [`NETWORK_PLAYBOOK.md`](playbooks/NETWORK_PLAYBOOK.md) | LAN relay, Wi-Fi join URLs, Pages invite handshake |
+| [`SHIPPING_PLAYBOOK.md`](playbooks/SHIPPING_PLAYBOOK.md) | Version bump, changelog, push `gitwork-oss`, live Pages check |
+| [`MAINTAINER_PLAYBOOK.md`](playbooks/MAINTAINER_PLAYBOOK.md) | Remotes, merges, maintainer release loop |
+| [`COPY_I18N_PLAYBOOK.md`](playbooks/COPY_I18N_PLAYBOOK.md) | `COPY`, seven `messages/*.json` catalogs, parity tests |
+| [`CONTENT_PLAYBOOK.md`](playbooks/CONTENT_PLAYBOOK.md) | Bundled assets vs MIT source |
+| [`COPYRIGHT_PLAYBOOK.md`](playbooks/COPYRIGHT_PLAYBOOK.md) | Lobby music, CC BY credits, Cosmic Swimmer |
+| [`SECURITY_PRIVACY_PLAYBOOK.md`](playbooks/SECURITY_PRIVACY_PLAYBOOK.md) | WebRTC Pages contests, LAN trust, storage, no analytics |
+
+Source license: MIT ([`LICENSE`](LICENSE)).

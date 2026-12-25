@@ -13,6 +13,7 @@ export const MOVE_TRAVEL_MS = 700;
 export const PLAY_BEAT_MS = 550;
 export const ORACLE_STEP_MS = 450;
 export const CPU_POLL_MS = 50;
+export const PRESENTATION_WATCHDOG_MS = MOVE_TRAVEL_MS + 450;
 
 export type PieceTravel = {
   pieceId: string;

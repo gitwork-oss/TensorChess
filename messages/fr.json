@@ -84,7 +84,8 @@
       "lanHostTab": "Gardez cet onglet ouvert. Le navigateur hôte fait tourner le tournoi.",
       "peerLeft": "L'autre champion a quitté le tournoi",
       "lanRelayClosed": "Le relais LAN s'est fermé",
-      "sessionFailed": "Le tournoi n'a pas pu commencer."
+      "sessionFailed": "Le tournoi n'a pas pu commencer.",
+      "saveInvalid": "Cette partie sauvegardée est endommagée."
     },
     "hud": {
       "lobby": "Retour au salon",
@@ -93,7 +94,8 @@
       "toMove": "{seat} doit jouer",
       "yourTurn": "À vous, {seat}",
       "waitingTurn": "En attente de {seat}",
-      "turnMeta": "{cash} drachmes · tour {turn}"
+      "turnMeta": "{cash} drachmes · tour {turn}",
+      "automationFault": "Le tournoi ne peut pas continuer. Nouvelle tentative."
     },
     "simulation": {
       "white": "Oracle",

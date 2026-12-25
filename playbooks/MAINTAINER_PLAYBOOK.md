@@ -22,7 +22,7 @@ Protected `main` may require explicit approval for direct pushes. Use the projec
 
 ## Pull requests
 
-Review against [`CONTRIBUTING.md`](CONTRIBUTING.md). Contributors should not bump app version in PRs. Merge when tests pass and the test plan matches the change type ([`TESTING_PLAYBOOK.md`](TESTING_PLAYBOOK.md)).
+Review against [`CONTRIBUTING.md`](../CONTRIBUTING.md). Contributors should not bump app version in PRs. Merge when tests pass and the test plan matches the change type ([`TESTING_PLAYBOOK.md`](TESTING_PLAYBOOK.md)).
 
 ## Post-merge release
 
@@ -39,4 +39,4 @@ Details stay in [`NETWORK_PLAYBOOK.md`](NETWORK_PLAYBOOK.md).
 
 ## License changes
 
-Code uses MIT ([`LICENSE`](LICENSE)). Asset and music rules live in [`CONTENT_PLAYBOOK.md`](CONTENT_PLAYBOOK.md) and [`COPYRIGHT_PLAYBOOK.md`](COPYRIGHT_PLAYBOOK.md). Do not commit secrets, `.env`, or `dist/`.
+Code uses MIT ([`LICENSE`](../LICENSE)). Asset and music rules live in [`CONTENT_PLAYBOOK.md`](CONTENT_PLAYBOOK.md) and [`COPYRIGHT_PLAYBOOK.md`](COPYRIGHT_PLAYBOOK.md). Do not commit secrets, `.env`, or `dist/`.

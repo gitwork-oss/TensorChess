@@ -129,4 +129,49 @@ describe("SimulationRunner", () => {
     expect(session.snapshot().match?.history.length).toBeGreaterThan(0);
     runner.stop();
   });
+
+  it("reports automation faults and can restart from a halted runner", async () => {
+    vi.useFakeTimers();
+    const session = await simulationSession();
+    const faults: string[] = [];
+    const runner = new SimulationRunner(session, new GreedyScorePolicy(), 20, {
+      onAutomationFault: (message) => faults.push(message),
+    });
+    runner.start();
+    await vi.advanceTimersByTimeAsync(25);
+    expect(runner.running).toBe(true);
+    runner.stop();
+    expect(runner.isHalted()).toBe(true);
+    runner.start();
+    expect(runner.running).toBe(true);
+    expect(faults).toEqual([]);
+    runner.stop();
+  });
+
+  it("falls back when policy choose throws", async () => {
+    vi.useFakeTimers();
+    const repo = new MemoryMatchRepository<LocalMatch>();
+    const session = new LocalMatchSession(repo);
+    await session.startCpu("black", "easy");
+    const faults: string[] = [];
+    const runner = new SimulationRunner(
+      session,
+      {
+        choose: () => {
+          throw new Error("policy failed");
+        },
+      },
+      20,
+      {
+        cpuThinkMs: 10,
+        pollMs: 5,
+        onAutomationFault: (message) => faults.push(message),
+      },
+    );
+    runner.start();
+    await vi.advanceTimersByTimeAsync(30);
+    expect(session.snapshot().match?.history.length).toBeGreaterThan(0);
+    expect(faults).toEqual([]);
+    runner.stop();
+  });
 });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createGame, legalMovesFor } from "../../../engine/src/index.ts";
+import { COPY, createGame, legalMovesFor } from "../../../engine/src/index.ts";
 import { MemoryMatchRepository } from "../../../persist/src/index.ts";
 import { LocalMatchSession } from "../session.ts";
 import type { LocalMatch } from "../types.ts";
@@ -82,7 +82,7 @@ describe("LocalMatchSession", () => {
     });
     await session.refreshLobby();
     expect(session.snapshot().saved).toHaveLength(0);
-    await expect(session.resume("old-local")).rejects.toThrow(/oracle and VS CPU contests/);
+    await expect(session.resume("old-local")).rejects.toThrow(/not found/);
   });
 
   it("starts a VS CPU contest for either human seat", async () => {
@@ -134,7 +134,40 @@ describe("LocalMatchSession", () => {
     const corrupt = (await repo.load(id))!;
     corrupt.cpuDifficulty = "brutal" as "easy";
     await repo.save(corrupt);
-    await expect(new LocalMatchSession(repo).resume(id)).rejects.toThrow(/unknown CPU difficulty/);
+    await expect(new LocalMatchSession(repo).resume(id)).rejects.toThrow(COPY.lobby.saveInvalid);
+  });
+
+  it("drops damaged saves from the lobby list", async () => {
+    const repo = new MemoryMatchRepository<LocalMatch>();
+    await repo.save({
+      id: "damaged",
+      mode: "cpu",
+      seats: { white: "w", black: "b" },
+      state: { current: "white", phase: "chess" },
+      history: [],
+      createdAt: 1,
+      updatedAt: 1,
+    } as unknown as LocalMatch);
+    const session = new LocalMatchSession(repo);
+    await session.refreshLobby();
+    expect(session.snapshot().saved.some((entry) => entry.id === "damaged")).toBe(false);
+    expect(await repo.load("damaged")).toBeNull();
+  });
+
+  it("rejects a damaged save on resume", async () => {
+    const repo = new MemoryMatchRepository<LocalMatch>();
+    await repo.save({
+      id: "broken",
+      mode: "simulation",
+      seats: { white: "w", black: "b" },
+      state: null,
+      history: [],
+      createdAt: 1,
+      updatedAt: 1,
+    } as unknown as LocalMatch);
+    const session = new LocalMatchSession(repo);
+    await expect(session.resume("broken")).rejects.toThrow(COPY.lobby.saveInvalid);
+    expect(await repo.load("broken")).toBeNull();
   });
 
   it("resumes a CPU save that predates difficulty storage", async () => {

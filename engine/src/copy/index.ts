@@ -74,6 +74,7 @@ export const COPY = {
     peerLeft: "The other champion left the contest",
     lanRelayClosed: "The LAN relay closed",
     sessionFailed: "The contest could not start.",
+    saveInvalid: "That saved contest is damaged.",
   },
   hud: {
     lobby: "Return to lobby",
@@ -83,6 +84,7 @@ export const COPY = {
     yourTurn: "Your turn, {seat}",
     waitingTurn: "Waiting for {seat}",
     turnMeta: "{cash} drachmae · turn {turn}",
+    automationFault: "The contest could not continue. Trying again.",
   },
   simulation: {
     white: "Oracle",

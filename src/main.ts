@@ -83,6 +83,7 @@ import {
   CameraFollowGate,
   ORACLE_STEP_MS,
   PLAY_BEAT_MS,
+  PRESENTATION_WATCHDOG_MS,
   PlayPresenter,
   playerViewFace,
   presentationDuration,
@@ -656,6 +657,7 @@ let sanctuaryOpen = true;
 let lanSetupIntent: LanSetupIntent = "idle";
 const CPU_DIFFICULTY_STORAGE_KEY = "tensorchess.cpu.difficulty";
 let selectedCpuDifficulty: CpuDifficulty = "medium";
+let presentationBusySince = 0;
 
 function readStoredCpuDifficulty(): CpuDifficulty {
   try {
@@ -750,6 +752,7 @@ function canAct(): boolean {
 
 function resetCpuPresentation(): void {
   playPresenter.clear();
+  presentationBusySince = 0;
   cameraFollow.yieldToUser();
   followFrom = null;
   followFace = null;
@@ -800,6 +803,9 @@ function syncCpuPresentation(): void {
     const reduced = prefersReducedMotion();
     const now = performance.now();
     playPresenter.start(presentedState, match.state, command, now, reduced);
+    if (playPresenter.busy) {
+      presentationBusySince = now;
+    }
     beginCameraFollow(
       playPresenter.followTarget,
       presentationDuration(command, reduced),
@@ -832,12 +838,22 @@ function applyCpuPresentation(now: number): void {
     return;
   }
   const game = currentGame();
+  if (
+    game &&
+    playPresenter.busy &&
+    presentationBusySince > 0 &&
+    now - presentationBusySince > PRESENTATION_WATCHDOG_MS
+  ) {
+    playPresenter.clear();
+    presentationBusySince = 0;
+  }
   if (game && playPresenter.busy) {
     const sample = playPresenter.sample(now);
     syncPieces(pieces, game, sample.heldCaptures);
     applyPresentationPoses(pieces, sample.poses, presentationCells(sample));
     if (sample.done) {
       syncPieces(pieces, game);
+      presentationBusySince = 0;
     }
   }
   if (!cameraFollow.active || followFace === null || !followFrom) {
@@ -873,6 +889,9 @@ function displayNotice(notice: string | null): string {
   }
   if (notice === COPY.lobby.sessionFailed) {
     return t("copy.lobby.sessionFailed");
+  }
+  if (notice === COPY.lobby.saveInvalid) {
+    return t("copy.lobby.saveInvalid");
   }
   if (notice === COPY.lobby.lanNeedInvite) {
     return t("copy.lobby.lanNeedInvite");
@@ -1057,7 +1076,12 @@ function renderSavedMatches(): void {
     resume.type = "button";
     resume.textContent = t("copy.lobby.resume");
     resume.addEventListener("click", () => {
-      void session?.resume(match.id);
+      void session?.resume(match.id).catch((error: unknown) => {
+        const raw = error instanceof Error ? error.message : COPY.lobby.saveInvalid;
+        const text = displayNotice(raw) || raw;
+        showOmen(text, 3200);
+        void session?.refreshLobby();
+      });
     });
     const remove = document.createElement("button");
     remove.type = "button";
@@ -1572,7 +1596,14 @@ function syncSimulation(): void {
   if (simulationMatchId !== match.id) {
     simulationMatchId = match.id;
     runner.start();
+  } else if (runner.isHalted()) {
+    runner.start();
   }
+}
+
+function handleAutomationFault(detail: string): void {
+  console.error(detail);
+  showOmen(t("copy.hud.automationFault"), 5200);
 }
 
 function renderOraclePicker(): void {
@@ -1980,6 +2011,7 @@ async function bootMatch(): Promise<void> {
     cpuThinkMs: CPU_THINK_MS,
     cpuBeatMs: PLAY_BEAT_MS,
     pollMs: CPU_POLL_MS,
+    onAutomationFault: handleAutomationFault,
   });
   session.subscribe((next) => {
     snapshot = next;

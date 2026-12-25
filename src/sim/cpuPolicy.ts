@@ -13,16 +13,25 @@ const CPU_DIFFICULTIES: ReadonlySet<CpuDifficulty> = new Set([
 /** Keeps deep search under roughly one second on typical devices. */
 export const CPU_HARD_SEARCH_NODES = 2_000;
 export const CPU_HARD_PLUS_SEARCH_NODES = 3_500;
+export const CPU_HARD_SEARCH_MS = 1_200;
+export const CPU_HARD_PLUS_SEARCH_MS = 2_500;
 
 const POLICY_BY_DIFFICULTY: Record<CpuDifficulty, ContestPolicyOptions> = {
   easy: { searchPlies: 0, noise: 2, blunderRate: 0.15 },
   medium: { searchPlies: 1, noise: 0.01, blunderRate: 0 },
-  hard: { searchPlies: 3, noise: 0, blunderRate: 0, maxSearchNodes: CPU_HARD_SEARCH_NODES },
+  hard: {
+    searchPlies: 3,
+    noise: 0,
+    blunderRate: 0,
+    maxSearchNodes: CPU_HARD_SEARCH_NODES,
+    maxSearchMs: CPU_HARD_SEARCH_MS,
+  },
   hardPlus: {
     searchPlies: 5,
     noise: 0,
     blunderRate: 0,
     maxSearchNodes: CPU_HARD_PLUS_SEARCH_NODES,
+    maxSearchMs: CPU_HARD_PLUS_SEARCH_MS,
   },
 };
 

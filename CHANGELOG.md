@@ -2,6 +2,23 @@
 
 Versions use `0.MINOR.name`. The name marks the release theme.
 
+## 0.26.guard — 2026-12-25
+
+VS CPU automation recovers from faults instead of freezing on Waiting for Hades. Saved contests are validated on resume. Vitest regression covers CPU difficulties and persistence. Operator docs live under `playbooks/`.
+
+### Play
+
+- `SimulationRunner` surfaces automation faults, restarts when halted, and falls back if policy search throws
+- Hard and Hard+ minimax use node and millisecond budgets
+- Presentation watchdog clears stuck CPU move animations
+- `parseLocalMatch` rejects damaged IndexedDB saves; lobby refresh prunes them
+
+### Tests and docs
+
+- `npm run test:e2e` and [`playbooks/E2E_PLAYBOOK.md`](playbooks/E2E_PLAYBOOK.md)
+- All playbooks moved to [`playbooks/`](playbooks/README.md); links updated across the repo
+- `automationFault` and `saveInvalid` copy in seven catalogs
+
 ## 0.25.cpu — 2026-12-25
 
 VS CPU now asks how strong the computer should be before you pick Olympian or Hades. Easy, Medium, Hard, and Hard+ map to different contest search depths. Hard and Hard+ cap minimax nodes so the browser stays responsive.
@@ -43,7 +60,7 @@ The lobby playlist grows to 20 Creative Commons tracks. Ten new tracks match Cos
 
 ### Docs
 
-- [`COPYRIGHT_PLAYBOOK.md`](COPYRIGHT_PLAYBOOK.md) and [`public/audio/CREDITS.md`](public/audio/CREDITS.md) record the new sources and credits
+- [`COPYRIGHT_PLAYBOOK.md`](playbooks/COPYRIGHT_PLAYBOOK.md) and [`public/audio/CREDITS.md`](public/audio/CREDITS.md) record the new sources and credits
 
 ## 0.21.playlist — 2026-12-24
 
@@ -59,7 +76,7 @@ The lobby plays a 10-track Creative Commons playlist. Each finished track advanc
 
 ### Docs
 
-- [`COPYRIGHT_PLAYBOOK.md`](COPYRIGHT_PLAYBOOK.md) records redistribution rules, Cosmic Swimmer, and CC BY credits
+- [`COPYRIGHT_PLAYBOOK.md`](playbooks/COPYRIGHT_PLAYBOOK.md) records redistribution rules, Cosmic Swimmer, and CC BY credits
 
 ## 0.20.shade — 2026-12-24
 
@@ -85,7 +102,7 @@ VS CPU is a watchable contest. Pieces slide, the camera follows the play, and af
 
 ### Docs
 
-- VS CPU watch checks in [`TESTING_PLAYBOOK.md`](TESTING_PLAYBOOK.md)
+- VS CPU watch checks in [`TESTING_PLAYBOOK.md`](playbooks/TESTING_PLAYBOOK.md)
 
 ## 0.18.cpu — 2026-12-24
 
@@ -107,7 +124,7 @@ The lobby adds VS CPU beside Consult the oracle. The player picks Olympian or Ha
 ### Docs
 
 - README lists exact tetrahedron counts, placement and ownership ceilings, and notes that more faces or finer divisions drive those ceilings toward infinity
-- Lobby checks in [`TESTING_PLAYBOOK.md`](TESTING_PLAYBOOK.md) include VS CPU
+- Lobby checks in [`TESTING_PLAYBOOK.md`](playbooks/TESTING_PLAYBOOK.md) include VS CPU
 
 ## 0.17.footer — 2026-12-24
 
@@ -123,7 +140,7 @@ Language selection moves to a Gitwork-style footer, with a copyright link to Git
 
 ### Docs
 
-- Footer language and Gitwork.dev copyright checks in [`TESTING_PLAYBOOK.md`](TESTING_PLAYBOOK.md)
+- Footer language and Gitwork.dev copyright checks in [`TESTING_PLAYBOOK.md`](playbooks/TESTING_PLAYBOOK.md)
 
 ## 0.16.guide — 2026-12-24
 
@@ -148,7 +165,7 @@ The top bar opens a How it works dialog that explains host color, two-tap moves,
 
 ### Docs
 
-- How it works, compact header, and desktop lobby alignment checks in [`TESTING_PLAYBOOK.md`](TESTING_PLAYBOOK.md)
+- How it works, compact header, and desktop lobby alignment checks in [`TESTING_PLAYBOOK.md`](playbooks/TESTING_PLAYBOOK.md)
 
 ## 0.15.lobby — 2026-12-24
 
@@ -162,7 +179,7 @@ The sanctuary puts Consult the oracle first and asks for a LAN name only when ho
 
 ### Docs
 
-- Sanctuary order and LAN name-step checks in [`TESTING_PLAYBOOK.md`](TESTING_PLAYBOOK.md)
+- Sanctuary order and LAN name-step checks in [`TESTING_PLAYBOOK.md`](playbooks/TESTING_PLAYBOOK.md)
 
 ## 0.14.seek — 2026-12-24
 
@@ -175,7 +192,7 @@ On compact screens, Consult the oracle scrolls the four gods into view.
 
 ### Docs
 
-- Compact oracle scroll check in [`TESTING_PLAYBOOK.md`](TESTING_PLAYBOOK.md)
+- Compact oracle scroll check in [`TESTING_PLAYBOOK.md`](playbooks/TESTING_PLAYBOOK.md)
 
 ## 0.13.return — 2026-12-24
 
@@ -189,7 +206,7 @@ After a contest ends, Return to lobby stays visible on compact screens.
 
 ### Docs
 
-- Post-match compact HUD check in [`TESTING_PLAYBOOK.md`](TESTING_PLAYBOOK.md)
+- Post-match compact HUD check in [`TESTING_PLAYBOOK.md`](playbooks/TESTING_PLAYBOOK.md)
 
 ## 0.12.coverage — 2026-12-24
 
@@ -208,7 +225,7 @@ Test coverage gates, 233 Vitest cases, and 100% core package coverage.
 
 ### Docs
 
-- Coverage policy in [`TESTING_PLAYBOOK.md`](TESTING_PLAYBOOK.md)
+- Coverage policy in [`TESTING_PLAYBOOK.md`](playbooks/TESTING_PLAYBOOK.md)
 
 ## 0.11.harden — 2026-12-24
 
@@ -230,7 +247,7 @@ LAN and WebRTC protocol hardening plus security integration tests.
 
 ### Docs
 
-- Threat model in [`NETWORK_PLAYBOOK.md`](NETWORK_PLAYBOOK.md); limits in [`SECURITY_PRIVACY_PLAYBOOK.md`](SECURITY_PRIVACY_PLAYBOOK.md) and [`TESTING_PLAYBOOK.md`](TESTING_PLAYBOOK.md)
+- Threat model in [`NETWORK_PLAYBOOK.md`](playbooks/NETWORK_PLAYBOOK.md); limits in [`SECURITY_PRIVACY_PLAYBOOK.md`](playbooks/SECURITY_PRIVACY_PLAYBOOK.md) and [`TESTING_PLAYBOOK.md`](playbooks/TESTING_PLAYBOOK.md)
 
 ## 0.10.gratitude — 2026-12-24
 
@@ -240,7 +257,7 @@ Ko-fi support for voluntary tips.
 
 - [`.github/FUNDING.yml`](.github/FUNDING.yml) enables the GitHub Sponsor menu via Ko-fi
 - Top bar Ko-fi link beside GitHub; URL lives in [`src/support.ts`](src/support.ts) (slug must match `FUNDING.yml`)
-- README support line; [`SECURITY_PRIVACY_PLAYBOOK.md`](SECURITY_PRIVACY_PLAYBOOK.md) notes third-party tipping
+- README support line; [`SECURITY_PRIVACY_PLAYBOOK.md`](playbooks/SECURITY_PRIVACY_PLAYBOOK.md) notes third-party tipping
 
 ### Maintainer
 
@@ -253,15 +270,15 @@ MIT license, contributor playbooks, and security reporting.
 ### License
 
 - [`LICENSE`](LICENSE) applies MIT to source and documentation
-- [`CONTENT_PLAYBOOK.md`](CONTENT_PLAYBOOK.md) separates bundled music and assets from code licensing
+- [`CONTENT_PLAYBOOK.md`](playbooks/CONTENT_PLAYBOOK.md) separates bundled music and assets from code licensing
 
 ### Playbooks
 
-- [`COPY_I18N_PLAYBOOK.md`](COPY_I18N_PLAYBOOK.md): `COPY`, seven catalogs, and locale checks
-- [`LOCAL_DEV_PLAYBOOK.md`](LOCAL_DEV_PLAYBOOK.md): `dev`, `lan`, and Pages-style preview
-- [`TESTING_PLAYBOOK.md`](TESTING_PLAYBOOK.md): checks before a PR or release
-- [`MAINTAINER_PLAYBOOK.md`](MAINTAINER_PLAYBOOK.md): remotes, ship flow, and post-deploy checks
-- [`SECURITY_PRIVACY_PLAYBOOK.md`](SECURITY_PRIVACY_PLAYBOOK.md) and [`SECURITY.md`](SECURITY.md): WebRTC, LAN, and vulnerability reporting
+- [`COPY_I18N_PLAYBOOK.md`](playbooks/COPY_I18N_PLAYBOOK.md): `COPY`, seven catalogs, and locale checks
+- [`LOCAL_DEV_PLAYBOOK.md`](playbooks/LOCAL_DEV_PLAYBOOK.md): `dev`, `lan`, and Pages-style preview
+- [`TESTING_PLAYBOOK.md`](playbooks/TESTING_PLAYBOOK.md): checks before a PR or release
+- [`MAINTAINER_PLAYBOOK.md`](playbooks/MAINTAINER_PLAYBOOK.md): remotes, ship flow, and post-deploy checks
+- [`SECURITY_PRIVACY_PLAYBOOK.md`](playbooks/SECURITY_PRIVACY_PLAYBOOK.md) and [`SECURITY.md`](SECURITY.md): WebRTC, LAN, and vulnerability reporting
 
 ### Docs
 
@@ -282,7 +299,7 @@ GitHub Pages contests through an in-browser invite handshake.
 ### Docs
 
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) records project rules and how to open a pull request
-- [`NETWORK_PLAYBOOK.md`](NETWORK_PLAYBOOK.md) and [`SHIPPING_PLAYBOOK.md`](SHIPPING_PLAYBOOK.md) cover the Pages invite path and the local Wi-Fi path
+- [`NETWORK_PLAYBOOK.md`](playbooks/NETWORK_PLAYBOOK.md) and [`SHIPPING_PLAYBOOK.md`](playbooks/SHIPPING_PLAYBOOK.md) cover the Pages invite path and the local Wi-Fi path
 
 ## 0.7.lan — 2026-12-23
 
@@ -298,8 +315,8 @@ LAN contests on two devices, with a Wi-Fi join URL and a shipping playbook.
 
 ### Playbooks
 
-- [`NETWORK_PLAYBOOK.md`](NETWORK_PLAYBOOK.md) records LAN host, join, and phone-reachability checks
-- [`SHIPPING_PLAYBOOK.md`](SHIPPING_PLAYBOOK.md) records version, commit, Pages deploy, and live-build confirmation
+- [`NETWORK_PLAYBOOK.md`](playbooks/NETWORK_PLAYBOOK.md) records LAN host, join, and phone-reachability checks
+- [`SHIPPING_PLAYBOOK.md`](playbooks/SHIPPING_PLAYBOOK.md) records version, commit, Pages deploy, and live-build confirmation
 
 ## 0.6.sanctuary — 2026-12-23
 

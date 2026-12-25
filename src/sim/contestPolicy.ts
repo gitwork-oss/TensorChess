@@ -48,7 +48,21 @@ export function contestScore(state: GameState, me: PlayerId): number {
 
 type SearchBudget = {
   nodesLeft: number;
+  deadlineMs: number;
 };
+
+function budgetExhausted(budget: SearchBudget | undefined): boolean {
+  if (!budget) {
+    return false;
+  }
+  if (budget.nodesLeft <= 0) {
+    return true;
+  }
+  if (typeof performance !== "undefined" && performance.now() >= budget.deadlineMs) {
+    return true;
+  }
+  return false;
+}
 
 export function minimaxScore(
   state: GameState,
@@ -56,10 +70,10 @@ export function minimaxScore(
   depth: number,
   budget?: SearchBudget,
 ): number {
+  if (budgetExhausted(budget)) {
+    return contestScore(state, me);
+  }
   if (budget) {
-    if (budget.nodesLeft <= 0) {
-      return contestScore(state, me);
-    }
     budget.nodesLeft -= 1;
   }
   if (state.phase === "ended" || depth === 0) {
@@ -81,11 +95,12 @@ export function minimaxScore(
 }
 
 function orderCommands(state: GameState, commands: Command[], me: PlayerId): Command[] {
-  return [...commands].sort((left, right) => {
-    const rightScore = contestScore(apply(state, right), me);
-    const leftScore = contestScore(apply(state, left), me);
-    return rightScore - leftScore;
-  });
+  const ranked = commands.map((command) => ({
+    command,
+    score: contestScore(apply(state, command), me),
+  }));
+  ranked.sort((left, right) => right.score - left.score);
+  return ranked.map((entry) => entry.command);
 }
 
 export type ContestPolicyOptions = {
@@ -93,6 +108,7 @@ export type ContestPolicyOptions = {
   noise: number;
   blunderRate: number;
   maxSearchNodes?: number;
+  maxSearchMs?: number;
 };
 
 const DEFAULT_OPTIONS: ContestPolicyOptions = {
@@ -118,9 +134,15 @@ export class ContestPolicy implements CommandPolicy {
       return commands[Math.floor(this.random() * commands.length)] ?? commands[0];
     }
     const me = state.current;
-    const budget = this.options.maxSearchNodes
-      ? { nodesLeft: this.options.maxSearchNodes }
-      : undefined;
+    const budget =
+      this.options.maxSearchNodes !== undefined || this.options.maxSearchMs !== undefined
+        ? {
+            nodesLeft: this.options.maxSearchNodes ?? Number.POSITIVE_INFINITY,
+            deadlineMs:
+              (typeof performance !== "undefined" ? performance.now() : 0) +
+              (this.options.maxSearchMs ?? Number.POSITIVE_INFINITY),
+          }
+        : undefined;
     const ordered =
       this.options.searchPlies > 1 ? orderCommands(state, commands, me) : commands;
     let best = ordered[0];

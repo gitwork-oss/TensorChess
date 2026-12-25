@@ -1,7 +1,7 @@
 {
   "name": "tensorchess",
   "private": true,
-  "version": "0.25.cpu",
+  "version": "0.26.guard",
   "license": "MIT",
   "type": "module",
   "description": "3D chess on a tetrahedron, with an extractable rules engine and Omegabet ranking.",
@@ -16,6 +16,7 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "test": "vitest run",
+    "test:e2e": "vitest run --config vitest.e2e.config.ts",
     "test:coverage": "vitest run --coverage",
     "test:coverage:core": "vitest run --config vitest.core.config.ts --coverage",
     "test:coverage:engine": "vitest run --config vitest.engine.config.ts --coverage"

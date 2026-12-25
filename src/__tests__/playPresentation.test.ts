@@ -13,6 +13,7 @@ import {
   CameraFollowGate,
   MOVE_TRAVEL_MS,
   PLAY_BEAT_MS,
+  PRESENTATION_WATCHDOG_MS,
   PlayPresenter,
   cameraFaceForPlay,
   capturedPieces,
@@ -37,6 +38,23 @@ describe("presentation timing", () => {
     expect(presentationDuration({ type: "SkipBuy" }, false)).toBe(PLAY_BEAT_MS);
     expect(presentationDuration(move, true)).toBe(0);
     expect(CPU_THINK_MS).toBeGreaterThan(MOVE_TRAVEL_MS);
+    expect(PRESENTATION_WATCHDOG_MS).toBeGreaterThan(MOVE_TRAVEL_MS);
+  });
+});
+
+describe("presentation watchdog", () => {
+  it("clears a presenter that never finishes sampling", () => {
+    const presenter = new PlayPresenter();
+    const start = createGame();
+    const move = firstMove(start);
+    const next = apply(start, move);
+    const now = 10_000;
+    presenter.start(start, next, move, now, false);
+    expect(presenter.busy).toBe(true);
+    const stalled = now + PRESENTATION_WATCHDOG_MS + 100;
+    const sample = presenter.sample(stalled);
+    expect(sample.done).toBe(true);
+    expect(presenter.busy).toBe(false);
   });
 });
 

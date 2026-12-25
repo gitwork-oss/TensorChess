@@ -84,7 +84,8 @@
       "lanHostTab": "请保持此标签页打开。主持方浏览器负责运行对局。",
       "peerLeft": "另一位冠军已离开对局",
       "lanRelayClosed": "局域网中继已关闭",
-      "sessionFailed": "对局无法开始。"
+      "sessionFailed": "对局无法开始。",
+      "saveInvalid": "这条存档已损坏。"
     },
     "hud": {
       "lobby": "返回大厅",
@@ -93,7 +94,8 @@
       "toMove": "{seat} 行棋",
       "yourTurn": "轮到你了，{seat}",
       "waitingTurn": "等待 {seat}",
-      "turnMeta": "{cash} 德拉克马 · 第 {turn} 回合"
+      "turnMeta": "{cash} 德拉克马 · 第 {turn} 回合",
+      "automationFault": "对局无法继续，正在重试。"
     },
     "simulation": {
       "white": "神谕",

@@ -2,6 +2,7 @@ import { COPY, apply, createGame, type Command, type PlayerId } from "../../engi
 import { assertCpuDifficulty, type CpuDifficulty } from "../sim/cpuPolicy.ts";
 import type { MatchRepository } from "../../persist/src/index.ts";
 import type { LocalMatch, SessionSnapshot, SessionView } from "./types.ts";
+import { parseLocalMatch } from "./validateLocalMatch.ts";
 
 function isSavedLocalMode(mode: LocalMatch["mode"]): boolean {
   return mode === "simulation" || mode === "cpu";
@@ -46,7 +47,20 @@ export class LocalMatchSession {
   }
 
   async refreshLobby(): Promise<void> {
-    this.saved = (await this.repo.list()).filter((match) => isSavedLocalMode(match.mode));
+    const parsed: LocalMatch[] = [];
+    for (const entry of await this.repo.list()) {
+      try {
+        const match = parseLocalMatch(entry);
+        if (isSavedLocalMode(match.mode)) {
+          parsed.push(match);
+        }
+      } catch {
+        if (typeof (entry as { id?: unknown }).id === "string") {
+          await this.repo.remove((entry as { id: string }).id);
+        }
+      }
+    }
+    this.saved = parsed;
     this.view = "lobby";
     this.emit();
   }
@@ -103,16 +117,17 @@ export class LocalMatchSession {
     if (!record) {
       throw new Error("Saved match was not found");
     }
-    if (!isSavedLocalMode(record.mode)) {
+    let match: LocalMatch;
+    try {
+      match = parseLocalMatch(record);
+    } catch {
+      await this.repo.remove(id);
+      throw new Error(COPY.lobby.saveInvalid);
+    }
+    if (!isSavedLocalMode(match.mode)) {
       throw new Error("Only oracle and VS CPU contests can be resumed on this device");
     }
-    if (record.mode === "cpu" && record.humanSeat !== "white" && record.humanSeat !== "black") {
-      throw new Error("VS CPU save is missing the human seat");
-    }
-    if (record.mode === "cpu" && record.cpuDifficulty !== undefined) {
-      assertCpuDifficulty(record.cpuDifficulty);
-    }
-    this.match = record;
+    this.match = match;
     this.view = "play";
     this.emit();
   }

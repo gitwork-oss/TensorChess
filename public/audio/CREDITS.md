@@ -28,4 +28,4 @@ These tracks ship under [Creative Commons Attribution 4.0](https://creativecommo
 - "Sitario" Drake Stafford (freemusicarchive.org). Licensed under Creative Commons: By Attribution 4.0 License. http://creativecommons.org/licenses/by/4.0/
 - "Cyberia" JMHBM (freemusicarchive.org). Licensed under Creative Commons: By Attribution 4.0 License. http://creativecommons.org/licenses/by/4.0/
 
-Tendts · Cosmic Swimmer is not part of this playlist. See [`COPYRIGHT_PLAYBOOK.md`](../../COPYRIGHT_PLAYBOOK.md).
+Tendts · Cosmic Swimmer is not part of this playlist. See [`COPYRIGHT_PLAYBOOK.md`](../../playbooks/COPYRIGHT_PLAYBOOK.md).

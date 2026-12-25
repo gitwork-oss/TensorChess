@@ -13,6 +13,8 @@ npm run build
 
 Pages CI runs the same two commands on pushes to `main`.
 
+Automated E2E regression (VS CPU, runner, saves): see [`E2E_PLAYBOOK.md`](E2E_PLAYBOOK.md) and run `npm run test:e2e` after CPU or persistence changes.
+
 ## Coverage
 
 We aim for **100% line coverage** on extractable packages and on host logic we can run in Vitest. The Three.js boot shell is excluded from the gate until browser e2e exists.
@@ -37,6 +39,7 @@ Integration-style security tests: `src/match/__tests__/lanSecurity.integration.t
 | --- | --- |
 | `engine/`, `rank/`, `net/`, `persist/` | Focused tests in that package; no browser required unless the host adapter changed |
 | Lobby, HUD, sanctuary, oracle | Browser pass on `npm run dev`; sanctuary shows **Consult the oracle** and **VS CPU** above LAN, Host/Join asks for **Your name**, compact Consult scrolls the gods into view, phone top bar keeps How it works and Ko-fi/GitHub on screen, footer keeps language and **© Gitwork.dev** on screen, lobby music stays tappable, credit matches the current CC track, landscape lobby shows Consult/VS CPU/Host/Join, tablet portrait uses the compact HUD and pinch copy, and after a match **Return to lobby** is visible without opening Match |
+| VS CPU, contest policy, `SimulationRunner` | `npm run test:e2e` ([`E2E_PLAYBOOK.md`](E2E_PLAYBOOK.md)); then browser pass below |
 | VS CPU presentation | Browser pass on VS CPU: a human move slides and the camera follows the destination face, a drag yields follow until the next play, after the turn the stage tilts so the next player is in view, the CPU waits then slides, and a far-face play stays visible. Repeat the watch check on a compact viewport |
 | Copy or locales | [`COPY_I18N_PLAYBOOK.md`](COPY_I18N_PLAYBOOK.md); `npm test` (catalog tests) |
 | LAN relay, join URL, addresses | [`NETWORK_PLAYBOOK.md`](NETWORK_PLAYBOOK.md); `npm run lan` and `/lan-info` |
