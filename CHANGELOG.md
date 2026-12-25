@@ -2,6 +2,15 @@
 
 Versions use `0.MINOR.name`. The name marks the release theme.
 
+## 0.38.stereo — 2026-12-25
+
+On mobile, the lobby music dock is a single row: infinity play on the left, volume and track steps on the right, with matching side margins.
+
+### Mobile UX
+
+- Lay out `.infinity-dock` full width with `10px` plus safe-area padding on both sides
+- Match volume strip width to the infinity control and align tops with the play/pause control
+
 ## 0.37.field — 2026-12-25
 
 Mobile play hides the site footer so the match HUD can use the full width above the home indicator.

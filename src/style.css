@@ -1344,7 +1344,9 @@ body,
 @media (max-width: 720px), (max-height: 520px), ((max-width: 1024px) and (orientation: portrait)) {
   :root {
     --topbar-h: 60px;
-    --music-dock-h: 132px;
+    --music-dock-margin: 10px;
+    --music-dock-w: 128px;
+    --music-dock-h: 118px;
     --chrome-h: calc(var(--topbar-h) + var(--music-dock-h));
   }
 
@@ -1500,17 +1502,34 @@ body,
   }
 
   .infinity-dock {
-    --infinity-dock-w: 128px;
+    --infinity-dock-w: var(--music-dock-w);
     top: calc(var(--topbar-h) + var(--safe-top) + 4px);
-    left: calc(10px + var(--safe-left));
-    right: auto;
+    left: 0;
+    right: 0;
+    width: auto;
+    max-width: none;
     bottom: auto;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    padding-left: calc(var(--music-dock-margin) + var(--safe-left));
+    padding-right: calc(var(--music-dock-margin) + var(--safe-right));
     z-index: 6;
     pointer-events: auto;
   }
 
   .infinity {
+    flex: 0 0 var(--music-dock-w);
+    width: var(--music-dock-w);
     padding: 6px 8px 8px;
+  }
+
+  .infinity-volume {
+    flex: 0 0 var(--music-dock-w);
+    width: var(--music-dock-w);
+    box-sizing: border-box;
+    margin-top: 6px;
   }
 
   .infinity canvas {
@@ -1524,10 +1543,6 @@ body,
 
   .infinity-credit {
     font-size: 0.64rem;
-  }
-
-  .infinity-volume {
-    padding: 4px 8px;
   }
 
   #app.is-lobby .overlay {
@@ -1589,8 +1604,13 @@ body,
     padding-bottom: calc(var(--footer-h) + var(--footer-gap) + 8px);
   }
 
-  .infinity-dock {
-    --infinity-dock-w: 104px;
+  :root {
+    --music-dock-w: 104px;
+  }
+
+  .infinity-dock .infinity,
+  .infinity-dock .infinity-volume {
+    margin-top: 4px;
   }
 
   #app.is-lobby .infinity-credit-marquee {
