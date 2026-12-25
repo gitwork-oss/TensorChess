@@ -30,7 +30,7 @@ Keep these layers separate:
 - `net/` owns the LAN room protocol and authoritative relay. No Three.js or DOM imports.
 - `src/` is the host adapter: board, HUD, lobby, simulation, ambience, and Olympus presentation.
 
-Face gods live in `src/olympus.ts`: face 0 Ares, 1 Aphrodite, 2 Athena, 3 Zeus. God impact is face-local only: pieces, temples, captures, and buys on that face. LIFE coherence decides the mortal contest. Face-local impact decides the winning god.
+Face gods live in `src/olympus.ts`: face 0 Ares, 1 Aphrodite, 2 Athena, 3 Zeus. God impact is face-local only: pieces, temples, captures, and buys on that face. LIFE coherence decides the mortal contest. Face-local impact decides the winning god. See [`GAME_DESIGN_PLAYBOOK.md`](playbooks/GAME_DESIGN_PLAYBOOK.md) for turn phases, tuning, and what belongs in `engine/` versus `src/`.
 
 Signature moves stay procedural Three.js in the existing tick loop. Keep animation in that loop.
 

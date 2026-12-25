@@ -15,5 +15,6 @@ Operator and contributor docs for TensorChess. Start from the repo root [`README
 | [`COPYRIGHT_PLAYBOOK.md`](COPYRIGHT_PLAYBOOK.md) | Music rights and credits |
 | [`SECURITY_PRIVACY_PLAYBOOK.md`](SECURITY_PRIVACY_PLAYBOOK.md) | WebRTC, LAN, storage |
 | [`ISSUE_PLAYBOOK.md`](ISSUE_PLAYBOOK.md) | Filing and triaging GitHub issues |
+| [`GAME_DESIGN_PLAYBOOK.md`](GAME_DESIGN_PLAYBOOK.md) | Rules, LIFE, gods, modes, where to change design |
 
 Pull requests: [`CONTRIBUTING.md`](../CONTRIBUTING.md). Agent index: [`AGENTS.md`](../AGENTS.md).

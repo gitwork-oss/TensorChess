@@ -55,5 +55,6 @@ Index: [`playbooks/README.md`](playbooks/README.md).
 | [`COPYRIGHT_PLAYBOOK.md`](playbooks/COPYRIGHT_PLAYBOOK.md) | Lobby music, CC BY credits, Cosmic Swimmer |
 | [`SECURITY_PRIVACY_PLAYBOOK.md`](playbooks/SECURITY_PRIVACY_PLAYBOOK.md) | WebRTC Pages contests, LAN trust, storage, no analytics |
 | [`ISSUE_PLAYBOOK.md`](playbooks/ISSUE_PLAYBOOK.md) | GitHub issues on gitwork-oss, repro templates, security path |
+| [`GAME_DESIGN_PLAYBOOK.md`](playbooks/GAME_DESIGN_PLAYBOOK.md) | Turn phases, LIFE vs god impact, tuning, UX vs engine boundaries |
 
 Source license: MIT ([`LICENSE`](LICENSE)).

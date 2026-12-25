@@ -72,6 +72,7 @@ Playbooks:
 - [`TESTING_PLAYBOOK.md`](playbooks/TESTING_PLAYBOOK.md): checks before a PR or release
 - [`E2E_PLAYBOOK.md`](playbooks/E2E_PLAYBOOK.md): Vitest regression gate for VS CPU and saves (`npm run test:e2e`)
 - [`SHIPPING_PLAYBOOK.md`](playbooks/SHIPPING_PLAYBOOK.md): version, deploy, live-build confirmation
+- [`GAME_DESIGN_PLAYBOOK.md`](playbooks/GAME_DESIGN_PLAYBOOK.md): rules, scoring, gods, and where to change design
 - [`COPYRIGHT_PLAYBOOK.md`](playbooks/COPYRIGHT_PLAYBOOK.md): music rights, Cosmic Swimmer, and CC BY credits
 
 Match storage lives in [`persist/`](persist/) behind a `MatchRepository` interface. Oracle contests are written through that adapter so they can be resumed later.
