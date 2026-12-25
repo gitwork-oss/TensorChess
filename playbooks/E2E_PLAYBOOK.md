@@ -34,6 +34,7 @@ CI on `main` runs `npm test` only. `test:e2e` is a focused subset you can run lo
 | --- | --- | --- |
 | VS CPU regression | [`src/e2e/__tests__/vsCpuRegression.e2e.test.ts`](../src/e2e/__tests__/vsCpuRegression.e2e.test.ts) | All four difficulties (human as Hades); Olympian turn then CPU with presentation idle; Hard+ wall-clock search; runner halt and restart; policy fallback; resume saved CPU; damaged save purge and resume rejection |
 | LAN peer chat | [`src/e2e/__tests__/peerChatLan.e2e.test.ts`](../src/e2e/__tests__/peerChatLan.e2e.test.ts) | Fake WebRTC LAN negotiation plus Pages-style data-channel chat path |
+| LAN relay chat | [`src/e2e/__tests__/peerChatLanRelay.e2e.test.ts`](../src/e2e/__tests__/peerChatLanRelay.e2e.test.ts) | `LanMatchSession` plus `LanRelay` wiring; guest sends after hello race |
 
 Shared helpers live in [`src/e2e/cpuHarness.ts`](../src/e2e/cpuHarness.ts). They mirror host behavior: `LocalMatchSession`, `SimulationRunner`, `PlayPresenter` busy gating, and `cpuPolicyForDifficulty`.
 

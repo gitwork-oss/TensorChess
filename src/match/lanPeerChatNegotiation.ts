@@ -139,6 +139,11 @@ export function startLanPeerChatNegotiation(options: NegotiationOptions): () => 
     options.signaling.send(encodePeerSignal({ v: 1, kind: "sdp", type: "offer", sdp: local.sdp }));
   };
 
+  if (options.role === "host") {
+    const hostChannel = peer.createDataChannel(PEER_CHAT_CHANNEL);
+    openChat(hostChannel);
+  }
+
   const handleSignal = async (payload: string): Promise<void> => {
     if (closed) {
       return;
@@ -190,11 +195,6 @@ export function startLanPeerChatNegotiation(options: NegotiationOptions): () => 
   options.signaling.onSignal((payload) => {
     void handleSignal(payload);
   });
-
-  if (options.role === "host") {
-    const hostChannel = peer.createDataChannel(PEER_CHAT_CHANNEL);
-    openChat(hostChannel);
-  }
 
   if (options.role === "guest") {
     options.signaling.send(encodePeerSignal({ v: 1, kind: "hello" }));

@@ -2,6 +2,15 @@
 
 Versions use `0.MINOR.name`. The name marks the release theme.
 
+## 0.33.channel — 2026-12-25
+
+Hades could still not send LAN chat when a buffered guest `hello` made the host call `createOffer` before `createDataChannel`, so the SDP omitted the chat channel.
+
+### Opponent chat
+
+- Host creates the chat data channel before subscribing to signaling (including flushed hellos)
+- Regression tests for buffered-hello negotiation and full `LanMatchSession` relay wiring
+
 ## 0.32.guest — 2026-12-25
 
 Hades could not send LAN chat because WebRTC offers often arrived before the guest subscribed to `peerSignal`.

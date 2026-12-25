@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { FakePeer } from "./lanFakes.ts";
+import { encodePeerSignal } from "../peerSignalCodec.ts";
 import { PeerChatSession } from "../peerChat.ts";
 import { PeerSignalingBridge } from "../peerSignaling.ts";
 
@@ -19,6 +20,43 @@ function pairSignaling(): [PeerSignalingBridge, PeerSignalingBridge] {
 }
 
 describe("peer chat LAN integration", () => {
+  it("includes the chat channel when the guest hello was buffered before host negotiation", async () => {
+    const { hostFactory, guestFactory } = FakePeer.pair();
+    const [hostSignal, guestSignal] = pairSignaling();
+    const hello = encodePeerSignal({ v: 1, kind: "hello" });
+    hostSignal.deliver({ type: "peerSignal", payload: hello });
+
+    const guestLines: string[] = [];
+    const hostSession = PeerChatSession.startLan({
+      role: "host",
+      signaling: hostSignal,
+      createPeer: hostFactory,
+      handlers: { onStatus: () => {}, onMessage: () => {} },
+    });
+    PeerChatSession.startLan({
+      role: "guest",
+      signaling: guestSignal,
+      createPeer: guestFactory,
+      handlers: {
+        onStatus: () => {},
+        onMessage: (frame) => {
+          guestLines.push(frame.text);
+        },
+      },
+    });
+
+    for (let attempt = 0; attempt < 30 && guestLines.length === 0; attempt += 1) {
+      await Promise.resolve();
+      try {
+        hostSession.send("Buffered hello path");
+      } catch {
+        // Channel may still be opening.
+      }
+    }
+    expect(guestLines).toContain("Buffered hello path");
+    hostSession.close();
+  });
+
   it("negotiates a dedicated chat peer link and delivers frames both ways", async () => {
     const { hostFactory, guestFactory } = FakePeer.pair();
     const [hostSignal, guestSignal] = pairSignaling();
