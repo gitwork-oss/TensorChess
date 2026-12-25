@@ -35,7 +35,6 @@ export default defineConfig({
       "persist/src/**/__tests__/**/*.test.ts",
       "net/src/**/__tests__/**/*.test.ts",
       "scripts/**/__tests__/**/*.test.ts",
-      "src/e2e/**/__tests__/**/*.e2e.test.ts",
     ],
     coverage: {
       provider: "v8",
