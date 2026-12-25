@@ -1327,7 +1327,9 @@ function renderHud(): void {
   hint.textContent = playHint(compact, isSimulation(), coarsePointer());
   const overlayOpen = lobbyOverlayOpen(snapshot.view, sanctuaryOpen);
   lobby.classList.toggle("hidden", !overlayOpen);
-  app.classList.toggle("is-lobby", snapshot.view === "lobby" || snapshot.view === "waiting");
+  const onLobbyScreen = snapshot.view === "lobby" || snapshot.view === "waiting";
+  app.classList.toggle("is-lobby", onLobbyScreen);
+  app.classList.toggle("is-sanctuary-open", onLobbyScreen && sanctuaryOpen);
   sanctuaryReturn.hidden = !sanctuaryReturnVisible(snapshot.view, sanctuaryOpen);
   app.classList.toggle("is-play", snapshot.view === "play");
   app.classList.toggle("is-match-ended", isMatchEndedPlay(snapshot.view, game?.phase));

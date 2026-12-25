@@ -144,8 +144,9 @@ body,
   filter: none;
 }
 
-/* Keep launch credit in the lobby; hide the bright badge while a contest is open. */
-#app:not(.is-lobby) .site-product-hunt {
+/* Outside the sanctuary on the lobby screen only; hidden during play and inside the overlay. */
+#app:not(.is-lobby) .site-product-hunt,
+#app.is-sanctuary-open .site-product-hunt {
   display: none;
 }
 

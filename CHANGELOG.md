@@ -10,7 +10,7 @@ Lobby footer adds a Product Hunt badge and a privacy policy overlay, with quiete
 
 - Featured Product Hunt link for [tensorchess](https://www.producthunt.com/products/tensorchess) (post id in `src/productHunt.ts`)
 - Privacy policy dialog in seven catalogs; aligned with [`playbooks/SECURITY_PRIVACY_PLAYBOOK.md`](playbooks/SECURITY_PRIVACY_PLAYBOOK.md)
-- Badge hidden during contests, dimmed on the lobby, extra `--footer-gap` clearance
+- Badge only on the lobby board view after **Leave the sanctuary**; hidden inside the overlay and during contests, dimmed when visible, extra `--footer-gap` clearance
 
 ## 0.26.guard — 2026-12-25
 
