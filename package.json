@@ -1,7 +1,7 @@
 {
   "name": "tensorchess",
   "private": true,
-  "version": "0.38.stereo",
+  "version": "0.39.herald",
   "license": "MIT",
   "type": "module",
   "description": "3D chess on a tetrahedron, with an extractable rules engine and Omegabet ranking.",
@@ -19,7 +19,8 @@
     "test:e2e": "vitest run --config vitest.e2e.config.ts",
     "test:coverage": "vitest run --coverage",
     "test:coverage:core": "vitest run --config vitest.core.config.ts --coverage",
-    "test:coverage:engine": "vitest run --config vitest.engine.config.ts --coverage"
+    "test:coverage:engine": "vitest run --config vitest.engine.config.ts --coverage",
+    "og:render": "rsvg-convert -w 1200 -h 630 public/og.svg -o public/og.png"
   },
   "devDependencies": {
     "@types/three": "^0.188.0",

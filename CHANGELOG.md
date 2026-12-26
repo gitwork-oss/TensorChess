@@ -2,6 +2,15 @@
 
 Versions use `0.MINOR.name`. The name marks the release theme.
 
+## 0.39.herald — 2026-12-26
+
+Open Graph and Twitter cards use a new 1200×630 preview built from the Olympus palette and tetrahedron board art.
+
+### Visual assets
+
+- Add editable source [`public/og.svg`](public/og.svg) and regenerate [`public/og.png`](public/og.png) via `npm run og:render`
+- Document OG workflow in [`playbooks/CONTENT_PLAYBOOK.md`](playbooks/CONTENT_PLAYBOOK.md)
+
 ## 0.38.stereo — 2026-12-25
 
 On mobile, the lobby music dock is a single row: infinity play on the left, volume and track steps on the right, with matching side margins.

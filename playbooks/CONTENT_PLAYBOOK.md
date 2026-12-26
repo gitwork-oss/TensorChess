@@ -31,6 +31,12 @@ Favicon, Open Graph image, and board art ship with the repo. When you add large 
 - Keep paths under `public/` or documented asset folders
 - Avoid unrelated stock assets without license notes in the PR
 
+Open Graph card:
+
+- Source vector: [`public/og.svg`](../public/og.svg) (Olympus palette from [`src/theme.ts`](../src/theme.ts), tetrahedron faces, seal echo)
+- Shipped PNG: [`public/og.png`](../public/og.png) at 1200×630 for `index.html` `og:image` / Twitter cards
+- Regenerate after editing the SVG: `rsvg-convert -w 1200 -h 630 public/og.svg -o public/og.png` (requires `librsvg`, e.g. `brew install librsvg`)
+
 ## User-generated data
 
 Saved contests live in browser storage through [`persist/`](../persist/). No server stores match data in the default GitHub Pages deployment.
