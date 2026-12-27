@@ -119,5 +119,5 @@ When you add a rule, add a test that would fail if the rule regressed. Avoid tes
 
 - Overview and combinatorics: [`README.md`](../README.md)
 - Contributor architecture: [`CONTRIBUTING.md`](../CONTRIBUTING.md), [`AGENTS.md`](../AGENTS.md)
-- Player-facing how-to: in-app **How it works** (keep consistent with this playbook)
+- Player-facing how-to: in-app **How it works** and **Learn to play** guided tutorial (keep consistent with this playbook)
 - Shipping rule changes: [`SHIPPING_PLAYBOOK.md`](SHIPPING_PLAYBOOK.md), [`TESTING_PLAYBOOK.md`](TESTING_PLAYBOOK.md)

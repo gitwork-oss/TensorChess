@@ -751,6 +751,90 @@ body,
   display: none;
 }
 
+.tutorial-coach {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--footer-h) + var(--footer-gap) + 8px);
+  z-index: 9;
+  display: flex;
+  justify-content: center;
+  padding: 0 12px;
+  pointer-events: none;
+}
+
+.tutorial-coach[hidden] {
+  display: none;
+}
+
+.tutorial-coach-card {
+  pointer-events: auto;
+  max-width: 28rem;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(11, 16, 32, 0.92);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.35);
+}
+
+.tutorial-progress {
+  margin: 0 0 4px;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tutorial-title {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+}
+
+.tutorial-body {
+  margin: 0 0 10px;
+  color: var(--text);
+  line-height: 1.45;
+}
+
+.tutorial-coach-commands {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.tutorial-coach-commands[hidden] {
+  display: none;
+}
+
+.tutorial-coach-commands button {
+  min-height: 44px;
+  flex: 1 1 8rem;
+  padding: 8px 12px;
+}
+
+.tutorial-coach-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tutorial-coach-actions button {
+  min-height: 44px;
+  padding: 8px 12px;
+}
+
+.tutorial-exit {
+  margin-left: auto;
+  background: transparent;
+  border-color: var(--line);
+}
+
+#app.is-tutorial .hint {
+  opacity: 0.35;
+}
+
 .how-overlay {
   position: absolute;
   inset: 0;
@@ -1025,7 +1109,7 @@ body,
 }
 
 #oracle-actions {
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1fr 1fr;
 }
 
 .lobby-actions button {

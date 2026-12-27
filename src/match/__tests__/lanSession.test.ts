@@ -216,6 +216,8 @@ describe("turn copy", () => {
       canControlSeat({
         view: "play",
         simulation: false,
+        tutorial: false,
+        tutorialBoardOpen: true,
         lanSeat: "black",
         current: "white",
       }),

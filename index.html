@@ -181,6 +181,7 @@
             <li><span class="god-dot zeus"></span>Zeus</li>
           </ul>
           <div class="lobby-actions" id="oracle-actions">
+            <button id="start-tutorial" type="button">Learn to play</button>
             <button id="start-sim" type="button" aria-expanded="false" aria-controls="oracle-picker">Consult the oracle</button>
             <button id="start-cpu" type="button" aria-expanded="false" aria-controls="cpu-picker">VS CPU</button>
           </div>
@@ -318,6 +319,19 @@
           </p>
         </div>
       </section>
+      <aside id="tutorial-coach" class="tutorial-coach" hidden>
+        <div class="tutorial-coach-card">
+          <p id="tutorial-progress" class="tutorial-progress"></p>
+          <h2 id="tutorial-title" class="tutorial-title"></h2>
+          <p id="tutorial-body" class="tutorial-body"></p>
+          <div id="tutorial-coach-commands" class="tutorial-coach-commands" hidden></div>
+          <div class="tutorial-coach-actions">
+            <button id="tutorial-continue" type="button"></button>
+            <button id="tutorial-play-cpu" type="button"></button>
+            <button id="tutorial-exit" type="button" class="tutorial-exit"></button>
+          </div>
+        </div>
+      </aside>
       <section id="how-it-works" class="how-overlay" hidden>
         <div class="how-card" role="dialog" aria-modal="true" aria-labelledby="how-title" tabindex="-1">
           <button id="how-close" class="how-close" type="button" aria-label="Close" title="Close">
@@ -350,7 +364,18 @@
           <p id="how-turn-buy">Temple tribute: buy the cell you landed on, or skip.</p>
           <p id="how-turn-twist">Atlas turn: rotate a vertex, or hold the world.</p>
           <p class="how-section" id="how-win-title">DIVINE FAVOR</p>
-          <p id="how-win-body">The HUD favor bars are the LIFE score. After the turn limit, the higher score takes the laurels.</p>
+          <p id="how-win-body">The HUD favor bars track LIFE score through the contest.</p>
+          <p class="how-section" id="how-economy-title">TEMPLE ECONOMY</p>
+          <p id="how-economy-body">Each seat turn opens with payday from owned cells.</p>
+          <p class="how-section" id="how-life-title">HOW FAVOR MOVES</p>
+          <p id="how-life-body">LIFE adds face coherence, then subtracts conflict.</p>
+          <p class="how-section" id="how-olympus-title">OLYMPUS EPILOGUE</p>
+          <p id="how-olympus-body">A second banner names the god with the greatest face-local impact.</p>
+          <p class="how-section" id="how-gods-title">THE FOUR PATRONS</p>
+          <p id="how-ares-line">Ares</p>
+          <p id="how-aphrodite-line">Aphrodite</p>
+          <p id="how-athena-line">Athena</p>
+          <p id="how-zeus-line">Zeus</p>
           <p class="how-section" id="how-modes-title">WAYS IN</p>
           <p id="how-oracle-body">Consult the oracle to watch Oracle against Shade. Pick a god if you want the oracle to seek that face.</p>
           <p id="how-cpu-body">VS CPU lets you play Olympian or Hades against the computer.</p>

@@ -58,10 +58,20 @@ export class ContestSession {
     await this.local.startSimulation(preferredFace);
   }
 
+  async startTutorial(): Promise<void> {
+    await this.leaveLanIfNeeded();
+    this.mode = "local";
+    await this.local.startTutorial();
+  }
+
   async startCpu(humanSeat: PlayerId, difficulty: CpuDifficulty): Promise<void> {
     await this.leaveLanIfNeeded();
     this.mode = "local";
     await this.local.startCpu(humanSeat, difficulty);
+  }
+
+  applyTutorialEpilogue(state: Parameters<LocalMatchSession["applyTutorialEpilogue"]>[0], history: Parameters<LocalMatchSession["applyTutorialEpilogue"]>[1]): void {
+    this.local.applyTutorialEpilogue(state, history);
   }
 
   async resume(id: string): Promise<void> {
@@ -99,7 +109,7 @@ export class ContestSession {
       return;
     }
     const match = this.local.snapshot().match;
-    if (match?.mode === "cpu") {
+    if (match?.mode === "cpu" || match?.mode === "tutorial") {
       if (match.humanSeat !== "white" && match.humanSeat !== "black") {
         throw new Error("VS CPU match is missing the human seat");
       }

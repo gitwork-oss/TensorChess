@@ -85,6 +85,19 @@ describe("LocalMatchSession", () => {
     await expect(session.resume("old-local")).rejects.toThrow(/not found/);
   });
 
+  it("starts a tutorial without saving it to the lobby list", async () => {
+    const repo = new MemoryMatchRepository<LocalMatch>();
+    const session = new LocalMatchSession(repo);
+    await session.startTutorial();
+    expect(session.snapshot().match?.mode).toBe("tutorial");
+    expect(session.snapshot().match?.humanSeat).toBe("white");
+    await session.refreshLobby();
+    expect(session.snapshot().saved.some((entry) => entry.mode === "tutorial")).toBe(false);
+    await session.leaveToLobby();
+    const listed = await repo.list();
+    expect(listed.some((entry) => (entry as LocalMatch).mode === "tutorial")).toBe(false);
+  });
+
   it("starts a VS CPU contest for either human seat", async () => {
     const repo = new MemoryMatchRepository<LocalMatch>();
     const white = new LocalMatchSession(repo);

@@ -27,6 +27,7 @@ export const COPY = {
   lobby: {
     title: "TensorChess",
     simulate: "Consult the oracle",
+    learnToPlay: "Learn to play",
     vsCpu: "VS CPU",
     cpuDifficultyTitle: "How strong is the CPU?",
     cpuEasy: "Easy",

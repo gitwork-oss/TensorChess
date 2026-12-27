@@ -2,6 +2,25 @@
 
 Versions use `0.MINOR.name`. The name marks the release theme.
 
+## 0.40.guide — 2026-12-27
+
+Guided onboarding for new champions, clearer scoring copy, and a README note on playing without a copilot.
+
+### Learn to play
+
+- Lobby **Learn to play** runs a coached tutorial: first ivory move, temple tribute and Atlas buttons in the coach card, one scripted Hades turn, and an epilogue for LIFE favor versus god impact
+- Tutorial mode does not write to saved contests; exit returns to the sanctuary
+
+### How it works
+
+- Dialog adds temple economy, how favor moves, the Olympus epilogue, and one line per patron god
+- English tutorial and expanded `how.*` strings ship in all seven catalogs (`learnToPlay` is localized; tutorial steps use English until translated)
+
+### Docs
+
+- [`README.md`](README.md): **Why TensorChess** (deliberate thinking, four gods, two victories)
+- [`playbooks/TESTING_PLAYBOOK.md`](playbooks/TESTING_PLAYBOOK.md) and [`playbooks/GAME_DESIGN_PLAYBOOK.md`](playbooks/GAME_DESIGN_PLAYBOOK.md) cover the tutorial path
+
 ## 0.39.herald — 2026-12-26
 
 Open Graph and Twitter cards use a new 1200×630 preview built from the Olympus palette and tetrahedron board art.

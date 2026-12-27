@@ -22,6 +22,7 @@ import {
   legalCommands,
   legalMovesFor,
   pieceAt,
+  sameCell,
   rankGame,
   type CellId,
   type Command,
@@ -127,6 +128,16 @@ import {
   setHowItWorksOpen,
   type HowItWorksNodes,
 } from "./howItWorks.ts";
+import { TutorialController } from "./tutorial/controller.ts";
+import {
+  isTutorialBuyCommand,
+  isTutorialTwistCommand,
+} from "./tutorial/opening.ts";
+import {
+  paintTutorialCoach,
+  setTutorialCoachVisible,
+  type TutorialCoachNodes,
+} from "./tutorial/tutorialCoach.ts";
 import { paintGitworkCopyright } from "./footer.ts";
 import { paintProductHuntBadge } from "./productHuntBadge.ts";
 import {
@@ -169,6 +180,7 @@ const lobbyEl = document.querySelector<HTMLElement>("#lobby");
 const leaveSanctuaryEl = document.querySelector<HTMLButtonElement>("#leave-sanctuary");
 const leaveSanctuaryLabelEl = document.querySelector<HTMLElement>("#leave-sanctuary-label");
 const sanctuaryReturnEl = document.querySelector<HTMLButtonElement>("#sanctuary-return");
+const startTutorialEl = document.querySelector<HTMLButtonElement>("#start-tutorial");
 const startSimEl = document.querySelector<HTMLButtonElement>("#start-sim");
 const startCpuEl = document.querySelector<HTMLButtonElement>("#start-cpu");
 const hostLanEl = document.querySelector<HTMLButtonElement>("#host-lan");
@@ -254,7 +266,26 @@ const howTurnBuyEl = document.querySelector<HTMLElement>("#how-turn-buy");
 const howTurnTwistEl = document.querySelector<HTMLElement>("#how-turn-twist");
 const howWinTitleEl = document.querySelector<HTMLElement>("#how-win-title");
 const howWinBodyEl = document.querySelector<HTMLElement>("#how-win-body");
+const howEconomyTitleEl = document.querySelector<HTMLElement>("#how-economy-title");
+const howEconomyBodyEl = document.querySelector<HTMLElement>("#how-economy-body");
+const howLifeTitleEl = document.querySelector<HTMLElement>("#how-life-title");
+const howLifeBodyEl = document.querySelector<HTMLElement>("#how-life-body");
+const howOlympusTitleEl = document.querySelector<HTMLElement>("#how-olympus-title");
+const howOlympusBodyEl = document.querySelector<HTMLElement>("#how-olympus-body");
+const howGodsTitleEl = document.querySelector<HTMLElement>("#how-gods-title");
+const howAresLineEl = document.querySelector<HTMLElement>("#how-ares-line");
+const howAphroditeLineEl = document.querySelector<HTMLElement>("#how-aphrodite-line");
+const howAthenaLineEl = document.querySelector<HTMLElement>("#how-athena-line");
+const howZeusLineEl = document.querySelector<HTMLElement>("#how-zeus-line");
 const howModesTitleEl = document.querySelector<HTMLElement>("#how-modes-title");
+const tutorialCoachRootEl = document.querySelector<HTMLElement>("#tutorial-coach");
+const tutorialProgressEl = document.querySelector<HTMLElement>("#tutorial-progress");
+const tutorialTitleEl = document.querySelector<HTMLElement>("#tutorial-title");
+const tutorialBodyEl = document.querySelector<HTMLElement>("#tutorial-body");
+const tutorialContinueEl = document.querySelector<HTMLButtonElement>("#tutorial-continue");
+const tutorialPlayCpuEl = document.querySelector<HTMLButtonElement>("#tutorial-play-cpu");
+const tutorialExitEl = document.querySelector<HTMLButtonElement>("#tutorial-exit");
+const tutorialCoachCommandsEl = document.querySelector<HTMLDivElement>("#tutorial-coach-commands");
 const howOracleBodyEl = document.querySelector<HTMLElement>("#how-oracle-body");
 const howCpuBodyEl = document.querySelector<HTMLElement>("#how-cpu-body");
 const howLanBodyEl = document.querySelector<HTMLElement>("#how-lan-body");
@@ -335,6 +366,7 @@ if (
   !leaveSanctuaryEl ||
   !leaveSanctuaryLabelEl ||
   !sanctuaryReturnEl ||
+  !startTutorialEl ||
   !startSimEl ||
   !startCpuEl ||
   !hostLanEl ||
@@ -420,7 +452,26 @@ if (
   !howTurnTwistEl ||
   !howWinTitleEl ||
   !howWinBodyEl ||
+  !howEconomyTitleEl ||
+  !howEconomyBodyEl ||
+  !howLifeTitleEl ||
+  !howLifeBodyEl ||
+  !howOlympusTitleEl ||
+  !howOlympusBodyEl ||
+  !howGodsTitleEl ||
+  !howAresLineEl ||
+  !howAphroditeLineEl ||
+  !howAthenaLineEl ||
+  !howZeusLineEl ||
   !howModesTitleEl ||
+  !tutorialCoachRootEl ||
+  !tutorialProgressEl ||
+  !tutorialTitleEl ||
+  !tutorialBodyEl ||
+  !tutorialContinueEl ||
+  !tutorialPlayCpuEl ||
+  !tutorialExitEl ||
+  !tutorialCoachCommandsEl ||
   !howOracleBodyEl ||
   !howCpuBodyEl ||
   !howLanBodyEl ||
@@ -503,6 +554,7 @@ const lobby = lobbyEl;
 const leaveSanctuary = leaveSanctuaryEl;
 const leaveSanctuaryLabel = leaveSanctuaryLabelEl;
 const sanctuaryReturn = sanctuaryReturnEl;
+const startTutorial = startTutorialEl;
 const startSim = startSimEl;
 const startCpu = startCpuEl;
 const hostLan = hostLanEl;
@@ -593,11 +645,32 @@ const howNodes: HowItWorksNodes = {
   turnTwist: howTurnTwistEl,
   winTitle: howWinTitleEl,
   winBody: howWinBodyEl,
+  economyTitle: howEconomyTitleEl,
+  economyBody: howEconomyBodyEl,
+  lifeTitle: howLifeTitleEl,
+  lifeBody: howLifeBodyEl,
+  olympusTitle: howOlympusTitleEl,
+  olympusBody: howOlympusBodyEl,
+  godsTitle: howGodsTitleEl,
+  aresLine: howAresLineEl,
+  aphroditeLine: howAphroditeLineEl,
+  athenaLine: howAthenaLineEl,
+  zeusLine: howZeusLineEl,
   modesTitle: howModesTitleEl,
   oracleBody: howOracleBodyEl,
   cpuBody: howCpuBodyEl,
   lanBody: howLanBodyEl,
 };
+const tutorialCoachNodes: TutorialCoachNodes = {
+  root: tutorialCoachRootEl,
+  progress: tutorialProgressEl,
+  title: tutorialTitleEl,
+  body: tutorialBodyEl,
+  continueButton: tutorialContinueEl,
+  exitButton: tutorialExitEl,
+  playCpuButton: tutorialPlayCpuEl,
+};
+const tutorialCoachCommands = tutorialCoachCommandsEl;
 const privacyRoot = privacyRootEl;
 const privacyClose = privacyCloseEl;
 const privacyCard = privacyCardEl;
@@ -850,14 +923,30 @@ let followDuration = 0;
 
 const GOD_DOT_CLASS = ["ares", "aphrodite", "athena", "zeus"] as const;
 const ORACLE_RECAST_WAIT_MS = 4200;
+const TUTORIAL_OFFERED_STORAGE_KEY = "tensorchess-tutorial-offered";
+
+let tutorialController: TutorialController | null = null;
+let tutorialOpponentRunning = false;
 
 function isSimulation(): boolean {
   return snapshot.match?.mode === "simulation";
 }
 
+function isTutorial(): boolean {
+  return snapshot.match?.mode === "tutorial";
+}
+
+function tutorialBoardOpen(): boolean {
+  return tutorialController?.allowsBoardInput() ?? false;
+}
+
+function tutorialAllowsHudCommands(): boolean {
+  return tutorialController?.allowsHudCommands() ?? false;
+}
+
 function cpuHumanSeat(): PlayerId | null {
   const match = snapshot.match;
-  if (!match || match.mode !== "cpu") {
+  if (!match || (match.mode !== "cpu" && match.mode !== "tutorial")) {
     return null;
   }
   if (match.humanSeat !== "white" && match.humanSeat !== "black") {
@@ -888,9 +977,32 @@ function canAct(): boolean {
   if (snapshot.match?.mode === "cpu" && playPresenter.busy) {
     return false;
   }
+  if (isTutorial() && tutorialOpponentRunning) {
+    return false;
+  }
   return canControlSeat({
     view: snapshot.view,
     simulation: isSimulation(),
+    tutorial: isTutorial(),
+    tutorialBoardOpen: tutorialBoardOpen() || tutorialAllowsHudCommands(),
+    lanSeat: snapshot.lan?.seat ?? null,
+    humanSeat: cpuHumanSeat(),
+    current: snapshot.match?.state.current ?? null,
+  });
+}
+
+function canPickBoard(): boolean {
+  if (snapshot.match?.mode === "cpu" && playPresenter.busy) {
+    return false;
+  }
+  if (isTutorial() && tutorialOpponentRunning) {
+    return false;
+  }
+  return canControlSeat({
+    view: snapshot.view,
+    simulation: isSimulation(),
+    tutorial: isTutorial(),
+    tutorialBoardOpen: tutorialBoardOpen(),
     lanSeat: snapshot.lan?.seat ?? null,
     humanSeat: cpuHumanSeat(),
     current: snapshot.match?.state.current ?? null,
@@ -921,6 +1033,9 @@ function beginCameraFollow(face: number | null, duration: number, reduced: boole
 }
 
 function syncCpuPresentation(): void {
+  if (isTutorial()) {
+    return;
+  }
   const match = snapshot.match;
   if (!match || match.mode !== "cpu" || snapshot.view !== "play") {
     resetCpuPresentation();
@@ -1061,14 +1176,182 @@ function currentGame(): GameState | null {
 
 function currentLegalTargets(): CellId[] {
   const game = currentGame();
-  if (!game || !selected || game.phase !== "chess" || !canAct()) {
-    return [];
+  if (!game || game.phase !== "chess" || !canPickBoard()) {
+    return tutorialForcedHighlights();
+  }
+  if (!selected) {
+    return tutorialForcedHighlights();
   }
   const piece = pieceAt(game, selected);
   if (!piece || piece.owner !== game.current) {
+    return tutorialForcedHighlights();
+  }
+  const forced = tutorialForcedHighlights();
+  const step = tutorialController?.currentStep();
+  if (step?.kind === "move" && sameCell(selected, step.from)) {
+    return [step.to];
+  }
+  const legal = legalMovesFor(game, piece);
+  if (forced.length > 0) {
+    return forced.filter((target) => legal.some((cell) => cellKey(cell) === cellKey(target)));
+  }
+  return legal;
+}
+
+function tutorialForcedHighlights(): CellId[] {
+  if (!isTutorial() || !tutorialController || !tutorialController.allowsBoardInput()) {
     return [];
   }
-  return legalMovesFor(game, piece);
+  return tutorialController.highlightCells(tutorialController.currentStep());
+}
+
+function resetTutorial(): void {
+  tutorialController = null;
+  tutorialOpponentRunning = false;
+  setTutorialCoachVisible(tutorialCoachNodes.root, false);
+  app.classList.remove("is-tutorial");
+}
+
+function maybeOfferTutorial(): void {
+  try {
+    if (localStorage.getItem(TUTORIAL_OFFERED_STORAGE_KEY)) {
+      return;
+    }
+    localStorage.setItem(TUTORIAL_OFFERED_STORAGE_KEY, "1");
+    showOmen(t("tutorial.offered"), 6400);
+  } catch {
+    // storage blocked
+  }
+}
+
+async function runTutorialOpponentBeat(): Promise<void> {
+  const game = currentGame();
+  if (!tutorialController || !session || !game || tutorialOpponentRunning) {
+    return;
+  }
+  tutorialOpponentRunning = true;
+  tutorialController.beginOpponentIfNeeded(game);
+  try {
+    for (;;) {
+      const command = tutorialController.popOpponentCommand();
+      if (!command) {
+        break;
+      }
+      await session.dispatch(command);
+      paint();
+      await new Promise((resolve) => window.setTimeout(resolve, 420));
+    }
+  } finally {
+    tutorialOpponentRunning = false;
+    paint();
+  }
+}
+
+function ensureTutorialBoardSelection(): void {
+  if (!isTutorial() || !tutorialController) {
+    return;
+  }
+  const game = currentGame();
+  const step = tutorialController.currentStep();
+  if (!game || step.kind !== "move") {
+    return;
+  }
+  const mover = pieceAt(game, step.from);
+  if (!mover || mover.owner !== game.current) {
+    return;
+  }
+  if (!selected || !sameCell(selected, step.from)) {
+    selected = step.from;
+  }
+}
+
+function tutorialCommandLabel(command: Command): string {
+  if (command.type === "BuyCell") {
+    return t("copy.actions.buy");
+  }
+  if (command.type === "SkipBuy") {
+    return t("copy.actions.skipBuy");
+  }
+  if (command.type === "SkipTwist") {
+    return t("copy.actions.skipTwist");
+  }
+  if (command.type === "SkipChess") {
+    return t("copy.actions.skipChess");
+  }
+  if (command.type === "TwistVertex") {
+    return `${t("copy.actions.twist")} ${command.vertex}${command.direction === 1 ? "+" : "-"}`;
+  }
+  throw new Error(`unsupported tutorial command: ${command.type}`);
+}
+
+function renderTutorialCoachCommands(game: GameState): void {
+  tutorialCoachCommands.replaceChildren();
+  if (!isTutorial() || !tutorialController || !canAct()) {
+    tutorialCoachCommands.hidden = true;
+    return;
+  }
+  const step = tutorialController.currentStep();
+  const commands = legalCommands(game).filter((command) => {
+    if (command.type === "MovePiece") {
+      return false;
+    }
+    if (step.kind === "buyOrSkip") {
+      return isTutorialBuyCommand(command);
+    }
+    if (step.kind === "twistOrSkip") {
+      return isTutorialTwistCommand(command);
+    }
+    return false;
+  });
+  if (commands.length === 0) {
+    tutorialCoachCommands.hidden = true;
+    return;
+  }
+  tutorialCoachCommands.hidden = false;
+  for (const command of commands) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = tutorialCommandLabel(command);
+    button.addEventListener("click", () => {
+      void dispatch(command);
+    });
+    tutorialCoachCommands.append(button);
+  }
+}
+
+function syncTutorialCoach(): void {
+  if (!isTutorial() || !tutorialController) {
+    resetTutorial();
+    tutorialCoachCommands.hidden = true;
+    return;
+  }
+  const game = currentGame();
+  if (game) {
+    tutorialController.reconcilePhase(game);
+  }
+  if (tutorialAllowsHudCommands()) {
+    hudOpen = true;
+  }
+  setTutorialCoachVisible(tutorialCoachNodes.root, true);
+  app.classList.add("is-tutorial");
+  paintTutorialCoach(tutorialCoachNodes, tutorialController, (key, values) => t(key, values));
+  if (game) {
+    renderTutorialCoachCommands(game);
+  }
+  if (tutorialController.needsEpilogueState()) {
+    const vignette = tutorialController.epilogueSnapshot();
+    session?.applyTutorialEpilogue(vignette.state, vignette.history);
+    tutorialController.markEpilogueShown();
+    lastEndedMatchId = null;
+  }
+  const step = tutorialController.currentStep();
+  if (
+    step.kind === "runOpponent" &&
+    !tutorialOpponentRunning &&
+    !tutorialController.opponentCommandsPending()
+  ) {
+    void runTutorialOpponentBeat();
+  }
 }
 
 function seatName(game: GameState): string {
@@ -1102,6 +1385,7 @@ function paintStaticCopy(previousLocale: AppLocale = currentLocale()): void {
   lobbyEyebrow.textContent = t("lobby.eyebrow");
   lobbyBlurb.textContent = t("lobby.blurb");
   lobbySaved.textContent = t("lobby.saved");
+  startTutorial.textContent = t("copy.lobby.learnToPlay");
   startSim.textContent = t("copy.lobby.simulate");
   startCpu.textContent = t("copy.lobby.vsCpu");
   cpuDifficultyTitle.textContent = t("copy.lobby.cpuDifficultyTitle");
@@ -1509,6 +1793,7 @@ function renderHud(): void {
   const waitingLan = snapshot.view === "waiting";
   lanPanel.hidden = waitingLan;
   lanWaiting.hidden = !waitingLan;
+  startTutorial.hidden = waitingLan;
   startSim.hidden = waitingLan;
   startCpu.hidden = waitingLan;
   syncLobbyChoiceButton(startSim, !oraclePicker.hidden);
@@ -1661,6 +1946,7 @@ function renderHud(): void {
 
 function paint(): void {
   syncCpuPresentation();
+  ensureTutorialBoardSelection();
   const game = currentGame();
   if (game) {
     setBoardHighlights(cells, selected, currentLegalTargets());
@@ -1676,6 +1962,7 @@ function paint(): void {
     }
   }
   renderHud();
+  syncTutorialCoach();
   maybePlayGodMove();
   syncHudDock();
 }
@@ -1684,9 +1971,20 @@ async function dispatch(command: Command): Promise<void> {
   if (!session) {
     return;
   }
+  if (isTutorial() && tutorialController) {
+    const outcome = tutorialController.tryCommand(command);
+    if (outcome === "reject") {
+      showOmen(t("tutorial.reject"), 2800);
+      return;
+    }
+    if (outcome === "ignore") {
+      return;
+    }
+  }
   try {
     await session.dispatch(command);
     selected = null;
+    syncTutorialCoach();
   } catch (error) {
     const message = error instanceof Error ? error.message : COPY.lobby.lanNeedsRelay;
     showOmen(displayNotice(message), 3200);
@@ -1715,7 +2013,7 @@ function resize(): void {
 
 function pickCell(event: PointerEvent): void {
   const game = currentGame();
-  if (!game || !canAct()) {
+  if (!game || !canPickBoard()) {
     return;
   }
 
@@ -1737,10 +2035,32 @@ function pickCell(event: PointerEvent): void {
     return;
   }
 
+  if (isTutorial() && tutorialController) {
+    const step = tutorialController.currentStep();
+    if (step.kind === "move" && sameCell(cell, step.to)) {
+      void dispatch({ type: "MovePiece", from: step.from, to: step.to });
+      return;
+    }
+  }
+
   if (game.phase === "chess" && selected) {
     const legal = currentLegalTargets();
     if (legal.some((candidate) => cellKey(candidate) === cellKey(cell))) {
       void dispatch({ type: "MovePiece", from: selected, to: cell });
+      return;
+    }
+  }
+
+  if (isTutorial() && tutorialController) {
+    const pick = tutorialController.trySelectCell(cell);
+    if (pick === "reject") {
+      showOmen(t("tutorial.rejectCell"), 2800);
+      return;
+    }
+    if (pick === "accept") {
+      selected = cell;
+      syncTutorialCoach();
+      paint();
       return;
     }
   }
@@ -2308,10 +2628,42 @@ simToggle.addEventListener("click", () => {
   }
   paint();
 });
+startTutorial.addEventListener("click", () => {
+  lanSetupIntent = "idle";
+  oraclePicker.hidden = true;
+  cpuPicker.hidden = true;
+  resetTutorial();
+  tutorialController = TutorialController.fromOpening();
+  void session?.startTutorial();
+});
+tutorialContinueEl.addEventListener("click", () => {
+  if (!tutorialController) {
+    return;
+  }
+  if (tutorialController.currentStep().kind === "finish") {
+    resetTutorial();
+    void session?.leaveToLobby();
+    return;
+  }
+  tutorialController.continueNarrate();
+  syncTutorialCoach();
+  paint();
+});
+tutorialPlayCpuEl.addEventListener("click", () => {
+  resetTutorial();
+  selectedCpuDifficulty = "easy";
+  syncCpuDifficultyButtons();
+  void session?.startCpu("white", "easy");
+});
+tutorialExitEl.addEventListener("click", () => {
+  resetTutorial();
+  void session?.leaveToLobby();
+});
 lobbyReturn.addEventListener("click", () => {
   selected = null;
   runner?.stop();
   resetCpuPresentation();
+  resetTutorial();
   simulationMatchId = null;
   resetOracleQuest();
   oraclePicker.hidden = true;
@@ -2346,6 +2698,7 @@ async function bootMatch(): Promise<void> {
     syncSimulation();
   });
   await session.refreshLobby();
+  maybeOfferTutorial();
   const hashedInvite = inviteFromLocationHash(window.location.hash);
   if (hashedInvite) {
     lanInvite.value = hashedInvite;

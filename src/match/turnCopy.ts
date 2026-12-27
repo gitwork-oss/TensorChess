@@ -24,11 +24,16 @@ export function turnStatusLine(input: {
 export function canControlSeat(input: {
   view: string;
   simulation: boolean;
+  tutorial: boolean;
+  tutorialBoardOpen: boolean;
   lanSeat: PlayerId | null;
   humanSeat?: PlayerId | null;
   current: PlayerId | null;
 }): boolean {
   if (input.view !== "play" || input.simulation || !input.current) {
+    return false;
+  }
+  if (input.tutorial && !input.tutorialBoardOpen) {
     return false;
   }
   if (input.lanSeat !== null) {

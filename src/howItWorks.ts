@@ -16,6 +16,17 @@ export type HowItWorksNodes = {
   turnTwist: HTMLElement;
   winTitle: HTMLElement;
   winBody: HTMLElement;
+  economyTitle: HTMLElement;
+  economyBody: HTMLElement;
+  lifeTitle: HTMLElement;
+  lifeBody: HTMLElement;
+  olympusTitle: HTMLElement;
+  olympusBody: HTMLElement;
+  godsTitle: HTMLElement;
+  aresLine: HTMLElement;
+  aphroditeLine: HTMLElement;
+  athenaLine: HTMLElement;
+  zeusLine: HTMLElement;
   modesTitle: HTMLElement;
   oracleBody: HTMLElement;
   cpuBody: HTMLElement;
@@ -45,6 +56,17 @@ export type HowItWorksCopy = {
   turnTwist: string;
   winTitle: string;
   winBody: string;
+  economyTitle: string;
+  economyBody: string;
+  lifeTitle: string;
+  lifeBody: string;
+  olympusTitle: string;
+  olympusBody: string;
+  godsTitle: string;
+  aresLine: string;
+  aphroditeLine: string;
+  athenaLine: string;
+  zeusLine: string;
   modesTitle: string;
   oracleBody: string;
   cpuBody: string;
@@ -108,6 +130,17 @@ export function paintHowItWorks(nodes: HowItWorksNodes, copy: HowItWorksCopy): v
   nodes.turnTwist.textContent = copy.turnTwist;
   nodes.winTitle.textContent = copy.winTitle;
   nodes.winBody.textContent = copy.winBody;
+  nodes.economyTitle.textContent = copy.economyTitle;
+  nodes.economyBody.textContent = copy.economyBody;
+  nodes.lifeTitle.textContent = copy.lifeTitle;
+  nodes.lifeBody.textContent = copy.lifeBody;
+  nodes.olympusTitle.textContent = copy.olympusTitle;
+  nodes.olympusBody.textContent = copy.olympusBody;
+  nodes.godsTitle.textContent = copy.godsTitle;
+  nodes.aresLine.textContent = copy.aresLine;
+  nodes.aphroditeLine.textContent = copy.aphroditeLine;
+  nodes.athenaLine.textContent = copy.athenaLine;
+  nodes.zeusLine.textContent = copy.zeusLine;
   nodes.modesTitle.textContent = copy.modesTitle;
   nodes.oracleBody.textContent = copy.oracleBody;
   nodes.cpuBody.textContent = copy.cpuBody;
@@ -140,6 +173,17 @@ export function howItWorksCopyFrom(
     turnTwist: read("how.turnTwist"),
     winTitle: read("how.winTitle"),
     winBody: read("how.winBody"),
+    economyTitle: read("how.economyTitle"),
+    economyBody: read("how.economyBody"),
+    lifeTitle: read("how.lifeTitle"),
+    lifeBody: read("how.lifeBody"),
+    olympusTitle: read("how.olympusTitle"),
+    olympusBody: read("how.olympusBody"),
+    godsTitle: read("how.godsTitle"),
+    aresLine: read("how.aresLine"),
+    aphroditeLine: read("how.aphroditeLine"),
+    athenaLine: read("how.athenaLine"),
+    zeusLine: read("how.zeusLine"),
     modesTitle: read("how.modesTitle"),
     oracleBody: read("how.oracleBody"),
     cpuBody: read("how.cpuBody"),

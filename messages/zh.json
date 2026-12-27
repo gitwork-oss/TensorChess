@@ -85,7 +85,8 @@
       "peerLeft": "另一位冠军已离开对局",
       "lanRelayClosed": "局域网中继已关闭",
       "sessionFailed": "对局无法开始。",
-      "saveInvalid": "这条存档已损坏。"
+      "saveInvalid": "这条存档已损坏。",
+      "learnToPlay": "新手教程"
     },
     "hud": {
       "lobby": "返回大厅",
@@ -140,10 +141,18 @@
     "simCompact": "正在观看模拟 · 拖动旋转 · 双指缩放"
   },
   "gods": {
-    "0": { "domain": "战争与冲动" },
-    "1": { "domain": "欲望与纽带" },
-    "2": { "domain": "策略与技艺" },
-    "3": { "domain": "天空与法令" }
+    "0": {
+      "domain": "战争与冲动"
+    },
+    "1": {
+      "domain": "欲望与纽带"
+    },
+    "2": {
+      "domain": "策略与技艺"
+    },
+    "3": {
+      "domain": "天空与法令"
+    }
   },
   "order": {
     "clyma": "凡人",
@@ -240,7 +249,18 @@
     "modesTitle": "进入方式",
     "oracleBody": "请教神谕，观看神谕对阵影子。若要神谕追寻某一面，先选择那位神。",
     "cpuBody": "对战电脑时，可选简单、中等、困难或困难+，再执奥林匹斯或哈迪斯与电脑对弈。",
-    "lanBody": "主办 LAN 对局即执白。加入即执黑。在此页面上，主办方需保持标签页打开并交换邀请。"
+    "lanBody": "主办 LAN 对局即执白。加入即执黑。在此页面上，主办方需保持标签页打开并交换邀请。",
+    "economyTitle": "TEMPLE ECONOMY",
+    "economyBody": "Each seat turn opens with payday from owned cells. After you land, you may owe rent. In temple tribute you can consecrate the cell or skip. Bankruptcy feeds conflict in LIFE scoring.",
+    "lifeTitle": "HOW FAVOR MOVES",
+    "lifeBody": "LIFE adds face coherence from your pieces, temples, and affect, then subtracts conflict from captures, rent paid, and jealousy spikes. After 24 turns, higher LIFE takes the laurels. A draw is possible.",
+    "olympusTitle": "OLYMPUS EPILOGUE",
+    "olympusBody": "When the mortal contest ends, a second banner names the god with the greatest face-local impact from temples, captures, and buys on that face. That story is separate from LIFE coherence.",
+    "godsTitle": "THE FOUR PATRONS",
+    "aresLine": "Ares · instinct · war and impulse on the first face.",
+    "aphroditeLine": "Aphrodite · emotion · desire and bond on the second face.",
+    "athenaLine": "Athena · logic · strategy and craft on the third face.",
+    "zeusLine": "Zeus · spirit · sky and decree on the fourth face."
   },
   "footer": {
     "copyright": "© Gitwork.dev",
@@ -278,5 +298,64 @@
     "contactBefore": "安全问题：请使用 ",
     "contactLinkLabel": "GitHub 安全公告",
     "contactMid": "。有关本政策的问题："
+  },
+  "tutorial": {
+    "progress": "Step {current} of {total}",
+    "continue": "Continue",
+    "exit": "Exit tutorial",
+    "playCpu": "Try VS CPU",
+    "returnLobby": "Return to lobby",
+    "offered": "New here? Tap Learn to play for a guided first turn.",
+    "reject": "Follow the coach step first.",
+    "rejectCell": "Tap the highlighted piece.",
+    "rejectMove": "Tap the highlighted cell to complete the move.",
+    "rotate": {
+      "title": "See the whole tetrahedron",
+      "body": "Drag to rotate. Scroll or pinch to zoom. The board is four triangle faces stitched along shared edges."
+    },
+    "select": {
+      "title": "Choose your piece",
+      "body": "Tap one of your ivory pieces. Legal moves will glow blue on the next step."
+    },
+    "move": {
+      "title": "Land on a blue cell",
+      "body": "Tap a glowing cell to move. Chess can cross from one face to another."
+    },
+    "chessDone": {
+      "title": "Contest of Ares complete",
+      "body": "You finished the chess phase. Next comes temple tribute on the cell where you landed."
+    },
+    "buy": {
+      "title": "Temple tribute",
+      "body": "Consecrate the cell to raise a temple, or skip tribute. Temples feed your LIFE score on later turns."
+    },
+    "favor": {
+      "title": "Watch divine favor",
+      "body": "Check the favor bars in the HUD. Buying and holding temples nudges your LIFE total upward."
+    },
+    "twist": {
+      "title": "Atlas turn",
+      "body": "Turn one vertex of the tetrahedron, or hold the world. Pieces and temples ride with their cells."
+    },
+    "turnDone": {
+      "title": "One full turn",
+      "body": "Chess, tribute, then Atlas. Hades will answer with a full turn while you watch."
+    },
+    "opponent": {
+      "title": "Hades plays",
+      "body": "The underworld champion moves through the same three beats."
+    },
+    "score": {
+      "title": "How scoring works",
+      "body": "LIFE favors coherence on the four faces minus conflict from fighting and rent. Play toward higher favor over 24 turns."
+    },
+    "epilogue": {
+      "title": "Two victories",
+      "body": "Higher LIFE wins the laurels. Then Olympus names the god with the strongest local story on one face. Open How it works anytime for the full rules."
+    },
+    "finish": {
+      "title": "You are ready",
+      "body": "Try a full contest against the CPU, or host a friend when you are comfortable."
+    }
   }
 }

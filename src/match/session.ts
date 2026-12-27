@@ -90,6 +90,38 @@ export class LocalMatchSession {
     await this.persist();
   }
 
+  async startTutorial(): Promise<void> {
+    const now = Date.now();
+    this.match = {
+      id: crypto.randomUUID(),
+      mode: "tutorial",
+      humanSeat: "white",
+      seats: {
+        white: COPY.players.white,
+        black: COPY.players.black,
+      },
+      state: createGame(),
+      history: [],
+      createdAt: now,
+      updatedAt: now,
+    };
+    this.view = "play";
+    this.emit();
+  }
+
+  applyTutorialEpilogue(state: LocalMatch["state"], history: LocalMatch["history"]): void {
+    if (!this.match || this.match.mode !== "tutorial") {
+      throw new Error("Tutorial epilogue requires an active tutorial");
+    }
+    this.match = {
+      ...this.match,
+      state,
+      history,
+      updatedAt: Date.now(),
+    };
+    this.emit();
+  }
+
   async startCpu(humanSeat: PlayerId, difficulty: CpuDifficulty): Promise<void> {
     const seat = assertHumanSeat(humanSeat);
     const cpuDifficulty = assertCpuDifficulty(difficulty);
@@ -151,7 +183,7 @@ export class LocalMatchSession {
   }
 
   async leaveToLobby(): Promise<void> {
-    if (this.match) {
+    if (this.match && this.match.mode !== "tutorial") {
       await this.repo.save(this.match);
     }
     this.match = null;
@@ -167,7 +199,7 @@ export class LocalMatchSession {
   }
 
   private async persist(): Promise<void> {
-    if (!this.match) {
+    if (!this.match || this.match.mode === "tutorial") {
       return;
     }
     await this.repo.save(this.match);

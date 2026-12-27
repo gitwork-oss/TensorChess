@@ -1,7 +1,7 @@
 import type { Command, GameState, PlayerId } from "../../engine/src/index.ts";
 import type { CpuDifficulty } from "../sim/cpuPolicy.ts";
 
-export type MatchMode = "simulation" | "lan" | "cpu";
+export type MatchMode = "simulation" | "lan" | "cpu" | "tutorial";
 export type SessionView = "lobby" | "play" | "waiting";
 
 export type LanPresence = {

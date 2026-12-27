@@ -2,7 +2,7 @@
 
 A 3D chess game on the four triangular planes of a tetrahedron.
 
-Version: `0.39.herald`
+Version: `0.40.guide`
 
 Changelog: [`CHANGELOG.md`](CHANGELOG.md)
 
@@ -13,6 +13,12 @@ Play: [gitwork-oss.github.io/TensorChess](https://gitwork-oss.github.io/TensorCh
 Support: [ko-fi.com/darula_hpp](https://ko-fi.com/darula_hpp) (tips via Ko-fi and PayPal)
 
 The rules engine lives in [`engine/`](engine/) and has no Three.js or DOM imports. The Vite app is only a host adapter.
+
+## Why TensorChess
+
+TensorChess is deliberate practice in spatial and strategic thinking. You read a 3D board, plan under an economy layer, and commit to moves yourself. Many of us lean on AI tools for answers; that habit can dull the everyday reasoning we still need for maps, trade-offs, and long plans. This game is something you play with your own judgment, not a copilot.
+
+The four faces map to instinct, emotion, logic, and spirit. **Ares**, **Aphrodite**, **Athena**, and **Zeus** tint those faces and decide which god had the greatest **local** impact after the contest. They do not pick your army. Olympian and Hades fight for **LIFE** favor; the epilogue crowns a patron from face-local temples, captures, and buys.
 
 ## Board
 

@@ -14,6 +14,8 @@ describe("turnCopy", () => {
       canControlSeat({
         view: "lobby",
         simulation: false,
+        tutorial: false,
+        tutorialBoardOpen: true,
         lanSeat: "white",
         current: "white",
       }),
@@ -22,6 +24,8 @@ describe("turnCopy", () => {
       canControlSeat({
         view: "play",
         simulation: true,
+        tutorial: false,
+        tutorialBoardOpen: true,
         lanSeat: null,
         current: "white",
       }),
@@ -30,6 +34,8 @@ describe("turnCopy", () => {
       canControlSeat({
         view: "play",
         simulation: false,
+        tutorial: false,
+        tutorialBoardOpen: true,
         lanSeat: null,
         current: null,
       }),
@@ -38,10 +44,26 @@ describe("turnCopy", () => {
       canControlSeat({
         view: "play",
         simulation: false,
+        tutorial: false,
+        tutorialBoardOpen: true,
         lanSeat: null,
         current: "white",
       }),
     ).toBe(true);
+  });
+
+  it("blocks tutorial input while the coach step is narrating", () => {
+    expect(
+      canControlSeat({
+        view: "play",
+        simulation: false,
+        tutorial: true,
+        tutorialBoardOpen: false,
+        lanSeat: null,
+        humanSeat: "white",
+        current: "white",
+      }),
+    ).toBe(false);
   });
 
   it("lets the human act only on their VS CPU seat", () => {
@@ -49,6 +71,8 @@ describe("turnCopy", () => {
       canControlSeat({
         view: "play",
         simulation: false,
+        tutorial: false,
+        tutorialBoardOpen: true,
         lanSeat: null,
         humanSeat: "black",
         current: "black",
@@ -58,6 +82,8 @@ describe("turnCopy", () => {
       canControlSeat({
         view: "play",
         simulation: false,
+        tutorial: false,
+        tutorialBoardOpen: true,
         lanSeat: null,
         humanSeat: "black",
         current: "white",
