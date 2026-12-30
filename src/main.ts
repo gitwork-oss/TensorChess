@@ -147,6 +147,21 @@ import {
   setPrivacyOpen,
   type PrivacyNodes,
 } from "./privacy.ts";
+import {
+  canExportMatchTranscript,
+  exportMatchTranscript,
+  transcriptJsonString,
+} from "./match/transcript.ts";
+import {
+  downloadTranscriptJson,
+  isTranscriptOpen,
+  paintTranscriptOverlay,
+  setTranscriptOpen,
+  transcriptOverlayCopyFrom,
+  type TranscriptOverlayNodes,
+} from "./transcriptOverlay.ts";
+import appPackage from "../package.json";
+import type { LocalMatch } from "./match/types.ts";
 
 bootLocale(localStorage);
 void bootAmbience();
@@ -236,6 +251,7 @@ const cpuBlackEl = document.querySelector<HTMLButtonElement>("#cpu-black");
 const cpuCancelEl = document.querySelector<HTMLButtonElement>("#cpu-cancel");
 const savedMatchesEl = document.querySelector<HTMLDivElement>("#saved-matches");
 const lobbyReturnEl = document.querySelector<HTMLButtonElement>("#lobby-return");
+const transcriptOpenEl = document.querySelector<HTMLButtonElement>("#transcript-open");
 const peerChatRootEl = document.querySelector<HTMLElement>("#peer-chat");
 const simToggleEl = document.querySelector<HTMLButtonElement>("#sim-toggle");
 const languageSwitcherEl = document.querySelector<HTMLElement>("#language-switcher");
@@ -321,6 +337,15 @@ const privacyContactBeforeEl = document.querySelector<HTMLElement>("#privacy-con
 const privacySecurityLinkEl = document.querySelector<HTMLAnchorElement>("#privacy-security-link");
 const privacyContactMidEl = document.querySelector<HTMLElement>("#privacy-contact-mid");
 const privacyContactEmailEl = document.querySelector<HTMLAnchorElement>("#privacy-contact-email");
+const transcriptRootEl = document.querySelector<HTMLElement>("#transcript");
+const transcriptCloseEl = document.querySelector<HTMLButtonElement>("#transcript-close");
+const transcriptCardEl = document.querySelector<HTMLElement>("#transcript .transcript-card");
+const transcriptKickerEl = document.querySelector<HTMLElement>("#transcript-kicker");
+const transcriptTitleEl = document.querySelector<HTMLElement>("#transcript-title");
+const transcriptBodyEl = document.querySelector<HTMLElement>("#transcript-body");
+const transcriptCopyTextEl = document.querySelector<HTMLButtonElement>("#transcript-copy-text");
+const transcriptCopyJsonEl = document.querySelector<HTMLButtonElement>("#transcript-copy-json");
+const transcriptDownloadEl = document.querySelector<HTMLButtonElement>("#transcript-download");
 const productHuntLinkEl = document.querySelector<HTMLAnchorElement>("#product-hunt-link");
 const productHuntBadgeEl = document.querySelector<HTMLImageElement>("#product-hunt-badge");
 const productHuntFallbackEl = document.querySelector<HTMLElement>("#product-hunt-fallback");
@@ -422,6 +447,7 @@ if (
   !cpuCancelEl ||
   !savedMatchesEl ||
   !lobbyReturnEl ||
+  !transcriptOpenEl ||
   !peerChatRootEl ||
   !simToggleEl ||
   !languageSwitcherEl ||
@@ -507,6 +533,15 @@ if (
   !privacySecurityLinkEl ||
   !privacyContactMidEl ||
   !privacyContactEmailEl ||
+  !transcriptRootEl ||
+  !transcriptCloseEl ||
+  !transcriptCardEl ||
+  !transcriptKickerEl ||
+  !transcriptTitleEl ||
+  !transcriptBodyEl ||
+  !transcriptCopyTextEl ||
+  !transcriptCopyJsonEl ||
+  !transcriptDownloadEl ||
   !productHuntLinkEl ||
   !productHuntBadgeEl ||
   !productHuntFallbackEl ||
@@ -612,6 +647,7 @@ const cpuBlack = cpuBlackEl;
 const cpuCancel = cpuCancelEl;
 const savedMatches = savedMatchesEl;
 const lobbyReturn = lobbyReturnEl;
+const transcriptOpen = transcriptOpenEl;
 const peerChatPanel = new PeerChatPanel({
   root: peerChatRootEl,
   onRetry: () => {
@@ -709,6 +745,26 @@ const privacyNodes: PrivacyNodes = {
   contactMid: privacyContactMidEl,
   contactEmail: privacyContactEmailEl,
 };
+const transcriptRoot = transcriptRootEl;
+const transcriptClose = transcriptCloseEl;
+const transcriptCard = transcriptCardEl;
+const transcriptCopyText = transcriptCopyTextEl;
+const transcriptCopyJson = transcriptCopyJsonEl;
+const transcriptDownload = transcriptDownloadEl;
+const transcriptNodes: TranscriptOverlayNodes = {
+  root: transcriptRoot,
+  card: transcriptCard,
+  closer: transcriptClose,
+  kicker: transcriptKickerEl,
+  title: transcriptTitleEl,
+  body: transcriptBodyEl,
+  copyText: transcriptCopyText,
+  copyJson: transcriptCopyJson,
+  download: transcriptDownload,
+};
+const APP_VERSION = appPackage.version;
+let transcriptPayload: { text: string; json: string } | null = null;
+let transcriptSource: LocalMatch | null = null;
 const productHuntNodes = {
   link: productHuntLinkEl,
   image: productHuntBadgeEl,
@@ -1382,6 +1438,16 @@ function paintStaticCopy(previousLocale: AppLocale = currentLocale()): void {
   privacyLink.title = t("footer.privacy");
   paintPrivacy(privacyNodes, privacyCopyFrom((key) => t(key)));
   paintHowItWorks(howNodes, howItWorksCopyFrom((key) => t(key)));
+  transcriptOpen.textContent = t("copy.transcript.open");
+  if (transcriptSource && isTranscriptOpen(transcriptRoot)) {
+    openTranscriptForMatch(transcriptSource);
+  } else {
+    paintTranscriptOverlay(
+      transcriptNodes,
+      transcriptOverlayCopyFrom((key) => t(key)),
+      transcriptPayload?.text ?? "",
+    );
+  }
   lobbyEyebrow.textContent = t("lobby.eyebrow");
   lobbyBlurb.textContent = t("lobby.blurb");
   lobbySaved.textContent = t("lobby.saved");
@@ -1529,7 +1595,17 @@ function renderSavedMatches(): void {
     remove.addEventListener("click", () => {
       void session?.deleteSaved(match.id);
     });
-    buttons.append(resume, remove);
+    buttons.append(resume);
+    if (canExportMatchTranscript(match.mode)) {
+      const transcript = document.createElement("button");
+      transcript.type = "button";
+      transcript.textContent = t("copy.transcript.open");
+      transcript.addEventListener("click", () => {
+        openTranscriptForMatch(match);
+      });
+      buttons.append(transcript);
+    }
+    buttons.append(remove);
     row.append(label, buttons);
     savedMatches.append(row);
   }
@@ -1790,6 +1866,13 @@ function renderHud(): void {
   hudToggle.setAttribute("aria-expanded", hudOpen || !compact ? "true" : "false");
   hudToggle.textContent = hudOpen ? t("hud.hide") : t("hud.match");
   lobbyReturn.hidden = snapshot.view === "lobby" || snapshot.view === "waiting";
+  const endedMatch = snapshot.match;
+  transcriptOpen.hidden = !(
+    isMatchEndedPlay(snapshot.view, game?.phase) &&
+    endedMatch !== null &&
+    canExportMatchTranscript(endedMatch.mode)
+  );
+  transcriptOpen.textContent = t("copy.transcript.open");
   const waitingLan = snapshot.view === "waiting";
   lanPanel.hidden = waitingLan;
   lanWaiting.hidden = !waitingLan;
@@ -2323,8 +2406,105 @@ privacyRoot.addEventListener("click", (event) => {
   }
 });
 
+function matchForTranscript(match: LocalMatch): LocalMatch {
+  return {
+    ...match,
+    seats: {
+      white: displaySeatName(match.seats.white),
+      black: displaySeatName(match.seats.black),
+    },
+  };
+}
+
+function openTranscriptForMatch(match: LocalMatch): void {
+  try {
+    const exported = exportMatchTranscript(matchForTranscript(match), APP_VERSION, (key, values) =>
+      t(key, values),
+    );
+    transcriptSource = match;
+    transcriptPayload = {
+      text: exported.text,
+      json: transcriptJsonString(exported.json),
+    };
+    paintTranscriptOverlay(
+      transcriptNodes,
+      transcriptOverlayCopyFrom((key) => t(key)),
+      exported.text,
+    );
+    setTranscriptOpen(transcriptRoot, true);
+    transcriptCard.focus();
+  } catch (error) {
+    const raw = error instanceof Error ? error.message : COPY.transcript.unavailable;
+    const text =
+      raw === "transcript export is not available for this contest"
+        ? t("copy.transcript.unavailable")
+        : raw;
+    showOmen(text, 3200);
+  }
+}
+
+function closeTranscript(): void {
+  setTranscriptOpen(transcriptRoot, false);
+  transcriptSource = null;
+}
+
+async function copyTranscriptValue(value: string): Promise<void> {
+  try {
+    await copyText(value);
+    showOmen(t("copy.transcript.copied"), 2400);
+  } catch {
+    showOmen(t("copy.transcript.copyFailed"), 3200);
+  }
+}
+
+transcriptOpen.addEventListener("click", () => {
+  const match = snapshot.match;
+  if (!match) {
+    showOmen(t("copy.transcript.unavailable"), 3200);
+    return;
+  }
+  openTranscriptForMatch(match);
+});
+transcriptClose.addEventListener("click", () => {
+  closeTranscript();
+});
+transcriptRoot.addEventListener("click", (event) => {
+  if (event.target === transcriptRoot) {
+    closeTranscript();
+  }
+});
+transcriptCopyText.addEventListener("click", () => {
+  if (!transcriptPayload) {
+    showOmen(t("copy.transcript.unavailable"), 3200);
+    return;
+  }
+  void copyTranscriptValue(transcriptPayload.text);
+});
+transcriptCopyJson.addEventListener("click", () => {
+  if (!transcriptPayload) {
+    showOmen(t("copy.transcript.unavailable"), 3200);
+    return;
+  }
+  void copyTranscriptValue(transcriptPayload.json);
+});
+transcriptDownload.addEventListener("click", () => {
+  if (!transcriptPayload) {
+    showOmen(t("copy.transcript.unavailable"), 3200);
+    return;
+  }
+  try {
+    downloadTranscriptJson("tensorchess-transcript.json", transcriptPayload.json);
+  } catch {
+    showOmen(t("copy.transcript.downloadFailed"), 3200);
+  }
+});
+
 window.addEventListener("keydown", (event) => {
   if (event.key !== "Escape") {
+    return;
+  }
+  if (isTranscriptOpen(transcriptRoot)) {
+    closeTranscript();
     return;
   }
   if (isPrivacyOpen(privacyRoot)) {

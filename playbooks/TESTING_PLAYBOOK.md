@@ -40,6 +40,7 @@ Integration-style security tests: `src/match/__tests__/lanSecurity.integration.t
 | `engine/`, `rank/`, `net/`, `persist/` | Focused tests in that package; no browser required unless the host adapter changed |
 | Lobby, HUD, sanctuary, oracle | Browser pass on `npm run dev`; sanctuary shows **Learn to play**, **Consult the oracle**, and **VS CPU** above LAN, Host/Join asks for **Your name**, compact Consult scrolls the gods into view, phone top bar keeps How it works and Ko-fi/GitHub on screen, footer keeps language and **© Gitwork.dev** on screen, lobby music stays tappable, credit matches the current CC track, landscape lobby shows Learn/Consult/VS CPU/Host/Join, tablet portrait uses the compact HUD and pinch copy, and after a match **Return to lobby** is visible without opening Match |
 | Guided tutorial, How it works scoring | **Learn to play** runs the coach through one ivory turn; favor and epilogue copy match the expanded **How it works** dialog; spot-check one non-English locale for new `tutorial.*` and `how.economy*` / `how.life*` keys |
+| Match transcript | Finish a CPU or oracle contest, open **Transcript**, copy text and JSON; from the lobby open **Transcript** on a saved contest, including a mid-game save |
 | VS CPU, contest policy, `SimulationRunner` | `npm run test:e2e` ([`E2E_PLAYBOOK.md`](E2E_PLAYBOOK.md)); then browser pass below |
 | VS CPU presentation | Browser pass on VS CPU: a human move slides and the camera follows the destination face, a drag yields follow until the next play, after the turn the stage tilts so the next player is in view, the CPU waits then slides, and a far-face play stays visible. Repeat the watch check on a compact viewport |
 | Copy or locales | [`COPY_I18N_PLAYBOOK.md`](COPY_I18N_PLAYBOOK.md); `npm test` (catalog tests) |
@@ -80,11 +81,12 @@ Report that in the PR if CI ever shows the same failure.
 5. On a phone-sized viewport, finish a contest and confirm **Return to lobby** is visible in the collapsed HUD, then tap it and confirm the sanctuary overlay returns
 6. On 360px and 390px widths, confirm How it works, Ko-fi, and GitHub stay on screen, and the footer keeps language plus **© Gitwork.dev**
 7. Open **How it works** from the top bar, confirm host is white, a move is two taps, Escape closes the dialog, then switch to Greek from the footer and confirm **Πώς λειτουργεί**
-8. On a compact lobby, confirm the music dock can play, pause, and change volume. Confirm the credit matches the current track. After a track ends, confirm the next credit is one of the other nineteen playlist titles.
+8. On a compact lobby, confirm the music dock can play, pause, and change volume. Confirm the credit matches the current track. After a track ends, confirm the next credit is one of the other sixty-nine playlist titles.
 9. On a phone landscape viewport, confirm **Consult the oracle**, Host, and Join are visible without hunting
 10. On a tablet portrait viewport, confirm the play HUD is a bottom sheet and the hint mentions tap and pinch
 11. For multiplayer work, run the path documented in [`NETWORK_PLAYBOOK.md`](NETWORK_PLAYBOOK.md)
 12. Start **VS CPU**, play a human move, confirm the piece slides and the camera follows, finish the turn and confirm the stage tilts so the next player is in view, drag to orbit during a later follow and confirm the drag wins until the next play, then watch the CPU pause and slide. Confirm a play on a far face stays in view. Repeat on a compact viewport
+13. Finish a CPU or oracle contest and open **Transcript** from the HUD. Copy text, copy JSON, and download JSON. Return to the lobby and open **Transcript** on that saved contest. Confirm a mid-game save also opens a transcript that ends with favor so far
 
 ## Release
 

@@ -104,6 +104,38 @@
       "seeking": "Оракул ищет",
       "recast": "Избранный бог не возобладал. Оракул бросает снова.",
       "fail": "Оракул не смог возвести"
+    },
+    "transcript": {
+      "open": "Запись",
+      "close": "Закрыть",
+      "kicker": "РАЗБОР",
+      "title": "Запись состязания",
+      "copyText": "Копировать текст",
+      "copyJson": "Копировать JSON",
+      "download": "Скачать JSON",
+      "copied": "Запись скопирована.",
+      "copyFailed": "Не удалось скопировать запись.",
+      "downloadFailed": "Не удалось скачать запись.",
+      "unavailable": "У этого состязания нет записи для экспорта.",
+      "header": "{white} против {black} · {phase} · ход {turn}",
+      "line": "T{turn}.{ply} · {seat} · {phase} · {action} · благосклонность {favorWhite} / {favorBlack}",
+      "move": "Ход с {from} на {to}",
+      "buy": "Освятить {cell}",
+      "skipBuy": "Пропустить дань",
+      "skipTwist": "Оставить мир",
+      "skipChess": "Пропустить состязание",
+      "twist": "Повернуть вершину {vertex} {sign}",
+      "cell": "{god} · Клетка {index}",
+      "unknownFace": "Грань {face}",
+      "phase": {
+        "chess": "шахматы",
+        "buy": "дань",
+        "twist": "поворот",
+        "ended": "завершено"
+      },
+      "footerDraw": "Мойры объявляют ничью.",
+      "footerWinner": "{name} получает лавры. Благосклонность {white} · {black}.",
+      "footerOngoing": "Состязание ещё открыто. Благосклонность {white} · {black}."
     }
   },
   "meta": {

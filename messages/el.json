@@ -104,6 +104,38 @@
       "seeking": "Το μαντείο αναζητά",
       "recast": "Ο ευνοούμενος θεός δεν επικράτησε. Το μαντείο ρίχνει ξανά.",
       "fail": "Το μαντείο δεν μπόρεσε να ενθρονίσει"
+    },
+    "transcript": {
+      "open": "Καταγραφή",
+      "close": "Κλείσιμο",
+      "kicker": "ΑΝΑΣΚΟΠΗΣΗ",
+      "title": "Καταγραφή αγώνα",
+      "copyText": "Αντιγραφή κειμένου",
+      "copyJson": "Αντιγραφή JSON",
+      "download": "Λήψη JSON",
+      "copied": "Η καταγραφή αντιγράφηκε.",
+      "copyFailed": "Η καταγραφή δεν αντιγράφηκε.",
+      "downloadFailed": "Η καταγραφή δεν κατέβηκε.",
+      "unavailable": "Αυτός ο αγώνας δεν έχει καταγραφή για εξαγωγή.",
+      "header": "{white} εναντίον {black} · {phase} · γύρος {turn}",
+      "line": "T{turn}.{ply} · {seat} · {phase} · {action} · εύνοια {favorWhite} / {favorBlack}",
+      "move": "Κίνηση από {from} στο {to}",
+      "buy": "Καθιέρωση {cell}",
+      "skipBuy": "Παράλειψη φόρου",
+      "skipTwist": "Κράτα τον κόσμο",
+      "skipChess": "Παράλειψη αγώνα",
+      "twist": "Στροφή κορυφής {vertex} {sign}",
+      "cell": "{god} · Θέση {index}",
+      "unknownFace": "Έδρα {face}",
+      "phase": {
+        "chess": "σκάκι",
+        "buy": "φόρος",
+        "twist": "στροφή",
+        "ended": "έληξε"
+      },
+      "footerDraw": "Οι Μοίρες κηρύσσουν ισοπαλία.",
+      "footerWinner": "Ο {name} παίρνει τις δάφνες. Εύνοια {white} · {black}.",
+      "footerOngoing": "Ο αγώνας συνεχίζεται. Εύνοια {white} · {black}."
     }
   },
   "meta": {

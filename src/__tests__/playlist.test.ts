@@ -57,14 +57,48 @@ const ENCORE_TITLES = [
   "Darkening Developments",
 ];
 
+const LIBRARY_TITLES = [
+  "Babylon",
+  "East of Tunesia",
+  "Ibn Al-Noor",
+  "Zanzibar",
+  "Black Bird",
+  "Legend of One",
+  "Halls of the Undead",
+  "Jalandhar",
+  "Arid Foothills",
+  "Heavy Heart",
+  "Disco con Tutti",
+  "Chill",
+  "Double Drift",
+  "Hard Boiled",
+  "Spy Glass",
+  "Twisting",
+  "Invariance",
+  "Blue Scorpion",
+  "Rising Game",
+  "Final Battle of the Dark Wizards",
+  "Southern Gothic",
+  "Deadly Roulette",
+  "Andreas Theme",
+  "One Sly Move",
+  "Lobby Time",
+  "Mesmerizing Galaxy",
+  "Perigrine Grandeur",
+  "Firmament",
+  "Griphop",
+  "Return of the Mummy",
+];
+
 describe("playlist catalog", () => {
-  it("lists forty unique CC BY tracks, including ten at Cosmic Swimmer tempo", () => {
-    expect(PLAYLIST).toHaveLength(40);
-    expect(new Set(PLAYLIST_IDS).size).toBe(40);
+  it("lists seventy unique CC BY tracks, including ten at Cosmic Swimmer tempo", () => {
+    expect(PLAYLIST).toHaveLength(70);
+    expect(new Set(PLAYLIST_IDS).size).toBe(70);
     expect(PLAYLIST.map((entry) => entry.title)).toEqual([
       ...ORIGINAL_TITLES,
       ...COSMIC_TEMPO_TITLES,
       ...ENCORE_TITLES,
+      ...LIBRARY_TITLES,
     ]);
     const cosmicTempo = PLAYLIST.filter((entry) => COSMIC_TEMPO_TITLES.includes(entry.title));
     expect(cosmicTempo).toHaveLength(10);

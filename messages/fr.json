@@ -104,6 +104,38 @@
       "seeking": "L'oracle cherche",
       "recast": "Le dieu favori n'a pas prévalu. L'oracle relance.",
       "fail": "L'oracle n'a pas pu introniser"
+    },
+    "transcript": {
+      "open": "Transcription",
+      "close": "Fermer",
+      "kicker": "RETROSPECTIVE",
+      "title": "Transcription du tournoi",
+      "copyText": "Copier le texte",
+      "copyJson": "Copier le JSON",
+      "download": "Télécharger le JSON",
+      "copied": "Transcription copiée.",
+      "copyFailed": "La transcription n'a pas pu être copiée.",
+      "downloadFailed": "La transcription n'a pas pu être téléchargée.",
+      "unavailable": "Ce tournoi n'a pas de transcription à exporter.",
+      "header": "{white} contre {black} · {phase} · tour {turn}",
+      "line": "T{turn}.{ply} · {seat} · {phase} · {action} · faveur {favorWhite} / {favorBlack}",
+      "move": "Déplacer {from} vers {to}",
+      "buy": "Consacrer {cell}",
+      "skipBuy": "Passer le tribut",
+      "skipTwist": "Laisser le monde",
+      "skipChess": "Passer le concours",
+      "twist": "Tourner le sommet {vertex} {sign}",
+      "cell": "{god} · Case {index}",
+      "unknownFace": "Face {face}",
+      "phase": {
+        "chess": "échecs",
+        "buy": "tribut",
+        "twist": "rotation",
+        "ended": "terminé"
+      },
+      "footerDraw": "Les Parques déclarent l'égalité.",
+      "footerWinner": "{name} prend les lauriers. Faveur {white} · {black}.",
+      "footerOngoing": "Tournoi encore ouvert. Faveur {white} · {black}."
     }
   },
   "meta": {

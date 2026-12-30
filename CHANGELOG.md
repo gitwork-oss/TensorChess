@@ -2,6 +2,27 @@
 
 Versions use `0.MINOR.name`. The name marks the release theme.
 
+## 0.41.recall — 2026-12-30
+
+Read and export a finished or saved contest as a local transcript, and grow the lobby playlist to 70 Creative Commons tracks.
+
+### Transcript
+
+- Ended VS CPU and oracle matches show **Transcript** beside **Return to lobby**
+- Saved contests in the lobby add **Transcript** next to Resume and Delete, including mid-game saves
+- The dialog shows a replay of each command with LIFE favor after the move, plus **Copy text**, **Copy JSON**, and **Download JSON**
+- Export stays in the browser. Tutorial and LAN contests are out of this first pass
+
+### Lobby music
+
+- Thirty more Kevin MacLeod tracks from incompetech ship under CC BY 4.0, with MP3s, catalog metadata, and [`public/audio/CREDITS.md`](public/audio/CREDITS.md) entries
+- Playlist tests lock the 70-track catalog order and metadata in [`src/playlist.ts`](src/playlist.ts)
+
+### Docs
+
+- [`playbooks/TESTING_PLAYBOOK.md`](playbooks/TESTING_PLAYBOOK.md) covers the ended-match and saved-contest transcript path
+- [`playbooks/COPYRIGHT_PLAYBOOK.md`](playbooks/COPYRIGHT_PLAYBOOK.md) and [`playbooks/CONTENT_PLAYBOOK.md`](playbooks/CONTENT_PLAYBOOK.md) record the 70-track playlist
+
 ## 0.40.guide — 2026-12-27
 
 Guided onboarding for new champions, clearer scoring copy, and a README note on playing without a copilot.

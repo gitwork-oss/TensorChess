@@ -104,6 +104,38 @@
       "seeking": "神谕正在寻求",
       "recast": "受眷顾的神未能胜出。神谕再次投下。",
       "fail": "神谕未能拥立"
+    },
+    "transcript": {
+      "open": "对局记录",
+      "close": "关闭",
+      "kicker": "回顾",
+      "title": "对局记录",
+      "copyText": "复制文本",
+      "copyJson": "复制 JSON",
+      "download": "下载 JSON",
+      "copied": "对局记录已复制。",
+      "copyFailed": "无法复制对局记录。",
+      "downloadFailed": "无法下载对局记录。",
+      "unavailable": "这场对局没有可导出的记录。",
+      "header": "{white} 对 {black} · {phase} · 第 {turn} 回合",
+      "line": "T{turn}.{ply} · {seat} · {phase} · {action} · 眷顾 {favorWhite} / {favorBlack}",
+      "move": "从 {from} 走到 {to}",
+      "buy": "祝圣 {cell}",
+      "skipBuy": "跳过贡赋",
+      "skipTwist": "保持世界",
+      "skipChess": "跳过对局",
+      "twist": "转动顶点 {vertex} {sign}",
+      "cell": "{god} · 格子 {index}",
+      "unknownFace": "面 {face}",
+      "phase": {
+        "chess": "行棋",
+        "buy": "贡赋",
+        "twist": "转动",
+        "ended": "结束"
+      },
+      "footerDraw": "命运宣布和棋。",
+      "footerWinner": "{name} 摘得桂冠。眷顾 {white} · {black}。",
+      "footerOngoing": "对局仍在进行。眷顾 {white} · {black}。"
     }
   },
   "meta": {

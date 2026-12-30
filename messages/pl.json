@@ -104,6 +104,38 @@
       "seeking": "Wyrocznia szuka",
       "recast": "Uprzywilejowany bóg nie zwyciężył. Wyrocznia rzuca ponownie.",
       "fail": "Wyrocznia nie zdołała osadzić"
+    },
+    "transcript": {
+      "open": "Zapis",
+      "close": "Zamknij",
+      "kicker": "RETROSPEKCJA",
+      "title": "Zapis turnieju",
+      "copyText": "Kopiuj tekst",
+      "copyJson": "Kopiuj JSON",
+      "download": "Pobierz JSON",
+      "copied": "Zapis skopiowany.",
+      "copyFailed": "Nie udało się skopiować zapisu.",
+      "downloadFailed": "Nie udało się pobrać zapisu.",
+      "unavailable": "Ten turniej nie ma zapisu do eksportu.",
+      "header": "{white} kontra {black} · {phase} · tura {turn}",
+      "line": "T{turn}.{ply} · {seat} · {phase} · {action} · łaska {favorWhite} / {favorBlack}",
+      "move": "Ruch z {from} na {to}",
+      "buy": "Poświęć {cell}",
+      "skipBuy": "Pomiń daninę",
+      "skipTwist": "Zostaw świat",
+      "skipChess": "Pomiń turniej",
+      "twist": "Obróć wierzchołek {vertex} {sign}",
+      "cell": "{god} · Pole {index}",
+      "unknownFace": "Ściana {face}",
+      "phase": {
+        "chess": "szachy",
+        "buy": "danina",
+        "twist": "obrót",
+        "ended": "zakończony"
+      },
+      "footerDraw": "Mojry ogłaszają remis.",
+      "footerWinner": "{name} zdobywa laury. Łaska {white} · {black}.",
+      "footerOngoing": "Turniej wciąż trwa. Łaska {white} · {black}."
     }
   },
   "meta": {

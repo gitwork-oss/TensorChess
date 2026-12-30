@@ -104,6 +104,38 @@
       "seeking": "El oráculo busca a",
       "recast": "El dios favorecido no prevaleció. El oráculo vuelve a lanzar.",
       "fail": "El oráculo no pudo entronizar a"
+    },
+    "transcript": {
+      "open": "Transcripción",
+      "close": "Cerrar",
+      "kicker": "RETROSPECTIVA",
+      "title": "Transcripción de la contienda",
+      "copyText": "Copiar texto",
+      "copyJson": "Copiar JSON",
+      "download": "Descargar JSON",
+      "copied": "Transcripción copiada.",
+      "copyFailed": "No se pudo copiar la transcripción.",
+      "downloadFailed": "No se pudo descargar la transcripción.",
+      "unavailable": "Esta contienda no tiene transcripción para exportar.",
+      "header": "{white} contra {black} · {phase} · turno {turn}",
+      "line": "T{turn}.{ply} · {seat} · {phase} · {action} · favor {favorWhite} / {favorBlack}",
+      "move": "Mover {from} a {to}",
+      "buy": "Consagrar {cell}",
+      "skipBuy": "Saltar tributo",
+      "skipTwist": "Dejar el mundo",
+      "skipChess": "Saltar contienda",
+      "twist": "Girar vértice {vertex} {sign}",
+      "cell": "{god} · Casilla {index}",
+      "unknownFace": "Cara {face}",
+      "phase": {
+        "chess": "ajedrez",
+        "buy": "tributo",
+        "twist": "giro",
+        "ended": "terminada"
+      },
+      "footerDraw": "Las Parcas declaran tablas.",
+      "footerWinner": "{name} toma los laureles. Favor {white} · {black}.",
+      "footerOngoing": "La contienda sigue abierta. Favor {white} · {black}."
     }
   },
   "meta": {
