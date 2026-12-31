@@ -2,7 +2,7 @@
 
 A 3D chess game on the four triangular planes of a tetrahedron.
 
-Version: `0.41.recall`
+Version: `0.42.tally`
 
 Changelog: [`CHANGELOG.md`](CHANGELOG.md)
 
@@ -90,6 +90,8 @@ Consult the oracle lets the player pick Ares, Aphrodite, Athena, or Zeus. Both s
 ## Languages
 
 The host serves English, French, Spanish, Chinese, Russian, Polish, and Greek through `use-intl`. A top-bar switcher stores the choice in `localStorage`.
+
+When a VS CPU, oracle, or LAN contest finishes, the host may report that contest id and mode to Gitwork. The lobby footer shows the global finished-contest total. Tutorial finishes do not count. The host does not embed third-party analytics.
 
 ## Ranking
 

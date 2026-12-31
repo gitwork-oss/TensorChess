@@ -86,7 +86,8 @@
       "peerLeft": "The other champion left the contest",
       "lanRelayClosed": "The LAN relay closed",
       "sessionFailed": "The contest could not start.",
-      "saveInvalid": "That saved contest is damaged."
+      "saveInvalid": "That saved contest is damaged.",
+      "playsFinished": "{count} contests finished"
     },
     "hud": {
       "lobby": "Return to lobby",
@@ -356,10 +357,10 @@
     "close": "Close",
     "kicker": "LEGAL",
     "title": "Privacy policy",
-    "updated": "Last updated: December 25, 2026",
+    "updated": "Last updated: December 31, 2026",
     "intro": "TensorChess on GitHub Pages is a static browser game. There is no TensorChess account and no project-owned game server in the default deployment. This policy explains what stays on your device and what can reach third parties when you play.",
     "localTitle": "SAVED CONTESTS AND PREFERENCES",
-    "localBody": "Saved matches, language choice, and related lobby data stay in your browser through IndexedDB and localStorage. Nothing is uploaded to TensorChess servers by default.",
+    "localBody": "Saved matches, language choice, and related lobby data stay in your browser through IndexedDB and localStorage. The browser also remembers which finished contests it already reported. Saved contests are not uploaded.",
     "pagesTitle": "BROWSER CONTESTS ON THIS PAGE",
     "pagesBody": "When you host a contest on this site, your browser runs the relay. Invite and answer blobs carry WebRTC session data. Moves travel over an encrypted data channel between the two browsers after the handshake. Public Google STUN helps with NAT discovery. The host tab must stay open.",
     "lanTitle": "SAME-WI-FI LAN PLAY",
@@ -371,7 +372,7 @@
     "third3": "Ko-fi when you choose Support in the top bar (Ko-fi and PayPal handle any payment)",
     "third4": "Google Fonts when your browser loads typography from fonts.googleapis.com",
     "analyticsTitle": "ANALYTICS",
-    "analyticsBody": "The open-source host does not embed third-party analytics.",
+    "analyticsBody": "The open-source host does not embed third-party analytics. When a contest finishes, this page may send a contest id and mode to Gitwork so the lobby can show a global finished-contest total. Gitwork sees that request the same way any website sees a visit. No TensorChess account is required.",
     "choicesTitle": "YOUR CHOICES",
     "choice1": "Play without saving contests, or delete saved contests from the lobby",
     "choice2": "Clear site data in your browser settings to remove TensorChess storage",

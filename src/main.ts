@@ -139,6 +139,18 @@ import {
   type TutorialCoachNodes,
 } from "./tutorial/tutorialCoach.ts";
 import { paintGitworkCopyright } from "./footer.ts";
+import {
+  fetchPlayCountTotal,
+  finishedPlayReport,
+  forgetPendingPlay,
+  paintPlayCount,
+  readPendingPlays,
+  readReportedPlayIds,
+  rememberPendingPlay,
+  rememberReportedPlayId,
+  reportFinishedPlay,
+  type PlayCountReport,
+} from "./playCount.ts";
 import { paintProductHuntBadge } from "./productHuntBadge.ts";
 import {
   isPrivacyOpen,
@@ -256,6 +268,7 @@ const peerChatRootEl = document.querySelector<HTMLElement>("#peer-chat");
 const simToggleEl = document.querySelector<HTMLButtonElement>("#sim-toggle");
 const languageSwitcherEl = document.querySelector<HTMLElement>("#language-switcher");
 const gitworkCopyrightEl = document.querySelector<HTMLAnchorElement>("#gitwork-copyright");
+const playCountEl = document.querySelector<HTMLElement>("#play-count");
 const siteFooterEl = document.querySelector<HTMLElement>(".site-footer");
 const howLinkEl = document.querySelector<HTMLButtonElement>("#how-link");
 const howIconEl = document.querySelector<HTMLButtonElement>("#how-icon");
@@ -452,6 +465,7 @@ if (
   !simToggleEl ||
   !languageSwitcherEl ||
   !gitworkCopyrightEl ||
+  !playCountEl ||
   !siteFooterEl ||
   !howLinkEl ||
   !howIconEl ||
@@ -657,6 +671,7 @@ const peerChatPanel = new PeerChatPanel({
 const simToggle = simToggleEl;
 const languageSwitcher = languageSwitcherEl;
 const gitworkCopyright = gitworkCopyrightEl;
+const playCount = playCountEl;
 const siteFooter = siteFooterEl;
 const howLink = howLinkEl;
 const howIcon = howIconEl;
@@ -1429,6 +1444,7 @@ function paintStaticCopy(previousLocale: AppLocale = currentLocale()): void {
   githubLink.title = t("meta.githubTitle");
   languageSwitcher.setAttribute("aria-label", t("language.label"));
   paintGitworkCopyright(gitworkCopyright, t("footer.copyright"), t("footer.copyrightTitle"));
+  syncPlayCountLabel();
   paintProductHuntBadge(productHuntNodes, {
     alt: t("footer.productHuntAlt"),
     fallback: t("footer.productHuntFallback"),
@@ -2027,7 +2043,94 @@ function renderHud(): void {
   }
 }
 
+let playCountTotal: number | null = null;
+const playCountInFlight = new Set<string>();
+
+function syncPlayCountLabel(): void {
+  paintPlayCount(
+    playCount,
+    playCountTotal,
+    playCountTotal === null
+      ? ""
+      : t("copy.lobby.playsFinished", { count: String(playCountTotal) }),
+  );
+}
+
+async function loadPlayCount(): Promise<void> {
+  try {
+    playCountTotal = await fetchPlayCountTotal();
+  } catch (error) {
+    console.error(error);
+    playCountTotal = null;
+  }
+  syncPlayCountLabel();
+  retryPendingPlays();
+}
+
+function submitPlayReport(report: PlayCountReport): void {
+  if (playCountInFlight.has(report.contestId)) {
+    return;
+  }
+  playCountInFlight.add(report.contestId);
+  void reportFinishedPlay(report)
+    .then((total) => {
+      try {
+        rememberReportedPlayId(localStorage, report.contestId);
+        forgetPendingPlay(localStorage, report.contestId);
+      } catch (error) {
+        console.error(error);
+      }
+      playCountTotal = total;
+      syncPlayCountLabel();
+    })
+    .catch((error) => {
+      console.error(error);
+      playCountInFlight.delete(report.contestId);
+    });
+}
+
+function retryPendingPlays(): void {
+  let pending: PlayCountReport[];
+  try {
+    const reported = readReportedPlayIds(localStorage);
+    pending = readPendingPlays(localStorage).filter((entry) => !reported.has(entry.contestId));
+  } catch (error) {
+    console.error(error);
+    return;
+  }
+  for (const report of pending) {
+    submitPlayReport(report);
+  }
+}
+
+function maybeReportFinishedPlay(): void {
+  let report;
+  try {
+    report = finishedPlayReport(snapshot.match, snapshot.lan);
+  } catch (error) {
+    console.error(error);
+    return;
+  }
+  if (!report) {
+    if (snapshot.view === "lobby") {
+      retryPendingPlays();
+    }
+    return;
+  }
+  try {
+    if (readReportedPlayIds(localStorage).has(report.contestId)) {
+      return;
+    }
+    rememberPendingPlay(localStorage, report);
+  } catch (error) {
+    console.error(error);
+    return;
+  }
+  submitPlayReport(report);
+}
+
 function paint(): void {
+  maybeReportFinishedPlay();
   syncCpuPresentation();
   ensureTutorialBoardSelection();
   const game = currentGame();
@@ -2878,6 +2981,7 @@ async function bootMatch(): Promise<void> {
     syncSimulation();
   });
   await session.refreshLobby();
+  void loadPlayCount();
   maybeOfferTutorial();
   const hashedInvite = inviteFromLocationHash(window.location.hash);
   if (hashedInvite) {

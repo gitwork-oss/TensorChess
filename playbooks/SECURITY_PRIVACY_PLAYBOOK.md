@@ -19,8 +19,11 @@ TensorChess on GitHub Pages is a static client. There is no project-owned game s
 
 ## Storage and analytics
 
-- Saved contests use browser storage via `persist/`. Nothing is uploaded to TensorChess servers by default
+- Saved contests use browser storage via `persist/`. Saved contests are not uploaded
 - Language choice is stored in `localStorage`
+- Finished VS CPU, oracle, and LAN contests may POST a contest id and mode to the first-party Gitwork counter at `https://gitwork.dev/api/tensorchess/plays`. The lobby GETs the global finished-contest total from that route. Tutorial finishes and unfinished contests are not reported. LAN and Pages rooms report only from the host
+- The browser remembers reported contest ids in `localStorage` so a resumed ended save does not count twice
+- Gitwork sees the request IP the same way any first-party API does. No TensorChess account is required
 - The repo does not embed third-party analytics in the open-source host
 
 ## Support links

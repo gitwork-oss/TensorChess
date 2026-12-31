@@ -116,6 +116,14 @@ body,
   outline-offset: 2px;
 }
 
+.site-play-count {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
 .site-product-hunt {
   margin: 0;
   pointer-events: auto;

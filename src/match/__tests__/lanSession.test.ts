@@ -106,6 +106,9 @@ describe("LanMatchSession", () => {
     await host.host("Ada");
     expect(host.snapshot().view).toBe("waiting");
     expect(host.snapshot().lan?.seat).toBe("white");
+    expect(host.snapshot().lan?.playCountId).toMatch(
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i,
+    );
     const code = host.snapshot().lan?.roomCode ?? "";
     expect(code).toHaveLength(4);
 
@@ -113,6 +116,7 @@ describe("LanMatchSession", () => {
     expect(host.snapshot().view).toBe("play");
     expect(guest.snapshot().view).toBe("play");
     expect(guest.snapshot().lan?.seat).toBe("black");
+    expect(guest.snapshot().lan?.playCountId).toBeNull();
     expect(host.snapshot().match?.seats).toEqual({ white: "Ada", black: "Linus" });
 
     await expect(guest.dispatch(firstMove(guest, "white"))).rejects.toThrow(/not this seat's turn/);

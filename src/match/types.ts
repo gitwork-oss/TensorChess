@@ -11,6 +11,7 @@ export type LanPresence = {
   joinUrls: string[];
   waiting: boolean;
   notice: string | null;
+  playCountId: string | null;
 };
 
 export type LocalMatch = {

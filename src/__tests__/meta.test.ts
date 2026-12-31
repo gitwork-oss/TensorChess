@@ -32,6 +32,7 @@ describe("document meta", () => {
     expect(html).toContain('class="site-footer"');
     expect(html).toContain('id="language-switcher"');
     expect(html).toContain('id="gitwork-copyright"');
+    expect(html).toContain('id="play-count"');
     expect(html).toContain("https://gitwork.dev");
     expect(html).toContain("© Gitwork.dev");
     expect(html.indexOf('id="language-switcher"')).toBeGreaterThan(html.indexOf('class="site-footer"'));

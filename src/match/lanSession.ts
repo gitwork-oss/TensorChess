@@ -38,6 +38,7 @@ export class LanMatchSession {
   private roomCode = "";
   private joinUrls: string[] = [];
   private notice: string | null = null;
+  private playCountId: string | null = null;
   private readonly peerSignalListeners = new Set<(payload: string) => void>();
   private readonly peerSignalBuffer: string[] = [];
   private static readonly MAX_PEER_SIGNAL_BUFFER = 48;
@@ -82,6 +83,7 @@ export class LanMatchSession {
               joinUrls: [...this.joinUrls],
               waiting: this.view === "waiting",
               notice: this.notice,
+              playCountId: this.role === "host" ? this.playCountId : null,
             }
           : null,
       notice: this.notice,
@@ -184,6 +186,7 @@ export class LanMatchSession {
     if (message.type === "created") {
       this.roomCode = message.code;
       this.match = lanMatch(message.seats, message.state, message.history, message.code);
+      this.playCountId = crypto.randomUUID();
       this.view = "waiting";
       this.settle();
       this.emit();
@@ -199,6 +202,9 @@ export class LanMatchSession {
     }
     if (message.type === "ready") {
       this.match = lanMatch(message.seats, message.state, message.history, this.roomCode);
+      if (this.role === "host" && message.history.length === 0) {
+        this.playCountId = crypto.randomUUID();
+      }
       this.view = "play";
       this.emit();
       return;
@@ -245,6 +251,7 @@ export class LanMatchSession {
     this.role = null;
     this.seat = null;
     this.roomCode = "";
+    this.playCountId = null;
     this.peerSignalBuffer.length = 0;
     this.notice = notice;
     this.pending?.reject(new Error(notice ?? "LAN session ended"));

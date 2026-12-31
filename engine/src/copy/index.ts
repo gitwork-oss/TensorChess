@@ -76,6 +76,7 @@ export const COPY = {
     lanRelayClosed: "The LAN relay closed",
     sessionFailed: "The contest could not start.",
     saveInvalid: "That saved contest is damaged.",
+    playsFinished: "{count} contests finished",
   },
   hud: {
     lobby: "Return to lobby",

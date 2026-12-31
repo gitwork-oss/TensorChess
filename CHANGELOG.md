@@ -2,6 +2,24 @@
 
 Versions use `0.MINOR.name`. The name marks the release theme.
 
+## 0.42.tally — 2026-12-31
+
+Show a global finished-contest total in the lobby. Gitwork keeps the first-party count. Tutorial finishes do not increment it.
+
+### Play tally
+
+- The lobby footer shows how many contests have finished worldwide
+- VS CPU, Consult the oracle, and LAN or Pages contests report once when they reach the ended phase
+- Learn to play, unfinished contests, and lobby visits do not count
+- LAN and Pages rooms report only from the host, using a minted contest id
+- Resuming an already finished save does not report again
+- If the Gitwork total cannot be loaded, the footer hides the number
+
+### Privacy
+
+- The privacy policy still says the host embeds no third-party analytics, and now discloses the first-party Gitwork counter
+- The POST sends a contest id and mode. Gitwork sees the request IP. No TensorChess account is required
+
 ## 0.41.recall — 2026-12-30
 
 Read and export a finished or saved contest as a local transcript, and grow the lobby playlist to 70 Creative Commons tracks.
